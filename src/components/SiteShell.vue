@@ -1,0 +1,538 @@
+<script setup>
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
+import { YDialog, YEmpty, YInput } from '@/components/ui'
+import { useAppearance } from '@/composables/useAppearance'
+import { useLocale } from '@/composables/useLocale'
+import { allComponents } from '@/data/components'
+
+const route = useRoute()
+const router = useRouter()
+const { theme, toggleTheme } = useAppearance()
+const { locale, toggleLocale, t } = useLocale()
+
+const navItems = computed(() => [
+  { to: '/', match: 'home', label: t('Docs', '首页') },
+  { to: '/components/button', match: 'components', label: t('Components', '组件') },
+  { to: '/theme', match: 'theme', label: t('Theme', '主题') },
+])
+
+const mobileMenuOpen = ref(false)
+const searchOpen = ref(false)
+const searchQuery = ref('')
+
+const nextThemeLabel = computed(() =>
+  theme.value === 'paper' ? t('Dark', '深色') : t('Light', '浅色'),
+)
+
+const langSwitchLabel = computed(() => (locale.value === 'en' ? '中文' : 'EN'))
+
+const searchResults = computed(() => {
+  const kw = searchQuery.value.trim().toLowerCase()
+  if (!kw) return allComponents
+  return allComponents.filter((item) =>
+    [
+      item.name,
+      item.title.en,
+      item.title.zh,
+      item.group.en,
+      item.group.zh,
+      item.summary.en,
+      item.summary.zh,
+      item.slug,
+    ].some((field) => field.toLowerCase().includes(kw)),
+  )
+})
+
+function isActive(match) {
+  if (match === 'home') return route.name === 'home'
+  if (match === 'components') return route.name === 'components'
+  if (match === 'theme') return route.name === 'theme'
+  return false
+}
+
+function openSearch() {
+  searchQuery.value = ''
+  searchOpen.value = true
+}
+
+function goComponent(slug) {
+  searchOpen.value = false
+  mobileMenuOpen.value = false
+  router.push(`/components/${slug}`)
+}
+
+function onSearchEnter() {
+  if (searchResults.value.length > 0) {
+    goComponent(searchResults.value[0].slug)
+  }
+}
+
+function onGlobalKeydown(event) {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    event.preventDefault()
+    if (searchOpen.value) searchOpen.value = false
+    else openSearch()
+  }
+}
+
+watch(
+  () => route.fullPath,
+  () => {
+    mobileMenuOpen.value = false
+  },
+)
+
+onMounted(() => {
+  window.addEventListener('keydown', onGlobalKeydown)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onGlobalKeydown)
+})
+</script>
+
+<template>
+  <div class="site">
+    <a class="skip-link" href="#main-content">{{ t('Skip to content', '跳到主要内容') }}</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <div class="site-header__left">
+          <RouterLink to="/" class="brand" aria-label="JINYIA UI">
+            <img class="brand__mark" src="/mark.png" alt="" width="26" height="26" />
+            <span class="brand__name">JINYIA <b>UI</b></span>
+          </RouterLink>
+        </div>
+
+        <nav class="site-nav" :aria-label="t('Primary navigation', '主导航')">
+          <RouterLink
+            v-for="item in navItems"
+            :key="item.match"
+            :to="item.to"
+            class="site-nav__link"
+            :class="{ 'is-active': isActive(item.match) }"
+            :aria-current="isActive(item.match) ? 'page' : undefined"
+          >
+            {{ item.label }}
+          </RouterLink>
+        </nav>
+
+        <div class="site-header__right">
+          <button
+            type="button"
+            class="search-trigger"
+            :aria-label="t('Search components (Ctrl+K)', '搜索组件 (Ctrl+K)')"
+            @click="openSearch"
+          >
+            <span>{{ t('Search...', '搜索...') }}</span>
+            <span class="kbd">⌘K</span>
+          </button>
+
+          <button
+            type="button"
+            class="header-btn"
+            :aria-label="t('Switch language to Chinese', '切换为英文')"
+            @click="toggleLocale"
+          >
+            {{ langSwitchLabel }}
+          </button>
+
+          <button
+            type="button"
+            class="header-btn"
+            :aria-label="theme === 'paper' ? t('Switch to dark mode', '切换到深色模式') : t('Switch to light mode', '切换到浅色模式')"
+            @click="toggleTheme"
+          >
+            {{ nextThemeLabel }}
+          </button>
+
+          <button
+            type="button"
+            class="header-btn mobile-toggle"
+            :aria-expanded="mobileMenuOpen"
+            :aria-label="t('Toggle menu', '展开菜单')"
+            @click="mobileMenuOpen = !mobileMenuOpen"
+          >
+            {{ mobileMenuOpen ? t('Close', '收起') : t('Menu', '菜单') }}
+          </button>
+        </div>
+      </div>
+
+      <nav v-if="mobileMenuOpen" class="mobile-nav" :aria-label="t('Mobile navigation', '移动端导航')">
+        <div class="container mobile-nav__inner">
+          <RouterLink
+            v-for="item in navItems"
+            :key="item.match"
+            :to="item.to"
+            class="mobile-nav__link"
+            :class="{ 'is-active': isActive(item.match) }"
+          >
+            {{ item.label }}
+          </RouterLink>
+          <button type="button" class="mobile-nav__link" @click="openSearch">
+            {{ t('Search components', '搜索组件') }}
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content" class="site-main" tabindex="-1">
+      <RouterView />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="site-footer__brand">
+          <img src="/mark.png" alt="" width="20" height="20" />
+          <span>JINYIA UI</span>
+        </div>
+
+        <nav class="site-footer__links" :aria-label="t('Footer links', '页脚链接')">
+          <RouterLink to="/">{{ t('Docs', '首页') }}</RouterLink>
+          <RouterLink to="/components/button">{{ t('Components', '组件') }}</RouterLink>
+          <RouterLink to="/theme">{{ t('Theme', '主题') }}</RouterLink>
+        </nav>
+      </div>
+    </footer>
+
+    <YDialog v-model="searchOpen" :title="t('Search components', '搜索组件')" size="md">
+      <div class="search-modal">
+        <YInput
+          v-model="searchQuery"
+          :placeholder="t('Type a name like button, input, dialog...', '输入组件名，比如 button、输入框、弹窗')"
+          autofocus
+          clearable
+          @enter="onSearchEnter"
+        />
+
+        <ul v-if="searchResults.length" class="search-list" role="listbox" :aria-label="t('Results', '搜索结果')">
+          <li v-for="item in searchResults" :key="item.slug">
+            <button type="button" class="search-item" @click="goComponent(item.slug)">
+              <div class="search-item__main">
+                <strong>{{ item.name }}</strong>
+                <span>{{ locale === 'zh' ? item.title.zh : item.title.en }}</span>
+              </div>
+              <span class="search-item__group">{{ locale === 'zh' ? item.group.zh : item.group.en }}</span>
+            </button>
+          </li>
+        </ul>
+
+        <YEmpty
+          v-else
+          :title="t('No matching components', '没找到匹配的组件')"
+          :description="t('Try searching by name like YInput, form, or dialog.', '换个关键词试试，比如 YInput、表单或弹窗。')"
+          compact
+        />
+      </div>
+    </YDialog>
+  </div>
+</template>
+
+<style scoped>
+.site {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 12px;
+  z-index: 300;
+  padding: 9px 14px;
+  color: var(--button-primary-text);
+  background: var(--button-primary);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ---------- Minimal top header matching Nuxt UI ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--glass);
+  border-bottom: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: var(--header-h);
+}
+
+.site-header__left {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand__mark {
+  display: block;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.brand__name {
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.brand__name b {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.site-nav__link {
+  padding: 6px 2px;
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.site-nav__link:hover {
+  color: var(--text);
+}
+
+.site-nav__link.is-active {
+  color: var(--accent);
+  font-weight: 680;
+}
+
+.site-header__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.search-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 34px;
+  padding: 0 6px 0 12px;
+  color: var(--text-3);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 12.5px;
+}
+
+.search-trigger:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.header-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 11px;
+  color: var(--text-2);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.header-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+.mobile-toggle {
+  display: none;
+}
+
+.mobile-nav {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.mobile-nav__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 10px;
+  padding-bottom: 12px;
+}
+
+.mobile-nav__link {
+  padding: 10px 12px;
+  color: var(--text-2);
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 550;
+  text-align: left;
+}
+
+.mobile-nav__link:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.mobile-nav__link.is-active {
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 680;
+}
+
+/* ---------- Main & Footer ---------- */
+.site-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.site-main:focus {
+  outline: none;
+}
+
+.site-footer {
+  margin-top: 56px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.site-footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding-top: 22px;
+  padding-bottom: 22px;
+}
+
+.site-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.site-footer__links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--text-3);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.site-footer__links a:hover {
+  color: var(--accent);
+}
+
+/* ---------- Search modal ---------- */
+.search-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.search-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.search-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.search-item:hover {
+  background: var(--accent-soft);
+}
+
+.search-item__main {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.search-item__main strong {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.search-item__main span {
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.search-item__group {
+  color: var(--text-3);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+@media (max-width: 820px) {
+  .site-nav,
+  .search-trigger {
+    display: none;
+  }
+
+  .mobile-toggle {
+    display: inline-flex;
+  }
+}
+</style>

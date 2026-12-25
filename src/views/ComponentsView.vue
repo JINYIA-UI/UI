@@ -2,17 +2,23 @@
 import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import {
+  YAccordion,
   YAlert,
+  YAvatar,
   YBadge,
   YButton,
+  YCard,
   YCheckbox,
   YDialog,
   YEmpty,
   YInput,
   YProgress,
+  YRadioGroup,
   YSelect,
   YSwitch,
   YTabs,
+  YTag,
+  YTextarea,
 } from '@/components/ui'
 import { allComponents, componentGroups, findComponentBySlug } from '@/data/components'
 import { useLocale } from '@/composables/useLocale'
@@ -40,6 +46,29 @@ function tr(obj) {
   return locale.value === 'zh' ? obj.zh : obj.en
 }
 
+const importLine = computed(
+  () => `import { ${current.value.name} } from '@jinyia-ui/ui'`,
+)
+
+async function copyInstall() {
+  const ok = await copyText('npm i @jinyia-ui/ui')
+  pushToast({
+    title: ok ? t('Copied', '已复制') : t('Copy failed', '复制失败'),
+    message: ok ? 'npm i @jinyia-ui/ui' : '',
+    tone: ok ? 'success' : 'warning',
+    duration: 2000,
+  })
+}
+
+async function copyImport() {
+  const ok = await copyText(importLine.value)
+  pushToast({
+    title: ok ? t('Copied import', '已复制引入语句') : t('Copy failed', '复制失败'),
+    tone: ok ? 'success' : 'warning',
+    duration: 2000,
+  })
+}
+
 /* Sidebar filter */
 const sidebarFilter = ref('')
 const sidebarOpen = ref(false)
@@ -64,21 +93,10 @@ watch(locale, () => {
   document.title = `${current.value.name} ${tr(current.value.title)} · JINYIA UI`
 })
 
-/* Playground state */
-const btn = reactive({
-  variant: 'ink',
-  size: 'md',
-  loading: false,
-  disabled: false,
-  block: false,
-  label: 'Try me',
-})
+/* Playground states */
+const btn = reactive({ variant: 'ink', size: 'md', loading: false, disabled: false, block: false, label: 'Try me' })
 
-const tabsState = reactive({
-  value: 'week',
-  showMeta: true,
-  hasDisabled: true,
-})
+const tabsState = reactive({ value: 'week', showMeta: true, hasDisabled: true })
 const tabsItems = computed(() => [
   { value: 'day', label: t('Daily', '今日'), meta: tabsState.showMeta ? 4 : undefined },
   { value: 'week', label: t('Weekly', '本周'), meta: tabsState.showMeta ? 12 : undefined },
@@ -86,28 +104,25 @@ const tabsItems = computed(() => [
   ...(tabsState.hasDisabled ? [{ value: 'off', label: t('Disabled', '禁用'), disabled: true }] : []),
 ])
 
-const badgeState = reactive({
-  tone: 'indigo',
-  size: 'md',
-  label: 'In progress',
-})
+const badgeState = reactive({ tone: 'indigo', size: 'md', label: 'In progress' })
 
-const inputState = reactive({
-  value: '',
-  size: 'md',
-  clearable: true,
-  showCount: true,
-  disabled: false,
-  required: false,
-  hasError: false,
-})
+const tagState = reactive({ tone: 'info', size: 'md', closable: true, items: ['Vue 3', 'CSS', 'Tokens'] })
+function removeTag(index) {
+  tagState.items.splice(index, 1)
+  if (!tagState.items.length) {
+    setTimeout(() => {
+      tagState.items = ['Vue 3', 'CSS', 'Tokens']
+    }, 900)
+  }
+}
 
-const selectState = reactive({
-  value: 'vue',
-  size: 'md',
-  disabled: false,
-  hasError: false,
-})
+const avatarState = reactive({ name: 'Jinyia UI', size: 'md', shape: 'circle' })
+
+const inputState = reactive({ value: '', size: 'md', clearable: true, showCount: true, disabled: false, required: false, hasError: false })
+
+const textareaState = reactive({ value: '', rows: 3, showCount: true, disabled: false, hasError: false })
+
+const selectState = reactive({ value: 'vue', size: 'md', disabled: false, hasError: false })
 const selectOptions = computed(() => [
   { value: 'vue', label: 'Vue 3', note: 'Composition API' },
   { value: 'vite', label: 'Vite', note: t('Build tool', '构建工具') },
@@ -115,50 +130,32 @@ const selectOptions = computed(() => [
   { value: 'old', label: t('Disabled item', '禁用项'), disabled: true },
 ])
 
-const switchState = reactive({
-  checked: true,
-  size: 'md',
-  showLabel: true,
-  disabled: false,
-})
+const switchState = reactive({ checked: true, size: 'md', showLabel: true, disabled: false })
+const checkboxState = reactive({ checked: true, withDesc: true, disabled: false })
 
-const checkboxState = reactive({
-  checked: true,
-  withDesc: true,
-  disabled: false,
-})
+const radioState = reactive({ value: 'standard', direction: 'vertical', disabled: false })
+const radioOptions = computed(() => [
+  { value: 'standard', label: t('Standard', '标准模式'), note: t('Balanced spacing for everyday UI.', '适合大多数常规界面。') },
+  { value: 'compact', label: t('Compact', '紧凑模式'), note: t('Higher density for tables and tools.', '适合表格和工具栏。') },
+  { value: 'locked', label: t('Disabled option', '禁用选项'), disabled: true },
+])
 
-const progressState = reactive({
-  variant: 'ring',
-  tone: 'accent',
-  value: 68,
-  showValue: true,
-})
+const progressState = reactive({ variant: 'bar', tone: 'accent', value: 64, showValue: true })
 
-const alertState = reactive({
-  tone: 'info',
-  withTitle: true,
-  compact: false,
-  closable: false,
-  key: 0,
-})
+const alertState = reactive({ tone: 'info', withTitle: true, compact: false, closable: false, key: 0 })
 
-const emptyState = reactive({
-  compact: false,
-  withAction: true,
-})
+const cardState = reactive({ padding: 'md', hoverable: true, withFooter: true })
 
-const dialogState = reactive({
-  open: false,
-  size: 'md',
-  showClose: true,
-  closeOnOverlay: true,
-})
+const accordionState = reactive({ value: 'a', multiple: false })
+const accordionItems = computed(() => [
+  { value: 'a', title: t('How do I customize colors?', '怎么改主题色？'), content: t('Override --accent and --button-primary in your global CSS after importing style.css.', '引入 style.css 之后，在全局 CSS 里覆盖 --accent 和 --button-primary 就行。') },
+  { value: 'b', title: t('Does it support dark mode?', '支持深色模式吗？'), content: t('Yes. Set data-theme="night" on the html element or call useAppearance().toggleTheme().', '支持。给 html 加上 data-theme="night"，或者调用 useAppearance().toggleTheme()。') },
+  { value: 'c', title: t('Can I import one component?', '可以只引单个组件吗？'), content: t('Yes. Import any component directly from @jinyia-ui/ui.', '可以，直接从 @jinyia-ui/ui 按需 import 就行。') },
+])
 
-const toastState = reactive({
-  tone: 'info',
-  duration: 4200,
-})
+const emptyState = reactive({ compact: false, withAction: true })
+const dialogState = reactive({ open: false, size: 'md', showClose: true, closeOnOverlay: true })
+const toastState = reactive({ tone: 'info', duration: 4200 })
 
 function triggerToast(tone = toastState.tone) {
   const titles = {
@@ -178,14 +175,16 @@ function triggerToast(tone = toastState.tone) {
 
 let alertResetTimer = null
 function onAlertClose() {
-  alertResetTimer = setTimeout(() => {
-    alertState.key += 1
-  }, 1500)
+  alertResetTimer = setTimeout(() => { alertState.key += 1 }, 1500)
 }
-
 onBeforeUnmount(() => {
   if (alertResetTimer) clearTimeout(alertResetTimer)
 })
+
+function scrollToSection(id) {
+  const el = document.getElementById(id)
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
 
 const liveCode = computed(() => {
   switch (current.value.slug) {
@@ -200,70 +199,38 @@ const liveCode = computed(() => {
     }
     case 'tabs':
       return `<YTabs v-model="active" :items="items" label="Range" />`
-    case 'badge': {
-      const attrs = [`tone="${badgeState.tone}"`]
-      if (badgeState.size !== 'md') attrs.push(`size="${badgeState.size}"`)
-      return `<YBadge ${attrs.join(' ')}>${badgeState.label}</YBadge>`
-    }
-    case 'input': {
-      const attrs = ['v-model="value"', 'label="Name"', 'placeholder="Enter text"']
-      if (inputState.size !== 'md') attrs.push(`size="${inputState.size}"`)
-      if (inputState.clearable) attrs.push('clearable')
-      if (inputState.showCount) attrs.push('show-count :maxlength="24"')
-      if (inputState.required) attrs.push('required')
-      if (inputState.disabled) attrs.push('disabled')
-      if (inputState.hasError) attrs.push('error="Please enter a value"')
-      return `<YInput\n  ${attrs.join('\n  ')}\n/>`
-    }
-    case 'select': {
-      const attrs = ['v-model="value"', 'label="Stack"', ':options="options"']
-      if (selectState.size !== 'md') attrs.push(`size="${selectState.size}"`)
-      if (selectState.disabled) attrs.push('disabled')
-      if (selectState.hasError) attrs.push('error="Pick one option"')
-      return `<YSelect\n  ${attrs.join('\n  ')}\n/>`
-    }
-    case 'switch': {
-      const attrs = ['v-model="enabled"', 'label="Auto-save"']
-      if (switchState.showLabel) attrs.push('show-label')
-      if (switchState.size !== 'md') attrs.push(`size="${switchState.size}"`)
-      if (switchState.disabled) attrs.push('disabled')
-      return `<YSwitch ${attrs.join(' ')} />`
-    }
-    case 'checkbox': {
-      const attrs = ['v-model="checked"', 'label="Keyboard navigation"']
-      if (checkboxState.withDesc) attrs.push('description="Tab loop and Escape support"')
-      if (checkboxState.disabled) attrs.push('disabled')
-      return `<YCheckbox ${attrs.join(' ')} />`
-    }
-    case 'progress': {
-      const attrs = [`v-model:value="progress"`]
-      if (progressState.variant === 'ring') attrs.push('variant="ring" sublabel="Done"')
-      else attrs.push('label="Syncing"')
-      if (progressState.tone !== 'accent') attrs.push(`tone="${progressState.tone}"`)
-      if (!progressState.showValue) attrs.push(':show-value="false"')
-      return `<YProgress ${attrs.join(' ')} />`
-    }
-    case 'alert': {
-      const attrs = [`tone="${alertState.tone}"`]
-      if (alertState.withTitle) attrs.push('title="Heads up"')
-      if (alertState.compact) attrs.push('compact')
-      if (alertState.closable) attrs.push('closable')
-      return `<YAlert ${attrs.join(' ')}>Your changes are ready to review.</YAlert>`
-    }
-    case 'empty': {
-      const attrs = ['title="No results"', 'description="Try adjusting your search."']
-      if (emptyState.compact) attrs.push('compact')
-      if (!emptyState.withAction) return `<YEmpty ${attrs.join(' ')} />`
-      return `<YEmpty ${attrs.join(' ')}>\n  <template #action>\n    <YButton variant="outline" size="sm">Reset</YButton>\n  </template>\n</YEmpty>`
-    }
-    case 'dialog': {
-      const attrs = ['v-model="open"', 'title="Dialog title"', `size="${dialogState.size}"`]
-      if (!dialogState.showClose) attrs.push(':show-close="false"')
-      if (!dialogState.closeOnOverlay) attrs.push(':close-on-overlay="false"')
-      return `<YDialog ${attrs.join(' ')}>\n  <p>Dialog body content</p>\n</YDialog>`
-    }
+    case 'badge':
+      return `<YBadge tone="${badgeState.tone}"${badgeState.size !== 'md' ? ` size="${badgeState.size}"` : ''}>${badgeState.label}</YBadge>`
+    case 'tag':
+      return `<YTag tone="${tagState.tone}"${tagState.size !== 'md' ? ` size="${tagState.size}"` : ''}${tagState.closable ? ' closable' : ''}>Vue 3</YTag>`
+    case 'avatar':
+      return `<YAvatar name="${avatarState.name}" size="${avatarState.size}" shape="${avatarState.shape}" />`
+    case 'input':
+      return `<YInput v-model="value" label="Name"${inputState.size !== 'md' ? ` size="${inputState.size}"` : ''}${inputState.clearable ? ' clearable' : ''}${inputState.showCount ? ' show-count :maxlength="24"' : ''}${inputState.hasError ? ' error="Required"' : ''} />`
+    case 'textarea':
+      return `<YTextarea v-model="bio" label="Notes" :rows="${textareaState.rows}"${textareaState.showCount ? ' show-count :maxlength="160"' : ''}${textareaState.hasError ? ' error="Too short"' : ''} />`
+    case 'select':
+      return `<YSelect v-model="value" label="Stack" :options="options"${selectState.size !== 'md' ? ` size="${selectState.size}"` : ''}${selectState.disabled ? ' disabled' : ''} />`
+    case 'switch':
+      return `<YSwitch v-model="enabled" label="Auto-save"${switchState.showLabel ? ' show-label' : ''}${switchState.size !== 'md' ? ` size="${switchState.size}"` : ''} />`
+    case 'checkbox':
+      return `<YCheckbox v-model="checked" label="Keyboard navigation"${checkboxState.withDesc ? ' description="Tab loop and Escape support"' : ''} />`
+    case 'radio':
+      return `<YRadioGroup v-model="mode" label="Layout" direction="${radioState.direction}" :options="options" />`
+    case 'progress':
+      return `<YProgress v-model:value="progress"${progressState.variant === 'ring' ? ' variant="ring" sublabel="Done"' : ' label="Syncing"'}${progressState.tone !== 'accent' ? ` tone="${progressState.tone}"` : ''} />`
+    case 'alert':
+      return `<YAlert tone="${alertState.tone}"${alertState.withTitle ? ' title="Heads up"' : ''}${alertState.compact ? ' compact' : ''}${alertState.closable ? ' closable' : ''}>Your changes are ready.</YAlert>`
+    case 'card':
+      return `<YCard title="Card title" subtitle="Short note" padding="${cardState.padding}"${cardState.hoverable ? ' hoverable' : ''}>\n  <p>Main content goes here.</p>\n</YCard>`
+    case 'accordion':
+      return `<YAccordion v-model="open" :items="items"${accordionState.multiple ? ' multiple' : ''} />`
+    case 'empty':
+      return `<YEmpty title="No results" description="Try another keyword."${emptyState.compact ? ' compact' : ''} />`
+    case 'dialog':
+      return `<YDialog v-model="open" title="Dialog title" size="${dialogState.size}" />`
     case 'toast':
-      return `pushToast({\n  title: 'Saved',\n  message: 'Your changes are live.',\n  tone: '${toastState.tone}',\n  duration: ${toastState.duration},\n})`
+      return `pushToast({ title: 'Saved', message: 'Changes are live.', tone: '${toastState.tone}', duration: ${toastState.duration} })`
     default:
       return ''
   }
@@ -278,49 +245,15 @@ async function copyLiveCode() {
   })
 }
 
-const variantOptions = [
-  { value: 'ink', label: 'ink' },
-  { value: 'outline', label: 'outline' },
-  { value: 'paper', label: 'paper' },
-  { value: 'quiet', label: 'quiet' },
-  { value: 'danger', label: 'danger' },
-]
-const sizeOptions3 = [
-  { value: 'sm', label: 'sm' },
-  { value: 'md', label: 'md' },
-  { value: 'lg', label: 'lg' },
-]
-const sizeOptions2 = [
-  { value: 'sm', label: 'sm' },
-  { value: 'md', label: 'md' },
-]
-const badgeToneOptions = [
-  { value: 'indigo', label: 'indigo' },
-  { value: 'moss', label: 'moss' },
-  { value: 'ochre', label: 'ochre' },
-  { value: 'cinnabar', label: 'cinnabar' },
-  { value: 'ink', label: 'ink' },
-]
-const progressToneOptions = [
-  { value: 'accent', label: 'accent' },
-  { value: 'success', label: 'success' },
-  { value: 'warning', label: 'warning' },
-  { value: 'danger', label: 'danger' },
-]
-const alertToneOptions = [
-  { value: 'info', label: 'info' },
-  { value: 'success', label: 'success' },
-  { value: 'warning', label: 'warning' },
-  { value: 'danger', label: 'danger' },
-  { value: 'neutral', label: 'neutral' },
-]
-const toastToneOptions = [
-  { value: 'ink', label: 'ink' },
-  { value: 'info', label: 'info' },
-  { value: 'success', label: 'success' },
-  { value: 'warning', label: 'warning' },
-  { value: 'danger', label: 'danger' },
-]
+const opt = (arr) => arr.map((v) => ({ value: v, label: v }))
+const variantOptions = opt(['ink', 'outline', 'paper', 'quiet', 'danger'])
+const size3 = opt(['sm', 'md', 'lg'])
+const size2 = opt(['sm', 'md'])
+const tones5 = opt(['info', 'success', 'warning', 'danger', 'neutral'])
+const badgeTones = opt(['indigo', 'moss', 'ochre', 'cinnabar', 'ink'])
+const progressTones = opt(['accent', 'success', 'warning', 'danger'])
+const shapes = opt(['circle', 'rounded'])
+const dirs = opt(['vertical', 'horizontal'])
 </script>
 
 <template>
@@ -331,17 +264,16 @@ const toastToneOptions = [
       </YButton>
     </div>
 
+    <!-- Left sticky sidebar -->
     <aside class="docs-sidebar" :class="{ 'is-open': sidebarOpen }" :aria-label="t('Components list', '组件目录')">
-      <YInput
-        v-model="sidebarFilter"
-        size="sm"
-        clearable
-        :placeholder="t('Filter...', '筛选组件...')"
-      />
+      <YInput v-model="sidebarFilter" size="sm" clearable :placeholder="t('Filter 18...', '筛选 18 个组件...')" />
 
       <nav class="docs-sidebar__nav">
         <div v-for="group in filteredGroups" :key="group.key" class="docs-group">
-          <p class="docs-group__title">{{ tr(group.title) }}</p>
+          <p class="docs-group__title">
+            {{ tr(group.title) }}
+            <span>{{ group.items.length }}</span>
+          </p>
           <RouterLink
             v-for="item in group.items"
             :key="item.slug"
@@ -356,50 +288,58 @@ const toastToneOptions = [
       </nav>
     </aside>
 
+    <!-- Main docs content -->
     <article class="docs-content">
       <header class="docs-header">
-        <div class="docs-header__top">
-          <YBadge tone="info" size="sm">{{ tr(current.group) }}</YBadge>
-        </div>
+        <YBadge tone="info" size="sm">{{ tr(current.group) }}</YBadge>
         <h1 class="docs-title">
           {{ current.name }}
           <span>{{ tr(current.title) }}</span>
         </h1>
         <p class="docs-summary">{{ tr(current.summary) }}</p>
+
+        <button type="button" class="import-bar" @click="copyImport">
+          <code>{{ importLine }}</code>
+          <span>{{ t('Copy', '复制') }}</span>
+        </button>
       </header>
 
-      <section class="docs-section" :aria-label="t('Playground', '交互预览')">
+      <!-- Playground -->
+      <section id="sec-playground" class="docs-section">
         <h2 class="docs-h2">{{ t('Playground', '试试看') }}</h2>
 
         <div class="card playground">
           <div class="playground__stage stage-dots">
             <div v-if="current.slug === 'button'" :style="btn.block ? { width: '100%' } : undefined">
-              <YButton
-                :variant="btn.variant"
-                :size="btn.size"
-                :loading="btn.loading"
-                :disabled="btn.disabled"
-                :block="btn.block"
-                @click="triggerToast('success')"
-              >
+              <YButton :variant="btn.variant" :size="btn.size" :loading="btn.loading" :disabled="btn.disabled" :block="btn.block" @click="triggerToast('success')">
                 {{ btn.label }}
               </YButton>
             </div>
 
-            <YTabs
-              v-else-if="current.slug === 'tabs'"
-              v-model="tabsState.value"
-              :items="tabsItems"
-              :label="t('Tabs preview', '分段标签预览')"
-            />
+            <YTabs v-else-if="current.slug === 'tabs'" v-model="tabsState.value" :items="tabsItems" :label="t('Tabs preview', '分段标签预览')" />
 
-            <YBadge
-              v-else-if="current.slug === 'badge'"
-              :tone="badgeState.tone"
-              :size="badgeState.size"
-            >
+            <YBadge v-else-if="current.slug === 'badge'" :tone="badgeState.tone" :size="badgeState.size">
               {{ badgeState.label }}
             </YBadge>
+
+            <div v-else-if="current.slug === 'tag'" class="stage-row">
+              <YTag
+                v-for="(item, idx) in tagState.items"
+                :key="item"
+                :tone="tagState.tone"
+                :size="tagState.size"
+                :closable="tagState.closable"
+                @close="removeTag(idx)"
+              >
+                {{ item }}
+              </YTag>
+            </div>
+
+            <div v-else-if="current.slug === 'avatar'" class="stage-row">
+              <YAvatar :name="avatarState.name" :size="avatarState.size" :shape="avatarState.shape" />
+              <YAvatar name="Alex Chen" :size="avatarState.size" :shape="avatarState.shape" />
+              <YAvatar name="Nina Wu" :size="avatarState.size" :shape="avatarState.shape" />
+            </div>
 
             <div v-else-if="current.slug === 'input'" class="stage-box">
               <YInput
@@ -413,7 +353,19 @@ const toastToneOptions = [
                 :required="inputState.required"
                 :disabled="inputState.disabled"
                 :error="inputState.hasError ? t('Please enter a value', '请填写有效内容') : ''"
-                :hint="t('Type to see the clear button and counter.', '输入文字就能看到清空按钮和字数。')"
+              />
+            </div>
+
+            <div v-else-if="current.slug === 'textarea'" class="stage-box">
+              <YTextarea
+                v-model="textareaState.value"
+                :label="t('Notes', '备注说明')"
+                :placeholder="t('Write a short note...', '写点补充说明...')"
+                :rows="textareaState.rows"
+                :maxlength="160"
+                :show-count="textareaState.showCount"
+                :disabled="textareaState.disabled"
+                :error="textareaState.hasError ? t('Please add more detail', '请再多写一点内容') : ''"
               />
             </div>
 
@@ -428,22 +380,13 @@ const toastToneOptions = [
               />
             </div>
 
-            <YSwitch
-              v-else-if="current.slug === 'switch'"
-              v-model="switchState.checked"
-              :label="t('Auto-save', '自动保存')"
-              :show-label="switchState.showLabel"
-              :size="switchState.size"
-              :disabled="switchState.disabled"
-            />
+            <YSwitch v-else-if="current.slug === 'switch'" v-model="switchState.checked" :label="t('Auto-save', '自动保存')" :show-label="switchState.showLabel" :size="switchState.size" :disabled="switchState.disabled" />
 
-            <YCheckbox
-              v-else-if="current.slug === 'checkbox'"
-              v-model="checkboxState.checked"
-              :label="t('Keyboard navigation', '启用键盘导航')"
-              :description="checkboxState.withDesc ? t('Tab loop and Escape support', '支持 Tab 循环和 Esc 关闭') : ''"
-              :disabled="checkboxState.disabled"
-            />
+            <YCheckbox v-else-if="current.slug === 'checkbox'" v-model="checkboxState.checked" :label="t('Keyboard navigation', '启用键盘导航')" :description="checkboxState.withDesc ? t('Tab loop and Escape support', '支持 Tab 循环和 Esc 关闭') : ''" :disabled="checkboxState.disabled" />
+
+            <div v-else-if="current.slug === 'radio'" class="stage-box">
+              <YRadioGroup v-model="radioState.value" :label="t('Layout density', '布局密度')" :direction="radioState.direction" :options="radioOptions" :disabled="radioState.disabled" />
+            </div>
 
             <div v-else-if="current.slug === 'progress'" class="stage-box stage-center">
               <YProgress
@@ -451,31 +394,37 @@ const toastToneOptions = [
                 :variant="progressState.variant"
                 :tone="progressState.tone"
                 :show-value="progressState.showValue"
-                :label="progressState.variant === 'bar' ? t('Syncing', '同步进度') : ''"
+                :label="progressState.variant === 'bar' ? t('Syncing (drag me)', '同步进度（可拖动）') : ''"
                 :sublabel="progressState.variant === 'ring' ? t('Done', '完成度') : ''"
                 :size="112"
               />
             </div>
 
             <div v-else-if="current.slug === 'alert'" class="stage-box">
-              <YAlert
-                :key="alertState.key"
-                :tone="alertState.tone"
-                :title="alertState.withTitle ? t('Heads up', '提醒') : ''"
-                :compact="alertState.compact"
-                :closable="alertState.closable"
-                @close="onAlertClose"
-              >
-                {{ t('Your changes are ready to review. Dismissing resets this preview.', '改动已准备好。关掉后过一会儿会自动恢复，方便继续看。') }}
+              <YAlert :key="alertState.key" :tone="alertState.tone" :title="alertState.withTitle ? t('Heads up', '提醒') : ''" :compact="alertState.compact" :closable="alertState.closable" @close="onAlertClose">
+                {{ t('Your changes are ready to review.', '改动已准备好，可以继续了。') }}
               </YAlert>
             </div>
 
+            <div v-else-if="current.slug === 'card'" class="stage-box">
+              <YCard :title="t('Project summary', '项目概览')" :subtitle="t('Updated 5 minutes ago', '5 分钟前更新')" :padding="cardState.padding" :hoverable="cardState.hoverable">
+                <template #extra>
+                  <YBadge tone="success" size="sm">{{ t('Active', '进行中') }}</YBadge>
+                </template>
+                <p>{{ t('Clean container for grouped forms, metrics, or release notes.', '适合用来装表单、数据或更新说明。') }}</p>
+                <template v-if="cardState.withFooter" #footer>
+                  <YButton variant="quiet" size="sm">{{ t('Cancel', '取消') }}</YButton>
+                  <YButton size="sm">{{ t('Save', '保存') }}</YButton>
+                </template>
+              </YCard>
+            </div>
+
+            <div v-else-if="current.slug === 'accordion'" class="stage-box">
+              <YAccordion v-model="accordionState.value" :items="accordionItems" :multiple="accordionState.multiple" />
+            </div>
+
             <div v-else-if="current.slug === 'empty'" class="stage-box">
-              <YEmpty
-                :title="t('No results', '没找到结果')"
-                :description="t('Try adjusting your search or reset filters.', '换个关键词试试，或者先重置筛选。')"
-                :compact="emptyState.compact"
-              >
+              <YEmpty :title="t('No results', '没找到结果')" :description="t('Try adjusting your search or reset filters.', '换个关键词试试，或者先重置筛选。')" :compact="emptyState.compact">
                 <template v-if="emptyState.withAction" #action>
                   <YButton variant="outline" size="sm">{{ t('Reset', '重置') }}</YButton>
                 </template>
@@ -495,7 +444,7 @@ const toastToneOptions = [
           <div class="playground__controls">
             <template v-if="current.slug === 'button'">
               <YSelect v-model="btn.variant" label="variant" size="sm" :options="variantOptions" />
-              <YSelect v-model="btn.size" label="size" size="sm" :options="sizeOptions3" />
+              <YSelect v-model="btn.size" label="size" size="sm" :options="size3" />
               <YInput v-model="btn.label" :label="t('Label', '文案')" size="sm" :maxlength="14" />
               <div class="ctrl-checks">
                 <YSwitch v-model="btn.loading" label="loading" show-label size="sm" />
@@ -512,24 +461,46 @@ const toastToneOptions = [
             </template>
 
             <template v-else-if="current.slug === 'badge'">
-              <YSelect v-model="badgeState.tone" label="tone" size="sm" :options="badgeToneOptions" />
-              <YSelect v-model="badgeState.size" label="size" size="sm" :options="sizeOptions2" />
+              <YSelect v-model="badgeState.tone" label="tone" size="sm" :options="badgeTones" />
+              <YSelect v-model="badgeState.size" label="size" size="sm" :options="size2" />
               <YInput v-model="badgeState.label" :label="t('Label', '文案')" size="sm" :maxlength="14" />
             </template>
 
+            <template v-else-if="current.slug === 'tag'">
+              <YSelect v-model="tagState.tone" label="tone" size="sm" :options="tones5" />
+              <YSelect v-model="tagState.size" label="size" size="sm" :options="size2" />
+              <div class="ctrl-checks">
+                <YSwitch v-model="tagState.closable" label="closable" show-label size="sm" />
+              </div>
+            </template>
+
+            <template v-else-if="current.slug === 'avatar'">
+              <YInput v-model="avatarState.name" label="name" size="sm" :maxlength="20" />
+              <YSelect v-model="avatarState.size" label="size" size="sm" :options="size3" />
+              <YSelect v-model="avatarState.shape" label="shape" size="sm" :options="shapes" />
+            </template>
+
             <template v-else-if="current.slug === 'input'">
-              <YSelect v-model="inputState.size" label="size" size="sm" :options="sizeOptions2" />
+              <YSelect v-model="inputState.size" label="size" size="sm" :options="size2" />
               <div class="ctrl-checks">
                 <YSwitch v-model="inputState.clearable" label="clearable" show-label size="sm" />
                 <YSwitch v-model="inputState.showCount" label="showCount" show-label size="sm" />
-                <YSwitch v-model="inputState.required" label="required" show-label size="sm" />
                 <YSwitch v-model="inputState.disabled" label="disabled" show-label size="sm" />
                 <YSwitch v-model="inputState.hasError" label="error" show-label size="sm" />
               </div>
             </template>
 
+            <template v-else-if="current.slug === 'textarea'">
+              <YSelect v-model="textareaState.rows" label="rows" size="sm" :options="[{ value: 2, label: '2' }, { value: 3, label: '3' }, { value: 5, label: '5' }]" />
+              <div class="ctrl-checks">
+                <YSwitch v-model="textareaState.showCount" label="showCount" show-label size="sm" />
+                <YSwitch v-model="textareaState.disabled" label="disabled" show-label size="sm" />
+                <YSwitch v-model="textareaState.hasError" label="error" show-label size="sm" />
+              </div>
+            </template>
+
             <template v-else-if="current.slug === 'select'">
-              <YSelect v-model="selectState.size" label="size" size="sm" :options="sizeOptions2" />
+              <YSelect v-model="selectState.size" label="size" size="sm" :options="size2" />
               <div class="ctrl-checks">
                 <YSwitch v-model="selectState.disabled" label="disabled" show-label size="sm" />
                 <YSwitch v-model="selectState.hasError" label="error" show-label size="sm" />
@@ -537,7 +508,7 @@ const toastToneOptions = [
             </template>
 
             <template v-else-if="current.slug === 'switch'">
-              <YSelect v-model="switchState.size" label="size" size="sm" :options="sizeOptions2" />
+              <YSelect v-model="switchState.size" label="size" size="sm" :options="size2" />
               <div class="ctrl-checks">
                 <YSwitch v-model="switchState.showLabel" label="showLabel" show-label size="sm" />
                 <YSwitch v-model="switchState.disabled" label="disabled" show-label size="sm" />
@@ -551,14 +522,16 @@ const toastToneOptions = [
               </div>
             </template>
 
+            <template v-else-if="current.slug === 'radio'">
+              <YSelect v-model="radioState.direction" label="direction" size="sm" :options="dirs" />
+              <div class="ctrl-checks">
+                <YSwitch v-model="radioState.disabled" label="disabled" show-label size="sm" />
+              </div>
+            </template>
+
             <template v-else-if="current.slug === 'progress'">
-              <YSelect
-                v-model="progressState.variant"
-                label="variant"
-                size="sm"
-                :options="[{ value: 'ring', label: 'ring' }, { value: 'bar', label: 'bar' }]"
-              />
-              <YSelect v-model="progressState.tone" label="tone" size="sm" :options="progressToneOptions" />
+              <YSelect v-model="progressState.variant" label="variant" size="sm" :options="opt(['bar', 'ring'])" />
+              <YSelect v-model="progressState.tone" label="tone" size="sm" :options="progressTones" />
               <div class="ctrl-checks">
                 <YButton variant="outline" size="sm" @click="progressState.value = Math.max(0, progressState.value - 15)">−15%</YButton>
                 <YButton variant="outline" size="sm" @click="progressState.value = Math.min(100, progressState.value + 15)">+15%</YButton>
@@ -567,11 +540,31 @@ const toastToneOptions = [
             </template>
 
             <template v-else-if="current.slug === 'alert'">
-              <YSelect v-model="alertState.tone" label="tone" size="sm" :options="alertToneOptions" />
+              <YSelect v-model="alertState.tone" label="tone" size="sm" :options="tones5" />
               <div class="ctrl-checks">
                 <YSwitch v-model="alertState.withTitle" label="title" show-label size="sm" />
                 <YSwitch v-model="alertState.compact" label="compact" show-label size="sm" />
                 <YSwitch v-model="alertState.closable" label="closable" show-label size="sm" />
+              </div>
+            </template>
+
+            <template v-else-if="current.slug === 'card'">
+              <YSelect v-model="cardState.padding" label="padding" size="sm" :options="size3" />
+              <div class="ctrl-checks">
+                <YSwitch v-model="cardState.hoverable" label="hoverable" show-label size="sm" />
+                <YSwitch v-model="cardState.withFooter" :label="t('Footer', '底部栏')" show-label size="sm" />
+              </div>
+            </template>
+
+            <template v-else-if="current.slug === 'accordion'">
+              <div class="ctrl-checks">
+                <YSwitch
+                  :model-value="accordionState.multiple"
+                  label="multiple"
+                  show-label
+                  size="sm"
+                  @update:model-value="(v) => { accordionState.multiple = v; accordionState.value = v ? ['a'] : 'a' }"
+                />
               </div>
             </template>
 
@@ -583,7 +576,7 @@ const toastToneOptions = [
             </template>
 
             <template v-else-if="current.slug === 'dialog'">
-              <YSelect v-model="dialogState.size" label="size" size="sm" :options="sizeOptions3" />
+              <YSelect v-model="dialogState.size" label="size" size="sm" :options="size3" />
               <div class="ctrl-checks">
                 <YSwitch v-model="dialogState.showClose" label="showClose" show-label size="sm" />
                 <YSwitch v-model="dialogState.closeOnOverlay" :label="t('Overlay close', '点遮罩关闭')" show-label size="sm" />
@@ -591,24 +584,15 @@ const toastToneOptions = [
             </template>
 
             <template v-else-if="current.slug === 'toast'">
-              <YSelect v-model="toastState.tone" label="tone" size="sm" :options="toastToneOptions" />
-              <YSelect
-                v-model="toastState.duration"
-                label="duration"
-                size="sm"
-                :options="[
-                  { value: 2400, label: '2400ms' },
-                  { value: 4200, label: '4200ms' },
-                  { value: 0, label: t('Stay open', '不自动关') },
-                ]"
-              />
+              <YSelect v-model="toastState.tone" label="tone" size="sm" :options="['ink', 'info', 'success', 'warning', 'danger'].map((v) => ({ value: v, label: v }))" />
+              <YSelect v-model="toastState.duration" label="duration" size="sm" :options="[{ value: 2400, label: '2400ms' }, { value: 4200, label: '4200ms' }, { value: 0, label: t('Stay open', '不自动关') }]" />
             </template>
           </div>
 
           <div class="playground__code">
             <div class="code-box playground__code-box">
               <pre>{{ liveCode }}</pre>
-              <YButton class="code-box__copy copy-surface" variant="outline" size="sm" @click="copyLiveCode">
+              <YButton class="code-box__copy" variant="outline" size="sm" @click="copyLiveCode">
                 {{ t('Copy', '复制') }}
               </YButton>
             </div>
@@ -616,10 +600,11 @@ const toastToneOptions = [
         </div>
       </section>
 
-      <section class="docs-section">
+      <!-- API tables -->
+      <section id="sec-api" class="docs-section">
         <h2 class="docs-h2">API</h2>
 
-        <div class="card api-card">
+        <div id="sec-props" class="card api-card">
           <h3 class="api-card__title">Props</h3>
           <div class="api-scroll">
             <table class="api-table">
@@ -643,7 +628,7 @@ const toastToneOptions = [
           </div>
         </div>
 
-        <div v-if="current.events.length" class="card api-card">
+        <div v-if="current.events.length" id="sec-events" class="card api-card">
           <h3 class="api-card__title">Events</h3>
           <div class="api-scroll">
             <table class="api-table">
@@ -665,7 +650,7 @@ const toastToneOptions = [
           </div>
         </div>
 
-        <div v-if="current.slots.length" class="card api-card">
+        <div v-if="current.slots.length" id="sec-slots" class="card api-card">
           <h3 class="api-card__title">Slots</h3>
           <div class="api-scroll">
             <table class="api-table">
@@ -686,6 +671,7 @@ const toastToneOptions = [
         </div>
       </section>
 
+      <!-- Prev / Next -->
       <nav class="docs-pager" :aria-label="t('Component pagination', '组件切换')">
         <RouterLink v-if="prevComp" :to="`/components/${prevComp.slug}`" class="card pager-card">
           <span>{{ t('← Previous', '← 上一个') }}</span>
@@ -693,31 +679,34 @@ const toastToneOptions = [
         </RouterLink>
         <div v-else></div>
 
-        <RouterLink
-          v-if="nextComp"
-          :to="`/components/${nextComp.slug}`"
-          class="card pager-card pager-card--next"
-        >
+        <RouterLink v-if="nextComp" :to="`/components/${nextComp.slug}`" class="card pager-card pager-card--next">
           <span>{{ t('Next →', '下一个 →') }}</span>
           <strong>{{ nextComp.name }} · {{ tr(nextComp.title) }}</strong>
         </RouterLink>
       </nav>
     </article>
 
-    <YDialog
-      v-model="dialogState.open"
-      :title="t('Preview dialog', '弹窗预览')"
-      :size="dialogState.size"
-      :show-close="dialogState.showClose"
-      :close-on-overlay="dialogState.closeOnOverlay"
-    >
+    <!-- Right sticky TOC -->
+    <aside class="docs-toc" :aria-label="t('On this page', '本页目录')">
+      <p class="docs-toc__title">{{ t('On this page', '本页目录') }}</p>
+      <ul class="docs-toc__list">
+        <li><button type="button" @click="scrollToSection('sec-playground')">{{ t('Playground', '试试看') }}</button></li>
+        <li><button type="button" @click="scrollToSection('sec-props')">Props</button></li>
+        <li v-if="current.events.length"><button type="button" @click="scrollToSection('sec-events')">Events</button></li>
+        <li v-if="current.slots.length"><button type="button" @click="scrollToSection('sec-slots')">Slots</button></li>
+      </ul>
+
+      <div class="docs-install">
+        <p>{{ t('Install', '安装') }}</p>
+        <button type="button" class="docs-install__btn" @click="copyInstall">
+          <code>npm i @jinyia-ui/ui</code>
+        </button>
+      </div>
+    </aside>
+
+    <YDialog v-model="dialogState.open" :title="t('Preview dialog', '弹窗预览')" :size="dialogState.size" :show-close="dialogState.showClose" :close-on-overlay="dialogState.closeOnOverlay">
       <p class="dialog-copy">
-        {{
-          t(
-            `Using ${dialogState.size} width. Tab stays trapped inside and Escape closes it.`,
-            `当前是 ${dialogState.size} 宽度，打开时焦点留在里面，按 Esc 就能关掉。`,
-          )
-        }}
+        {{ t(`Using ${dialogState.size} width. Tab stays trapped inside and Escape closes it.`, `当前是 ${dialogState.size} 宽度，打开时焦点留在里面，按 Esc 就能关掉。`) }}
       </p>
       <template #footer>
         <YButton variant="quiet" @click="dialogState.open = false">{{ t('Cancel', '取消') }}</YButton>
@@ -728,10 +717,11 @@ const toastToneOptions = [
 </template>
 
 <style scoped>
+/* 3-column modern Vue docs layout */
 .docs-layout {
   display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
-  gap: 32px;
+  grid-template-columns: 220px minmax(0, 1fr) 184px;
+  gap: 28px;
   padding-top: 28px;
   padding-bottom: 24px;
   align-items: start;
@@ -741,6 +731,7 @@ const toastToneOptions = [
   display: none;
 }
 
+/* Left sidebar */
 .docs-sidebar {
   position: sticky;
   top: calc(var(--header-h) + 24px);
@@ -755,20 +746,29 @@ const toastToneOptions = [
 .docs-sidebar__nav {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .docs-group {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 
 .docs-group__title {
-  padding: 0 10px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px 5px;
   color: var(--text-3);
   font-size: 11.5px;
   font-weight: 700;
+}
+
+.docs-group__title span {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  opacity: 0.7;
 }
 
 .docs-link {
@@ -776,7 +776,7 @@ const toastToneOptions = [
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 10px;
+  padding: 7px 10px;
   color: var(--text-2);
   border-radius: 10px;
   font-size: 13px;
@@ -784,13 +784,13 @@ const toastToneOptions = [
 
 .docs-link span {
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
 }
 
 .docs-link small {
   color: var(--text-3);
-  font-size: 11.5px;
+  font-size: 11px;
 }
 
 .docs-link:hover {
@@ -807,6 +807,7 @@ const toastToneOptions = [
   color: var(--accent-ink);
 }
 
+/* Main content */
 .docs-content {
   min-width: 0;
   display: flex;
@@ -819,17 +820,14 @@ const toastToneOptions = [
   border-bottom: 1px solid var(--border);
 }
 
-.docs-header__top {
-  margin-bottom: 10px;
-}
-
 .docs-title {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
   gap: 12px;
+  margin-top: 10px;
   color: var(--text);
-  font-size: clamp(1.65rem, 2.8vw, 2.1rem);
+  font-size: clamp(1.6rem, 2.6vw, 2rem);
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.025em;
@@ -845,8 +843,44 @@ const toastToneOptions = [
   max-width: 66ch;
   margin-top: 10px;
   color: var(--text-2);
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.65;
+}
+
+.import-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 100%;
+  margin-top: 16px;
+  padding: 7px 8px 7px 12px;
+  color: var(--text-2);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.import-bar:hover {
+  border-color: var(--accent);
+}
+
+.import-bar code {
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.import-bar span {
+  padding: 3px 8px;
+  color: var(--accent-ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 650;
 }
 
 .docs-section {
@@ -861,6 +895,7 @@ const toastToneOptions = [
   font-weight: 750;
 }
 
+/* Playground */
 .playground {
   overflow: hidden;
   padding: 0;
@@ -869,8 +904,8 @@ const toastToneOptions = [
 .playground__stage {
   display: grid;
   place-items: center;
-  min-height: 196px;
-  padding: 32px 24px;
+  min-height: 192px;
+  padding: 30px 24px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -887,6 +922,7 @@ const toastToneOptions = [
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 10px;
 }
 
@@ -902,7 +938,7 @@ const toastToneOptions = [
 
 .playground__controls > :deep(.y-select),
 .playground__controls > :deep(.y-input) {
-  width: 156px;
+  width: 148px;
 }
 
 .ctrl-checks {
@@ -948,6 +984,7 @@ const toastToneOptions = [
   color: var(--accent);
 }
 
+/* API tables */
 .api-card {
   padding: 18px 20px 8px;
 }
@@ -965,7 +1002,7 @@ const toastToneOptions = [
 
 .api-table {
   width: 100%;
-  min-width: 560px;
+  min-width: 520px;
   border-collapse: collapse;
   text-align: left;
   font-size: 12.5px;
@@ -1003,11 +1040,12 @@ const toastToneOptions = [
   font-size: 11.5px;
 }
 
+/* Pager */
 .docs-pager {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
 .pager-card {
@@ -1036,13 +1074,96 @@ const toastToneOptions = [
   text-align: right;
 }
 
+/* Right TOC */
+.docs-toc {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 16px;
+  border-left: 1px solid var(--border);
+}
+
+.docs-toc__title {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 720;
+}
+
+.docs-toc__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.docs-toc__list button {
+  padding: 2px 0;
+  color: var(--text-3);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 12.5px;
+  text-align: left;
+}
+
+.docs-toc__list button:hover {
+  color: var(--accent);
+}
+
+.docs-install {
+  margin-top: 10px;
+  padding: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.docs-install p {
+  color: var(--text-3);
+  font-size: 11px;
+  font-weight: 650;
+  margin-bottom: 6px;
+}
+
+.docs-install__btn {
+  display: block;
+  width: 100%;
+  padding: 6px 8px;
+  color: var(--accent-ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.docs-install__btn:hover {
+  border-color: var(--accent);
+}
+
 .dialog-copy {
   color: var(--text-2);
   font-size: 13.5px;
   line-height: 1.7;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1180px) {
+  .docs-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .docs-toc {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
   .docs-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;

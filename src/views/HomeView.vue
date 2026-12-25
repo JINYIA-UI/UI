@@ -2,17 +2,22 @@
 import { computed, onBeforeUnmount, reactive, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import {
+  YAccordion,
+  YAvatar,
   YBadge,
   YButton,
   YCheckbox,
   YDialog,
   YInput,
   YProgress,
+  YRadioGroup,
   YSelect,
   YSwitch,
   YTabs,
+  YTag,
+  YTextarea,
 } from '@/components/ui'
-import { allComponents } from '@/data/components'
+import { allComponents, componentGroups } from '@/data/components'
 import { useAppearance } from '@/composables/useAppearance'
 import { useLocale } from '@/composables/useLocale'
 import { pushToast } from '@/composables/useToast'
@@ -28,7 +33,8 @@ const files = ['main.js', 'tokens.css', 'App.vue']
 
 const fileCode = {
   'main.js': `import { createApp } from 'vue'
-import JinyiaUI from '@/components/ui'
+import JinyiaUI from '@jinyia-ui/ui'
+import '@jinyia-ui/ui/style.css'
 import App from './App.vue'
 
 createApp(App).use(JinyiaUI).mount('#app')`,
@@ -72,6 +78,18 @@ const highlightedCode = computed(() => {
     })
     .join('\n')
 })
+
+const installCmd = 'npm install @jinyia-ui/ui'
+
+async function copyInstallCmd() {
+  const ok = await copyText(installCmd)
+  pushToast({
+    title: ok ? t('Copied', '已复制') : t('Copy failed', '复制失败'),
+    message: ok ? installCmd : '',
+    tone: ok ? 'success' : 'warning',
+    duration: 2000,
+  })
+}
 
 async function copyCurrentFile() {
   const ok = await copyText(fileCode[activeFile.value])
@@ -185,6 +203,17 @@ const usage = reactive({
   bandwidth: 42,
   requests: 78,
 })
+const blockAccordion = ref('q1')
+const blockAccordionItems = computed(() => [
+  { value: 'q1', title: t('CSS variable themes', 'CSS 变量主题'), content: t('Override --accent globally to rebrand every component.', '覆盖 --accent 即可切换整站主题色。') },
+  { value: 'q2', title: t('Dark mode support', '深色模式支持'), content: t('Toggle data-theme="night" on html anytime.', '随时切换 html 上的 data-theme="night"。') },
+])
+const blockPlan = ref('pro')
+const blockPlanOptions = computed(() => [
+  { value: 'free', label: t('Free', '免费版') },
+  { value: 'pro', label: t('Pro', '专业版') },
+])
+const blockNote = ref('')
 function addQuota() {
   usage.storage = Math.max(12, usage.storage - 18)
   usage.bandwidth = Math.max(10, usage.bandwidth - 14)
@@ -241,7 +270,7 @@ onBeforeUnmount(() => {
       <div class="container hero__grid">
         <div class="hero__left">
           <RouterLink to="/components/button" class="hero__pill">
-            {{ t("What's new in v0.2 →", '看看 v0.2 更新了什么 →') }}
+            {{ t("What's new in v0.3 · 18 components →", '看看 v0.3 · 18 个组件 →') }}
           </RouterLink>
 
           <h1 class="hero__title">
@@ -257,6 +286,11 @@ onBeforeUnmount(() => {
               {{ t('Explore theme', '查看配色') }}
             </YButton>
           </div>
+
+          <button type="button" class="hero__cmd" @click="copyInstallCmd">
+            <code>{{ installCmd }}</code>
+            <span>{{ t('Copy', '复制') }}</span>
+          </button>
         </div>
 
         <div class="hero__right">
@@ -464,17 +498,18 @@ onBeforeUnmount(() => {
 
         <div class="card block-card">
           <div class="block-head-row">
-            <div class="col-head">
-              <h3>{{ t('Usage', '资源用量') }}</h3>
-              <p>{{ t('Current billing cycle.', '当前周期使用情况。') }}</p>
+            <div class="avatar-row">
+              <YAvatar name="Jinyia UI" size="md" />
+              <div class="col-head">
+                <h3>{{ t('Team workspace', '团队空间') }}</h3>
+                <p>{{ t('Plan & feedback.', '版本与反馈。') }}</p>
+              </div>
             </div>
-            <YBadge tone="info">Pro</YBadge>
+            <YTag tone="info" size="sm">v0.3</YTag>
           </div>
-          <div class="usage-bars">
-            <YProgress v-model:value="usage.storage" :label="t('Storage', '存储空间')" />
-            <YProgress v-model:value="usage.bandwidth" :label="t('Bandwidth', '流量带宽')" tone="success" />
-            <YProgress v-model:value="usage.requests" :label="t('API requests', '请求次数')" tone="warning" />
-          </div>
+          <YRadioGroup v-model="blockPlan" direction="horizontal" :options="blockPlanOptions" />
+          <YAccordion v-model="blockAccordion" :items="blockAccordionItems" />
+          <YTextarea v-model="blockNote" :placeholder="t('Quick note...', '留一句备注...')" :rows="2" />
           <YButton variant="paper" block class="col-bottom-btn" @click="addQuota">
             {{ t('Add quota', '扩充额度') }}
           </YButton>
@@ -526,25 +561,34 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <!-- Bottom compact 12-component index -->
+    <!-- Bottom grouped 18-component index -->
     <section class="container index-section">
       <div class="index-head">
         <h2>{{ t('Components', '全部组件') }}</h2>
         <RouterLink to="/components/button" class="index-more">{{ t('Open docs →', '进入文档 →') }}</RouterLink>
       </div>
-      <div class="catalog-grid">
-        <RouterLink
-          v-for="item in allComponents"
-          :key="item.slug"
-          :to="`/components/${item.slug}`"
-          class="card catalog-card"
-        >
-          <div class="catalog-card__head">
-            <strong>{{ item.name }}</strong>
-            <span>{{ locale === 'zh' ? item.title.zh : item.title.en }}</span>
+
+      <div class="group-stack">
+        <div v-for="group in componentGroups" :key="group.key" class="group-block">
+          <div class="group-block__head">
+            <h3>{{ locale === 'zh' ? group.title.zh : group.title.en }}</h3>
+            <span>{{ group.items.length }}</span>
           </div>
-          <p>{{ locale === 'zh' ? item.summary.zh : item.summary.en }}</p>
-        </RouterLink>
+          <div class="catalog-grid">
+            <RouterLink
+              v-for="item in group.items"
+              :key="item.slug"
+              :to="`/components/${item.slug}`"
+              class="card catalog-card"
+            >
+              <div class="catalog-card__head">
+                <strong>{{ item.name }}</strong>
+                <span>{{ locale === 'zh' ? item.title.zh : item.title.en }}</span>
+              </div>
+              <p>{{ locale === 'zh' ? item.summary.zh : item.summary.en }}</p>
+            </RouterLink>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -635,6 +679,44 @@ onBeforeUnmount(() => {
 .hero__secondary:hover:not(:disabled) {
   border-color: var(--accent) !important;
   color: var(--accent) !important;
+}
+
+.hero__cmd {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 100%;
+  margin-top: 20px;
+  padding: 8px 9px 8px 14px;
+  color: var(--text-2);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+.hero__cmd:hover {
+  border-color: var(--accent);
+}
+
+.hero__cmd code {
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hero__cmd span {
+  padding: 4px 10px;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 650;
+  white-space: nowrap;
 }
 
 /* ---------- Code preview window ---------- */
@@ -976,6 +1058,41 @@ onBeforeUnmount(() => {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
+}
+
+.avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.group-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.group-block__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.group-block__head h3 {
+  color: var(--text);
+  font-size: 14.5px;
+  font-weight: 730;
+}
+
+.group-block__head span {
+  padding: 2px 7px;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .pref-list {

@@ -1,0 +1,37 @@
+name: Bug Report
+description: Report a bug in @jinyia-ui/ui, the VuePress theme, or create-docs
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - "@jinyia-ui/ui"
+        - "@jinyia-ui/vuepress-theme-jinyia"
+        - "@jinyia-ui/create-docs"
+        - "Docs site"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: e.g. 0.6.2
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      placeholder: What happened and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: Minimal code snippet or command sequence
+    validations:
+      required: true

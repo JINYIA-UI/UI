@@ -80,20 +80,20 @@ Set `data-theme="night"` on `<html>` or call `useAppearance().toggleTheme()` for
 
 ## Docs Site Starter
 
-Scaffold a VuePress 2 documentation site preloaded with 43 component pages and the site logo (pass `--minimal` for a bare starter):
+Scaffold a VuePress 2 documentation site preloaded with 45 component pages and the site logo (pass `--minimal` for a bare starter):
 
 ```bash
 npm create @jinyia-ui/docs my-docs
 ```
 
-## Components (43)
+## Components (45)
 
 - **Elements (7)**: `YButton`, `YTabs`, `YBadge`, `YTag`, `YAvatar`, `YDivider`, `YKbd`
 - **Forms (11)**: `YInput`, `YTextarea`, `YInputNumber`, `YPinInput`, `YRate`, `YFileDrop`, `YSelect`, `YSwitch`, `YCheckbox`, `YRadioGroup`, `YDatePicker`
 - **Data Display (11)**: `YProgress`, `YAlert`, `YCard`, `YAccordion`, `YStat`, `YTable`, `YDescriptions`, `YTimeline`, `YSkeleton`, `YEmpty`, `YTree`
-- **Navigation (4)**: `YBreadcrumb`, `YPagination`, `YSteps`, `YBackTop`
+- **Navigation (5)**: `YBreadcrumb`, `YPagination`, `YSteps`, `YBackTop`, `YLocaleSwitch`
 - **Overlays (7)**: `YDialog`, `YDrawer`, `YPopover`, `YDropdown`, `YTooltip`, `YToastHost`, `YCommandPalette`
-- **Layouts (3)**: `YAppShell`, `YDocsLayout`, `YAdminLayout`
+- **Layouts (4)**: `YAppShell`, `YDocsLayout`, `YAdminLayout`, `YScrollbar`
 
 ## License
 

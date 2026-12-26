@@ -1,0 +1,27 @@
+name: Feature Request
+description: Suggest a component or improvement
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - "@jinyia-ui/ui"
+        - "@jinyia-ui/vuepress-theme-jinyia"
+        - "@jinyia-ui/create-docs"
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      placeholder: Describe the component, prop, or workflow you need
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      placeholder: Optional examples or references

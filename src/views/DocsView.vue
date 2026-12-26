@@ -1,7 +1,8 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import { YAlert, YBadge, YButton, YTabs } from '@/components/ui'
+import { YBadge, YButton, YTabs } from '@/components/ui'
+import EditOnGithub from '@/components/EditOnGithub.vue'
 import { useAppearance } from '@/composables/useAppearance'
 import { useLocale } from '@/composables/useLocale'
 import { pushToast } from '@/composables/useToast'
@@ -9,7 +10,12 @@ import { copyText } from '@/lib/clipboard'
 import { highlightCode } from '@/lib/highlight'
 
 const { theme, toggleTheme } = useAppearance()
-const { t } = useLocale()
+const { locale, t } = useLocale()
+const editUrl = computed(() =>
+  locale.value === 'zh'
+    ? 'https://github.com/JINYIA-UI/ui/edit/main/packages/vuepress-theme/template/docs/zh/guide/README.md'
+    : 'https://github.com/JINYIA-UI/ui/edit/main/packages/vuepress-theme/template/docs/guide/README.md',
+)
 
 const pm = ref('npm')
 const pmTabs = [
@@ -113,14 +119,14 @@ export default defineUserConfig({
         { text: 'Guide', children: [{ text: 'Start', link: '/guide/' }] },
       ],
     },
-    footer: 'MITNC-1.1',
+    footer: 'MIT Licensed',
   }),
 })`
 const vpHomeCode = `---
 home: true
 heroImage: /mark.png
 heroAlt: JINYIA UI
-heroBadge: v0.6.2 · 45 Components
+heroBadge: v0.6.2 · 54 Components
 heroText: JINYIA UI
 tagline: "Vue 3 components and docs theme styled with #0052D9."
 installCommand: npm install @jinyia-ui/ui
@@ -131,8 +137,8 @@ actions:
     link: /components/
     type: secondary
 features:
-  - title: Tencent Blue
-    details: "Shared #0052D9 tokens with dark mode."
+  - title: CSS Variables
+    details: Override tokens directly in CSS with dark mode.
 ---`
 
 const DOC_SECTIONS = ['doc-install', 'doc-usage', 'doc-toast', 'doc-theme', 'doc-vuepress']
@@ -228,7 +234,7 @@ function scrollTo(id) {
       <div class="guide-group">
         <p class="guide-group__title">{{ t('Explore', '继续浏览') }}</p>
         <RouterLink to="/components/button" class="guide-link">
-          {{ t('Components (45)', '全部组件 (45)') }}
+          {{ t('Components (54)', '全部组件 (54)') }}
         </RouterLink>
         <RouterLink to="/theme" class="guide-link">
           {{ t('Theme Tokens', '颜色与圆角') }}
@@ -257,15 +263,6 @@ function scrollTo(id) {
           <span class="step-num">01</span>
           <h2>{{ t('Installation', '安装') }}</h2>
         </div>
-
-        <YAlert tone="info" compact>
-          {{
-            t(
-              'Requires Vue ^3.4.0. If a mirror registry lags behind, add --registry=https://registry.npmjs.org/.',
-              '需要 Vue ^3.4.0。如国内镜像源同步延迟，可附加 --registry=https://registry.npmjs.org/。',
-            )
-          }}
-        </YAlert>
 
         <div class="card doc-card">
           <div class="doc-card__bar">
@@ -380,8 +377,8 @@ function scrollTo(id) {
         <p class="guide-p">
           {{
             t(
-              'Use @jinyia-ui/create-docs (or npx -p @jinyia-ui/vuepress-theme-jinyia jinyia-docs init) to scaffold the JINYIA UI docs site — including mark.png / favicon.png, package.json dev/build scripts, and docs for all 45 components (or pass --minimal).',
-              '运行 @jinyia-ui/create-docs（或 npx -p @jinyia-ui/vuepress-theme-jinyia jinyia-docs init）生成文档站，包含 mark.png / favicon.png、dev/build 脚本与 45 个组件文档；加 --minimal 生成精简版。',
+              'Use @jinyia-ui/create-docs (or npx -p @jinyia-ui/vuepress-theme-jinyia jinyia-docs init) to scaffold the JINYIA UI docs site — including mark.png / favicon.png, package.json dev/build scripts, and docs for all 54 components (or pass --minimal).',
+              '运行 @jinyia-ui/create-docs（或 npx -p @jinyia-ui/vuepress-theme-jinyia jinyia-docs init）生成文档站，包含 mark.png / favicon.png、dev/build 脚本与 54 个组件文档；加 --minimal 生成精简版。',
             )
           }}
         </p>
@@ -426,9 +423,11 @@ function scrollTo(id) {
       <div class="guide-next">
         <RouterLink to="/components/button" class="card guide-next__card">
           <span>{{ t('Next step', '下一步') }}</span>
-          <strong>{{ t('Browse all 45 components →', '浏览全部 45 个组件 →') }}</strong>
+          <strong>{{ t('Browse all 54 components →', '浏览全部 54 个组件 →') }}</strong>
         </RouterLink>
       </div>
+
+      <EditOnGithub :href="editUrl" />
     </article>
 
     <!-- Right sticky TOC -->

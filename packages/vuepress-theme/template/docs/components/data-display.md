@@ -23,10 +23,16 @@ const descItems = [
   { key: 'pkg', label: '包名', value: '@jinyia-ui/ui' },
   { key: 'version', label: '版本', value: '0.6.2' },
   { key: 'color', label: '主色', value: '#0052D9' },
-  { key: 'license', label: '协议', value: 'MITNC-1.1' },
+  { key: 'license', label: '协议', value: 'MIT' },
 ]
 
 const selectedNode = ref('forms')
+const slideIndex = ref(0)
+const slides = [
+  { badge: '01', title: '腾讯蓝', description: '默认主色 #0052d9。' },
+  { badge: '02', title: 'CSS 变量', description: '引入 style.css 后直接覆盖。' },
+]
+const sampleCode = `import { createApp } from 'vue'\nimport JinyiaUI from '@jinyia-ui/ui'\nimport '@jinyia-ui/ui/style.css'\nimport App from './App.vue'\n\ncreateApp(App).use(JinyiaUI).mount('#app')`
 const treeNodes = [
   {
     id: 'docs',
@@ -47,7 +53,7 @@ const timelineItems = [
 
 # 数据展示
 
-包含 `YProgress`、`YAlert`、`YCard`、`YAccordion`、`YStat`、`YTable`、`YDescriptions`、`YTimeline`、`YSkeleton`、`YEmpty` 与 `YTree` 共 11 个组件。
+包含 `YProgress`、`YAlert`、`YCard`、`YAccordion`、`YStat`、`YTable`、`YDescriptions`、`YTimeline`、`YSkeleton`、`YEmpty`、`YTree`、`YCarousel`、`YCodeBlock`、`YImage` 与 `YResult` 共 15 个组件。
 
 ## YProgress 进度条
 
@@ -73,7 +79,7 @@ const timelineItems = [
 <div class="jy-demo-stack">
 <YAlert tone="info" title="提示">静态产物输出至 docs/.vuepress/dist。</YAlert>
 <YAlert tone="success" compact>构建完成，无报错。</YAlert>
-<YAlert tone="warning" compact>国内镜像延迟时请指定官方 npm 源。</YAlert>
+<YAlert tone="warning" compact>请先检查配置文件中的路径设置。</YAlert>
 </div>
 </div>
 
@@ -200,3 +206,51 @@ const timelineItems = [
 | `modelValue` | `string \| number` | `''` | 当前选中节点 id |
 | `nodes` | `Array<{ id, label, note?, children?, disabled? }>` | `[]` | 节点列表 |
 | `defaultExpandedIds` | `Array<string \| number>` | `[]` | 默认展开节点 id |
+
+## YCarousel 轮播
+
+<div class="jy-demo">
+<YCarousel v-model="slideIndex" :items="slides" height="170px" />
+</div>
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `modelValue` | `number` | `0` | 当前索引 |
+| `items` | `Array<{ title?, description?, badge?, bg? }>` | `[]` | 轮播数据 |
+| `autoplay` | `boolean` | `false` | 自动播放 |
+
+## YCodeBlock 代码块
+
+<div class="jy-demo">
+<YCodeBlock filename="main.js" :code="sampleCode" show-line-numbers />
+</div>
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `code` | `string` | `''` | 代码文本 |
+| `filename` | `string` | `''` | 文件名栏 |
+| `showLineNumbers` | `boolean` | `false` | 显示行号 |
+| `copyable` | `boolean` | `true` | 显示复制按钮 |
+
+## YImage 图片
+
+<div class="jy-demo">
+<YImage src="/mark.png" alt="JINYIA UI" width="96px" height="96px" fit="contain" previewable />
+</div>
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `src / alt` | `string` | `''` | 图片地址与替代文本 |
+| `fit` | `'cover' \| 'contain' \| 'fill' \| 'none'` | `'cover'` | 裁剪模式 |
+| `previewable` | `boolean` | `false` | 点击放大预览 |
+
+## YResult 结果页
+
+<div class="jy-demo">
+<YResult tone="success" title="操作成功" description="配置已保存并生效。" />
+</div>
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `tone` | `'success' \| 'info' \| 'warning' \| 'danger'` | `'info'` | 状态色调 |
+| `title / description` | `string` | `''` | 标题与说明 |

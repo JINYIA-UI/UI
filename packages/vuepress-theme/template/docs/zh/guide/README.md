@@ -20,8 +20,6 @@ pnpm add @jinyia-ui/ui
 yarn add @jinyia-ui/ui
 ```
 
-<YAlert tone="info" title="国内镜像同步延迟">如果默认源（如 <code>registry.npmmirror.com</code>）尚未同步最新版本，可临时指定官方源：<code>npm install @jinyia-ui/ui --registry=https://registry.npmjs.org/</code></YAlert>
-
 ## 全量注册与按需引入
 
 ### 全量注册

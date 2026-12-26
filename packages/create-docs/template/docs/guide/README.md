@@ -20,8 +20,6 @@ pnpm add @jinyia-ui/ui
 yarn add @jinyia-ui/ui
 ```
 
-<YAlert tone="info" title="Mirror Registry Delay">If a mirror registry (such as <code>registry.npmmirror.com</code>) has not synced the latest version yet, append <code>--registry=https://registry.npmjs.org/</code>.</YAlert>
-
 ## Global & On-demand Usage
 
 ### Global plugin

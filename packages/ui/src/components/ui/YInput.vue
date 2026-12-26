@@ -3,11 +3,11 @@ let inputSequence = 0
 </script>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, useId } from 'vue'
 
 defineOptions({ name: 'YInput' })
 
-const uid = `y-input-${++inputSequence}`
+const uid = useId()
 const model = defineModel({ type: String, default: '' })
 const inputRef = ref(null)
 

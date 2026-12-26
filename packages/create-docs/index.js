@@ -92,7 +92,7 @@ export default defineUserConfig({
         sidebar: { '/guide/': [{ text: 'Guide', children: [{ text: 'Getting Started', link: '/guide/' }] }] },
         tocTitle: 'On this page',
         filterPlaceholder: 'Filter docs...',
-        footer: 'MITNC-1.1 · ${title.replace(/'/g, "\\'")}',
+        footer: 'MIT · ${title.replace(/'/g, "\\'")}',
       },
       '/zh/': {
         selectLanguageName: '简体中文',
@@ -101,7 +101,7 @@ export default defineUserConfig({
         sidebar: { '/zh/guide/': [{ text: '指南', children: [{ text: '安装与上手', link: '/zh/guide/' }] }] },
         tocTitle: '本页目录',
         filterPlaceholder: '筛选文档...',
-        footer: 'MITNC-1.1 · ${title.replace(/'/g, "\\'")}',
+        footer: 'MIT · ${title.replace(/'/g, "\\'")}',
       },
     },
   }),

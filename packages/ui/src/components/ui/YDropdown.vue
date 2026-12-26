@@ -1,6 +1,7 @@
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 
+const mounted = ref(false)
 defineOptions({ name: 'YDropdown' })
 
 const props = defineProps({
@@ -124,6 +125,7 @@ function onPointerDown(event) {
 }
 
 onMounted(() => {
+  mounted.value = true
   document.addEventListener('pointerdown', onPointerDown)
   document.addEventListener('keydown', onKeydown)
 })
@@ -141,7 +143,7 @@ onBeforeUnmount(() => {
     <slot />
   </span>
 
-  <Teleport to="body">
+  <Teleport v-if="mounted" to="body">
     <Transition name="y-menu">
       <div
         v-if="open"

@@ -281,7 +281,7 @@ const bentoDrawerOpen = ref(false)
 const bentoCmdOpen = ref(false)
 const bentoTreeSelected = ref('forms')
 const bentoLocale = ref('en')
-const bentoTags = ref(['Vue 3', 'Tencent Blue', 'MITNC-1.1'])
+const bentoTags = ref(['Vue 3', 'CSS Vars', 'MIT'])
 const bentoSteps = computed(() => [
   { title: t('Install', '安装') },
   { title: t('Configure', '配置') },
@@ -311,13 +311,13 @@ const bentoTableRows = [
 const bentoTimeline = computed(() => [
   { id: 1, title: t('v0.6.2 released', '发布 v0.6.2'), time: 'Dec 26', tone: 'success' },
   { id: 2, title: t('Added YScrollbar', '新增 YScrollbar'), time: 'Dec 26', tone: 'info' },
-  { id: 3, title: t('Switched to MITNC-1.1', '切换 MITNC-1.1'), time: 'Dec 26', tone: 'neutral' },
+  { id: 3, title: t('MIT License', 'MIT 开源协议'), time: 'Dec 26', tone: 'neutral' },
 ])
 const bentoDesc = computed(() => [
   { key: 'comp', label: t('Components', '组件数'), value: '45' },
   { key: 'accent', label: t('Accent', '主色'), value: '#0052D9' },
   { key: 'vue', label: 'Vue', value: '^3.4.0' },
-  { key: 'lic', label: t('License', '许可'), value: 'MITNC-1.1' },
+  { key: 'lic', label: t('License', '许可'), value: 'MIT' },
 ])
 const bentoDropdownItems = computed(() => [
   { key: 'docs', label: t('Open docs', '打开文档') },
@@ -375,7 +375,7 @@ function removeBentoTag(idx) {
         <div class="hero__left">
           <div class="hero__meta">
             <img src="/mark.png" alt="JINYIA UI" class="hero__logo" width="24" height="24" />
-            <span class="hero__version">{{ t('v0.6.2 · 45 components · VuePress Theme', 'v0.6.2 · 45 个组件 · VuePress 主题') }}</span>
+            <span class="hero__version">{{ t('v0.6.2 · 54 components · VuePress Theme', 'v0.6.2 · 54 个组件 · VuePress 主题') }}</span>
           </div>
 
           <h1 class="hero__title">
@@ -517,7 +517,7 @@ function removeBentoTag(idx) {
           <div class="bento-card">
             <div class="bento-row">
               <YTag v-for="(tag, idx) in bentoTags" :key="tag" tone="info" closable @close="removeBentoTag(idx)">{{ tag }}</YTag>
-              <YButton v-if="bentoTags.length < 3" variant="outline" size="sm" @click="bentoTags = ['Vue 3', 'Tencent Blue', 'MITNC-1.1']">{{ t('Reset', '重置') }}</YButton>
+              <YButton v-if="bentoTags.length < 3" variant="outline" size="sm" @click="bentoTags = ['Vue 3', 'CSS Vars', 'MIT']">{{ t('Reset', '重置') }}</YButton>
             </div>
           </div>
         </div>
@@ -692,7 +692,7 @@ function removeBentoTag(idx) {
             <YSkeleton :lines="2" />
             <div class="bento-row" style="justify-content: space-between;">
               <YBackTop contained label="Top" />
-              <RouterLink to="/components/button" class="index-more">{{ t('All 45 components →', '全部 45 个组件 →') }}</RouterLink>
+              <RouterLink to="/components/button" class="index-more">{{ t('All 54 components →', '全部 54 个组件 →') }}</RouterLink>
             </div>
           </div>
         </div>
@@ -1557,6 +1557,17 @@ function removeBentoTag(idx) {
 }
 
 @media (max-width: 940px) {
+  .hero {
+    min-height: auto;
+  }
+
+  .hero__scroll-cue {
+    position: static;
+    transform: none;
+    align-self: center;
+    margin: 0 0 24px;
+  }
+
   .hero__grid,
   .blocks-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1568,6 +1579,36 @@ function removeBentoTag(idx) {
 }
 
 @media (max-width: 600px) {
+  .hero__grid {
+    gap: 24px;
+    padding-top: 28px;
+    padding-bottom: 24px;
+  }
+
+  .hero__title {
+    font-size: clamp(2.15rem, 11vw, 2.8rem);
+  }
+
+  .hero__actions {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .hero__cmd {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .editor-bar {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .bento-card {
+    padding: 15px;
+    border-radius: 15px;
+  }
+
   .showcase-panel,
   .catalog-grid {
     grid-template-columns: minmax(0, 1fr);

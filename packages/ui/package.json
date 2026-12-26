@@ -2,7 +2,7 @@
   "name": "@jinyia-ui/ui",
   "version": "0.6.2",
   "description": "Vue 3 UI component library.",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",

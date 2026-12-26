@@ -8,7 +8,7 @@ export default defineUserConfig({
     '/': {
       lang: 'en-US',
       title: 'JINYIA UI',
-      description: 'Vue 3 UI components and VuePress 2 theme styled with Tencent Blue (#0052D9).',
+      description: 'Vue 3 UI components and VuePress 2 theme.',
     },
     '/zh/': {
       lang: 'zh-CN',
@@ -39,7 +39,7 @@ export default defineUserConfig({
               text: 'Guide',
               children: [
                 { text: 'Getting Started', link: '/guide/' },
-                { text: 'Components (44)', link: '/components/' },
+                { text: 'Components (54)', link: '/components/' },
                 { text: 'Theme Tokens', link: '/theme/' },
               ],
             },
@@ -47,17 +47,17 @@ export default defineUserConfig({
           '/components/': [
             {
               text: 'Overview',
-              children: [{ text: 'All Components (44)', link: '/components/' }],
+              children: [{ text: 'All Components (54)', link: '/components/' }],
             },
             {
               text: 'Categories',
               children: [
                 { text: 'Elements (7)', link: '/components/elements.html' },
-                { text: 'Forms (11)', link: '/components/forms.html' },
-                { text: 'Data Display (11)', link: '/components/data-display.html' },
+                { text: 'Forms (15)', link: '/components/forms.html' },
+                { text: 'Data Display (15)', link: '/components/data-display.html' },
                 { text: 'Navigation (5)', link: '/components/navigation.html' },
-                { text: 'Overlays (7)', link: '/components/overlays.html' },
-                { text: 'Layouts (3)', link: '/components/layouts.html' },
+                { text: 'Overlays (8)', link: '/components/overlays.html' },
+                { text: 'Layouts (4)', link: '/components/layouts.html' },
               ],
             },
           ],
@@ -67,7 +67,7 @@ export default defineUserConfig({
               children: [
                 { text: 'Colors & Radius', link: '/theme/' },
                 { text: 'Getting Started', link: '/guide/' },
-                { text: 'All Components (44)', link: '/components/' },
+                { text: 'All Components (54)', link: '/components/' },
               ],
             },
           ],
@@ -76,7 +76,8 @@ export default defineUserConfig({
         filterPlaceholder: 'Filter docs...',
         notFoundText: 'Page not found',
         backToHome: 'Back to home',
-        footer: 'MITNC-1.1 · JINYIA UI',
+        editLinkText: 'Edit this page on GitHub',
+        footer: 'MIT · JINYIA UI',
       },
       '/zh/': {
         selectLanguageName: '简体中文',
@@ -92,7 +93,7 @@ export default defineUserConfig({
               text: '指南',
               children: [
                 { text: '安装与上手', link: '/zh/guide/' },
-                { text: '组件总览 (44)', link: '/components/' },
+                { text: '组件总览 (54)', link: '/components/' },
                 { text: '主题与变量', link: '/theme/' },
               ],
             },
@@ -102,7 +103,8 @@ export default defineUserConfig({
         filterPlaceholder: '筛选文档...',
         notFoundText: '页面不存在',
         backToHome: '返回首页',
-        footer: 'MITNC-1.1 · JINYIA UI',
+        editLinkText: '前往 GitHub 编辑此页',
+        footer: 'MIT · JINYIA UI',
       },
     },
   }),

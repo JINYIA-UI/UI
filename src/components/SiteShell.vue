@@ -196,6 +196,15 @@ onBeforeUnmount(() => {
         <div class="site-footer__brand">
           <img src="/mark.png" alt="" width="20" height="20" />
           <span>JINYIA UI</span>
+          <span class="site-footer__sep" aria-hidden="true">·</span>
+          <a
+            href="https://github.com/JINYIA-UI/ui/blob/main/LICENSE"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="site-footer__license"
+          >
+            {{ t('Released under the MIT License', '使用 MIT License 协议开源') }}
+          </a>
         </div>
 
         <nav class="site-footer__links" :aria-label="t('Footer links', '页脚链接')">
@@ -484,10 +493,28 @@ onBeforeUnmount(() => {
 .site-footer__brand {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   color: var(--text-2);
   font-size: 13px;
   font-weight: 650;
+}
+
+.site-footer__sep {
+  color: var(--border-strong);
+  font-weight: 400;
+}
+
+.site-footer__license {
+  color: var(--text-3);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 140ms var(--ease-out);
+}
+
+.site-footer__license:hover {
+  color: var(--accent);
 }
 
 .site-footer__links {
@@ -564,12 +591,45 @@ onBeforeUnmount(() => {
 
 @media (max-width: 820px) {
   .site-nav,
-  .search-trigger {
+  .search-trigger,
+  .header-divider {
     display: none;
   }
 
   .mobile-toggle {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .brand__name {
+    font-size: 15.5px;
+  }
+
+  .site-header__right {
+    gap: 6px;
+  }
+
+  .header-btn,
+  .site-header__right :deep(.y-locale__btn) {
+    height: 32px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .header-btn--github {
+    width: 32px;
+    padding: 0;
+  }
+
+  .header-btn--github span {
+    display: none;
+  }
+
+  .site-footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
   }
 }
 </style>

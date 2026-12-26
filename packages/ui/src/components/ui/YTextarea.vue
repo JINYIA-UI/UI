@@ -3,11 +3,11 @@ let textareaSequence = 0
 </script>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, useId } from 'vue'
 
 defineOptions({ name: 'YTextarea' })
 
-const uid = `y-textarea-${++textareaSequence}`
+const uid = useId()
 const model = defineModel({ type: String, default: '' })
 
 const props = defineProps({

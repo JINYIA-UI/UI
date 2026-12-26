@@ -1,8 +1,8 @@
 {
   "name": "@jinyia-ui/vuepress-theme-jinyia",
   "version": "0.1.3",
-  "description": "VuePress 2 theme built with @jinyia-ui/ui and Tencent Blue (#0052D9).",
-  "license": "SEE LICENSE IN LICENSE",
+  "description": "VuePress 2 theme built with @jinyia-ui/ui.",
+  "license": "MIT",
   "type": "module",
   "main": "./src/node/index.js",
   "bin": {

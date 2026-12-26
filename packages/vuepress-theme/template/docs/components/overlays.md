@@ -38,7 +38,7 @@ function triggerToast(tone) {
 
 # 弹窗与提示
 
-包含 `YDialog`、`YDrawer`、`YPopover`、`YDropdown`、`YTooltip`、`YToastHost` 与 `YCommandPalette` 共 7 个浮层与通知组件。
+包含 `YDialog`、`YDrawer`、`YPopover`、`YDropdown`、`YTooltip`、`YToastHost`、`YCommandPalette` 与 `YContextMenu` 共 8 个浮层与通知组件。
 
 ## YDialog 弹窗
 
@@ -167,3 +167,16 @@ VuePress 主题已默认挂载 `<YToastHost />`，直接调用 `pushToast()` 即
 | `modelValue` | `boolean` | `false` | 打开状态（`v-model`） |
 | `groups` | `Array<{ title?, items }>` | `[]` | 分组命令列表 |
 | `shortcut` | `boolean` | `true` | 是否绑定全局 `Cmd/Ctrl + K` |
+
+## YContextMenu 右键菜单
+
+<div class="jy-demo">
+<YContextMenu :items="menuItems" @select="onMenuSelect">
+<div style="padding: 24px; text-align: center; border: 1px dashed var(--border-strong); border-radius: 12px; color: var(--text-2);">在此区域点击鼠标右键</div>
+</YContextMenu>
+</div>
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `items` | `Array<{ key, label, note?, danger?, disabled?, divider? }>` | `[]` | 菜单项数组 |
+| `disabled` | `boolean` | `false` | 禁用右键菜单 |

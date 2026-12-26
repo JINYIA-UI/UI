@@ -6,7 +6,7 @@
 - Added 6 components (39 -> 45): `YDatePicker`, `YTree`, `YBackTop`, `YCommandPalette`, `YLocaleSwitch`, and `YScrollbar` (`container` and `page` modes).
 - Added `logo` prop to `YAdminLayout` and removed single-letter icon placeholder boxes in `YAdminLayout`.
 - Exported all newly added components from `src/lib.js` and `src/components/ui/index.js`.
-- Switched license to `MITNC-1.1` (`LicenseRef-MITNC-1.1`).
+- Switched license to `MIT`.
 
 ### `@jinyia-ui/vuepress-theme-jinyia` (`0.1.3`)
 - Redesigned Home Hero to a left-aligned 2-column layout with full-viewport height on desktop and inline `heroCode` panel.

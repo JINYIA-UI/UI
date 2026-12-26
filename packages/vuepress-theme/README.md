@@ -1,6 +1,6 @@
 # @jinyia-ui/vuepress-theme-jinyia
 
-VuePress 2 theme using `@jinyia-ui/ui` and Tencent Blue (`#0052D9`). All 43 `@jinyia-ui/ui` components are registered globally in Markdown by default.
+VuePress 2 theme built with `@jinyia-ui/ui`. All 54 `@jinyia-ui/ui` components are registered globally in Markdown by default.
 
 ## Quick Scaffold (Recommended)
 
@@ -21,8 +21,6 @@ Build static files to `docs/.vuepress/dist`:
 ```bash
 npm run build
 ```
-
-> If your default npm mirror has not synced a new release yet, append `--registry=https://registry.npmjs.org/`.
 
 ## Manual Install
 
@@ -67,7 +65,7 @@ export default defineUserConfig({
         },
       ],
     },
-    footer: 'MITNC-1.1',
+    footer: 'MIT Licensed',
   }),
 })
 ```
@@ -92,8 +90,8 @@ actions:
     link: /components/
     type: secondary
 features:
-  - title: Tencent Blue
-    details: "Shared #0052D9 palette with light and dark modes."
+  - title: CSS Variables
+    details: Override tokens directly in CSS with light and dark modes.
   - title: Components included
     details: Use YButton, YTabs, YAlert, and other components in Markdown.
   - title: Auto TOC & Pager
@@ -147,4 +145,4 @@ my-docs/
 
 ## License
 
-[MITNC-1.1](./LICENSE) (`LicenseRef-MITNC-1.1`, based on [the-shop/mitnc](https://github.com/the-shop/mitnc))
+[MIT](./LICENSE)

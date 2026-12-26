@@ -20,8 +20,6 @@ npm run dev
 npm run build
 ```
 
-> If your default npm mirror has not synced a new release yet, append `--registry=https://registry.npmjs.org/`.
-
 To initialize inside the current directory:
 
 ```bash
@@ -59,4 +57,4 @@ my-docs/
 
 ## License
 
-[MITNC-1.1](./LICENSE) (`LicenseRef-MITNC-1.1`, based on [the-shop/mitnc](https://github.com/the-shop/mitnc))
+[MIT](./LICENSE)

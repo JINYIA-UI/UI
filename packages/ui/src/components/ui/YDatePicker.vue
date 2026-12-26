@@ -6,7 +6,12 @@ defineOptions({ name: 'YDatePicker' })
 const props = defineProps({
   modelValue: { type: String, default: '' },
   label: { type: String, default: '' },
-  placeholder: { type: String, default: '选择日期' },
+  placeholder: { type: String, default: '' },
+  locale: {
+    type: String,
+    default: 'zh',
+    validator: (v) => ['zh', 'en'].includes(v),
+  },
   hint: { type: String, default: '' },
   error: { type: String, default: '' },
   size: {
@@ -22,6 +27,7 @@ const emit = defineEmits(['update:modelValue', 'change', 'clear'])
 
 const mounted = ref(false)
 const open = ref(false)
+const panelView = ref('date')
 const triggerRef = ref(null)
 const panelRef = ref(null)
 const panelStyle = ref({})
@@ -30,7 +36,33 @@ const now = new Date()
 const viewYear = ref(now.getFullYear())
 const viewMonth = ref(now.getMonth())
 
-const WEEKDAYS = ['一', '二', '三', '四', '五', '六', '日']
+const WEEKDAYS = computed(() =>
+  props.locale === 'en'
+    ? ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
+    : ['一', '二', '三', '四', '五', '六', '日'],
+)
+const MONTHS = computed(() =>
+  props.locale === 'en'
+    ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((label, value) => ({ value, label }))
+    : Array.from({ length: 12 }, (_, i) => ({ value: i, label: `${i + 1}月` })),
+)
+const resolvedPlaceholder = computed(() => props.placeholder || (props.locale === 'en' ? 'Select date' : '选择日期'))
+const todayLabel = computed(() => (props.locale === 'en' ? 'Today' : '今天'))
+const yearBtnLabel = computed(() => {
+  if (panelView.value === 'year') return `${decadeStart.value} - ${decadeStart.value + 9}`
+  return props.locale === 'en' ? String(viewYear.value) : `${viewYear.value}年`
+})
+const monthBtnLabel = computed(() =>
+  props.locale === 'en' ? MONTHS.value[viewMonth.value]?.label : `${viewMonth.value + 1}月`,
+)
+
+const decadeStart = computed(() => Math.floor(viewYear.value / 10) * 10)
+const yearCells = computed(() =>
+  Array.from({ length: 12 }, (_, i) => {
+    const year = decadeStart.value - 1 + i
+    return { value: year, outside: i === 0 || i === 11 }
+  }),
+)
 
 function pad2(n) {
   return String(n).padStart(2, '0')
@@ -128,6 +160,7 @@ function toggleOpen() {
   if (props.disabled) return
   open.value = !open.value
   if (open.value) {
+    panelView.value = 'date'
     syncViewToValue()
     nextTick(updatePanelPosition)
   }
@@ -135,6 +168,20 @@ function toggleOpen() {
 
 function closePanel() {
   open.value = false
+}
+
+function shiftYear(delta) {
+  viewYear.value += panelView.value === 'year' ? delta * 10 : delta
+}
+
+function selectYear(year) {
+  viewYear.value = year
+  panelView.value = 'month'
+}
+
+function selectMonth(month) {
+  viewMonth.value = month
+  panelView.value = 'date'
 }
 
 function shiftMonth(delta) {
@@ -222,7 +269,7 @@ onBeforeUnmount(() => {
       @click="toggleOpen"
     >
       <span class="y-dp__value" :class="{ 'is-placeholder': !modelValue }">
-        {{ modelValue || placeholder }}
+        {{ modelValue || resolvedPlaceholder }}
       </span>
       <span class="y-dp__right">
         <span
@@ -251,34 +298,113 @@ onBeforeUnmount(() => {
           aria-label="选择日期"
         >
           <div class="y-dp__head">
-            <button type="button" class="y-dp__nav" aria-label="上个月" @click="shiftMonth(-1)">‹</button>
-            <strong class="y-dp__month">{{ monthLabel }}</strong>
-            <button type="button" class="y-dp__nav" aria-label="下个月" @click="shiftMonth(1)">›</button>
+            <div class="y-dp__nav-group">
+              <button
+                type="button"
+                class="y-dp__nav"
+                :aria-label="panelView === 'year' ? '前十年' : '上一年'"
+                @click="shiftYear(-1)"
+              >«</button>
+              <button
+                v-if="panelView === 'date'"
+                type="button"
+                class="y-dp__nav"
+                aria-label="上个月"
+                @click="shiftMonth(-1)"
+              >‹</button>
+            </div>
+
+            <div class="y-dp__title-group">
+              <button
+                type="button"
+                class="y-dp__title-btn"
+                :class="{ 'is-active': panelView === 'year' }"
+                @click="panelView = panelView === 'year' ? 'date' : 'year'"
+              >
+                {{ yearBtnLabel }}
+              </button>
+              <button
+                v-if="panelView !== 'year'"
+                type="button"
+                class="y-dp__title-btn"
+                :class="{ 'is-active': panelView === 'month' }"
+                @click="panelView = panelView === 'month' ? 'date' : 'month'"
+              >
+                {{ monthBtnLabel }}
+              </button>
+            </div>
+
+            <div class="y-dp__nav-group">
+              <button
+                v-if="panelView === 'date'"
+                type="button"
+                class="y-dp__nav"
+                aria-label="下个月"
+                @click="shiftMonth(1)"
+              >›</button>
+              <button
+                type="button"
+                class="y-dp__nav"
+                :aria-label="panelView === 'year' ? '后十年' : '下一年'"
+                @click="shiftYear(1)"
+              >»</button>
+            </div>
           </div>
 
-          <div class="y-dp__weekdays">
-            <span v-for="w in WEEKDAYS" :key="w">{{ w }}</span>
-          </div>
-
-          <div class="y-dp__grid">
+          <div v-if="panelView === 'year'" class="y-dp__picker-grid">
             <button
-              v-for="cell in calendarCells"
-              :key="cell.key"
+              v-for="item in yearCells"
+              :key="item.value"
               type="button"
-              class="y-dp__day"
+              class="y-dp__picker-cell"
               :class="{
-                'is-outside': cell.outside,
-                'is-today': cell.value === todayStr,
-                'is-selected': cell.value === modelValue,
+                'is-outside': item.outside,
+                'is-selected': item.value === viewYear,
               }"
-              @click="selectDay(cell)"
+              @click="selectYear(item.value)"
             >
-              {{ cell.day }}
+              {{ item.value }}
             </button>
           </div>
 
+          <div v-else-if="panelView === 'month'" class="y-dp__picker-grid">
+            <button
+              v-for="m in MONTHS"
+              :key="m.value"
+              type="button"
+              class="y-dp__picker-cell"
+              :class="{ 'is-selected': m.value === viewMonth }"
+              @click="selectMonth(m.value)"
+            >
+              {{ m.label }}
+            </button>
+          </div>
+
+          <template v-else>
+            <div class="y-dp__weekdays">
+              <span v-for="w in WEEKDAYS" :key="w">{{ w }}</span>
+            </div>
+
+            <div class="y-dp__grid">
+              <button
+                v-for="cell in calendarCells"
+                :key="cell.key"
+                type="button"
+                class="y-dp__day"
+                :class="{
+                  'is-outside': cell.outside,
+                  'is-today': cell.value === todayStr,
+                  'is-selected': cell.value === modelValue,
+                }"
+                @click="selectDay(cell)"
+              >
+                {{ cell.day }}
+              </button>
+            </div>
+          </template>
+
           <div class="y-dp__foot">
-            <button type="button" class="y-dp__today" @click="pickToday">今天</button>
+            <button type="button" class="y-dp__today" @click="pickToday">{{ todayLabel }}</button>
           </div>
         </div>
       </Transition>
@@ -408,25 +534,83 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 4px;
   margin-bottom: 8px;
 }
 
-.y-dp__month {
+.y-dp__nav-group,
+.y-dp__title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.y-dp__title-btn {
+  padding: 4px 7px;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  font-family: var(--font-ui);
   font-size: 13.5px;
+  font-weight: 700;
+  transition: color 120ms var(--ease-out), background-color 120ms var(--ease-out);
+}
+
+.y-dp__title-btn:hover,
+.y-dp__title-btn.is-active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.y-dp__picker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px 2px;
+}
+
+.y-dp__picker-cell {
+  height: 38px;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out);
+}
+
+.y-dp__picker-cell:hover {
+  background: var(--surface-2);
+}
+
+.y-dp__picker-cell.is-outside {
+  color: var(--text-3);
+  opacity: 0.55;
+}
+
+.y-dp__picker-cell.is-selected {
+  color: #ffffff;
+  background: var(--accent);
   font-weight: 700;
 }
 
 .y-dp__nav {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   color: var(--text-2);
   background: transparent;
   border: 0;
-  border-radius: 8px;
+  border-radius: 7px;
   cursor: pointer;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1;
 }
 

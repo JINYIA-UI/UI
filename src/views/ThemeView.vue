@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { YButton } from '@/components/ui'
+import EditOnGithub from '@/components/EditOnGithub.vue'
 import { useAppearance } from '@/composables/useAppearance'
 import { useLocale } from '@/composables/useLocale'
 import { pushToast } from '@/composables/useToast'
@@ -168,6 +169,8 @@ async function copyThemeVariables() {
         </div>
       </div>
     </section>
+
+    <EditOnGithub href="https://github.com/JINYIA-UI/ui/edit/main/packages/vuepress-theme/template/docs/theme/README.md" />
   </div>
 </template>
 

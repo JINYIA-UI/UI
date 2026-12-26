@@ -1,6 +1,7 @@
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
+const mounted = ref(false)
 defineOptions({ name: 'YPopover' })
 
 const props = defineProps({
@@ -122,6 +123,7 @@ watch(
 )
 
 onMounted(() => {
+  mounted.value = true
   document.addEventListener('pointerdown', onPointerDown)
   document.addEventListener('keydown', onKeydown)
 })
@@ -139,7 +141,7 @@ onBeforeUnmount(() => {
     <slot />
   </span>
 
-  <Teleport to="body">
+  <Teleport v-if="mounted" to="body">
     <Transition name="y-popover">
       <div
         v-if="isOpen()"

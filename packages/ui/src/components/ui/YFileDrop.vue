@@ -3,11 +3,11 @@ let fileDropSequence = 0
 </script>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, useId } from 'vue'
 
 defineOptions({ name: 'YFileDrop' })
 
-const uid = `y-file-drop-${++fileDropSequence}`
+const uid = useId()
 const model = defineModel({ type: Array, default: () => [] })
 
 const props = defineProps({

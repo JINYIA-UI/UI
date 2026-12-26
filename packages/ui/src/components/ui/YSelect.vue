@@ -3,11 +3,12 @@ let selectSequence = 0
 </script>
 
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 
 defineOptions({ name: 'YSelect' })
 
-const uid = `y-select-${++selectSequence}`
+const uid = useId()
+const mounted = ref(false)
 const labelId = `${uid}-label`
 const listboxId = `${uid}-listbox`
 const hintId = `${uid}-hint`
@@ -243,6 +244,7 @@ watch(
 )
 
 onMounted(() => {
+  mounted.value = true
   document.addEventListener('pointerdown', onDocumentPointerDown)
 })
 
@@ -289,7 +291,7 @@ onBeforeUnmount(() => {
         <span class="y-select__caret" aria-hidden="true"></span>
       </button>
 
-      <Teleport to="body">
+      <Teleport v-if="mounted" to="body">
         <Transition name="y-menu">
           <div
             v-if="open"

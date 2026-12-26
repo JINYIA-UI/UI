@@ -5,28 +5,25 @@
 <h1 align="center">JINYIA UI</h1>
 
 <p align="center">
-  Vue 3 UI component library (45 components), VuePress 2 theme, and docs starter CLI.<br />
-  Default accent color: Tencent Blue (<code>#0052D9</code> light / <code>#4582e6</code> dark).
+  Vue 3 UI component library (54 components), VuePress 2 theme, and docs starter CLI.
 </p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/@jinyia-ui/ui"><img src="https://img.shields.io/npm/v/@jinyia-ui/ui?color=0052d9&label=npm" alt="npm version" /></a>
   <a href="https://www.npmjs.com/package/@jinyia-ui/ui"><img src="https://img.shields.io/npm/dm/@jinyia-ui/ui?color=0052d9&label=downloads" alt="npm downloads" /></a>
   <a href="https://vuejs.org/"><img src="https://img.shields.io/badge/vue-%5E3.4.0-42b883" alt="Vue 3" /></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MITNC--1.1-0f172a" alt="License MITNC-1.1" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-0f172a" alt="License MIT" /></a>
 </p>
 
 ## Packages
 
 | Package | Version | Path | Description |
 | --- | --- | --- | --- |
-| [`@jinyia-ui/ui`](./packages/ui) | `0.6.2` | `packages/ui` | 45 Vue 3 UI & layout components styled with CSS variables |
+| [`@jinyia-ui/ui`](./packages/ui) | `0.6.2` | `packages/ui` | 54 Vue 3 UI & layout components styled with CSS variables |
 | [`@jinyia-ui/vuepress-theme-jinyia`](./packages/vuepress-theme) | `0.1.3` | `packages/vuepress-theme` | VuePress 2 docs theme with bilingual `YLocaleSwitch` & `jinyia-docs` CLI |
 | [`@jinyia-ui/create-docs`](./packages/create-docs) | `0.1.1` | `packages/create-docs` | Interactive starter CLI (`--minimal`, `--yes`, `--force`) |
 
 ## Installation
-
-Requires `vue` `^3.4.0` and Node.js `>= 18`.
 
 ```bash
 # pnpm
@@ -38,8 +35,6 @@ npm install @jinyia-ui/ui
 # yarn
 yarn add @jinyia-ui/ui
 ```
-
-> If a mirror registry (such as `registry.npmmirror.com`) lags behind a new release, append `--registry=https://registry.npmjs.org/`.
 
 ## Usage
 
@@ -120,15 +115,15 @@ npm run dev
 npm run build
 ```
 
-## Components (45)
+## Components (54)
 
 | Category | Count | Components |
 | --- | --- | --- |
 | Elements | 7 | `YButton`, `YTabs`, `YBadge`, `YTag`, `YAvatar`, `YDivider`, `YKbd` |
-| Forms | 11 | `YInput`, `YTextarea`, `YInputNumber`, `YPinInput`, `YRate`, `YFileDrop`, `YSelect`, `YSwitch`, `YCheckbox`, `YRadioGroup`, `YDatePicker` |
-| Data Display | 11 | `YProgress`, `YAlert`, `YCard`, `YAccordion`, `YStat`, `YTable`, `YDescriptions`, `YTimeline`, `YSkeleton`, `YEmpty`, `YTree` |
+| Forms | 15 | `YInput`, `YTextarea`, `YInputNumber`, `YPinInput`, `YRate`, `YFileDrop`, `YSelect`, `YSwitch`, `YCheckbox`, `YRadioGroup`, `YDatePicker`, `YColorPicker`, `YTimePicker`, `YSlider`, `YTagInput` |
+| Data Display | 15 | `YProgress`, `YAlert`, `YCard`, `YAccordion`, `YStat`, `YTable`, `YDescriptions`, `YTimeline`, `YSkeleton`, `YEmpty`, `YTree`, `YCarousel`, `YCodeBlock`, `YImage`, `YResult` |
 | Navigation | 5 | `YBreadcrumb`, `YPagination`, `YSteps`, `YBackTop`, `YLocaleSwitch` |
-| Overlays | 7 | `YDialog`, `YDrawer`, `YPopover`, `YDropdown`, `YTooltip`, `YToastHost`, `YCommandPalette` |
+| Overlays | 8 | `YDialog`, `YDrawer`, `YPopover`, `YDropdown`, `YTooltip`, `YToastHost`, `YCommandPalette`, `YContextMenu` |
 | Layouts | 4 | `YAppShell`, `YDocsLayout`, `YAdminLayout`, `YScrollbar` |
 
 ## Theming & Dark Mode
@@ -189,7 +184,7 @@ const { theme, toggleTheme } = useAppearance()
 ├── .editorconfig
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
-├── LICENSE                    # MITNC-1.1
+├── LICENSE                    # MIT
 ├── package.json
 └── vite.config.js
 ```
@@ -212,4 +207,4 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) and [CHANGELOG.md](./CHANGELOG.md).
 
 ## License
 
-[MITNC-1.1](./LICENSE) (`LicenseRef-MITNC-1.1`, based on [the-shop/mitnc](https://github.com/the-shop/mitnc)) — Source-Available License (not OSI Open Source).
+[MIT](./LICENSE)

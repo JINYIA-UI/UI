@@ -17,6 +17,10 @@ const switched = ref(true)
 const checked = ref(true)
 const env = ref('prod')
 const date = ref('2026-12-26')
+const color = ref('#0052d9')
+const timeVal = ref('14:30')
+const sliderVal = ref(42)
+const tagValues = ref(['Vue 3', 'UI'])
 const envOptions = [
   { value: 'dev', label: '开发环境', note: '本地热更新' },
   { value: 'prod', label: '生产环境', note: '静态构建发布' },
@@ -25,7 +29,7 @@ const envOptions = [
 
 # 表单组件
 
-包含 `YInput`、`YTextarea`、`YInputNumber`、`YPinInput`、`YRate`、`YFileDrop`、`YSelect`、`YSwitch`、`YCheckbox`、`YRadioGroup` 与 `YDatePicker` 共 11 个表单组件。
+包含 `YInput`、`YTextarea`、`YInputNumber`、`YPinInput`、`YRate`、`YFileDrop`、`YSelect`、`YSwitch`、`YCheckbox`、`YRadioGroup`、`YDatePicker`、`YColorPicker`、`YTimePicker`、`YSlider` 与 `YTagInput` 共 15 个表单组件。
 
 ## YInput 输入框
 
@@ -183,3 +187,55 @@ const envOptions = [
 | `clearable` | `boolean` | `false` | 显示清空按钮 |
 | `size` | `'sm' \| 'md'` | `'md'` | 高度预设 |
 | `disabled` | `boolean` | `false` | 禁用选择 |
+
+## YColorPicker 颜色选择
+
+<div class="jy-demo">
+<YColorPicker v-model="color" label="主题色" />
+</div>
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `modelValue` | `string` | `'#0052d9'` | Hex 颜色值（`v-model`） |
+| `presets` | `string[]` | 12 色 | 预设色板数组 |
+| `size` | `'sm' \| 'md'` | `'md'` | 高度预设 |
+
+## YTimePicker 时间选择
+
+<div class="jy-demo">
+<div style="max-width: 220px;">
+<YTimePicker v-model="timeVal" label="选择时间" clearable />
+</div>
+</div>
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `modelValue` | `string` | `''` | 时间字符串（`HH:mm` / `HH:mm:ss`） |
+| `showSeconds` | `boolean` | `false` | 显示秒列 |
+| `clearable` | `boolean` | `false` | 显示清空按钮 |
+
+## YSlider 滑块
+
+<div class="jy-demo">
+<div style="max-width: 320px;">
+<YSlider v-model="sliderVal" :min="0" :max="100" label="数值" />
+</div>
+</div>
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `modelValue` | `number` | `0` | 当前值 |
+| `min / max / step` | `number` | `0 / 100 / 1` | 范围与步长 |
+
+## YTagInput 标签输入
+
+<div class="jy-demo">
+<div style="max-width: 360px;">
+<YTagInput v-model="tagValues" label="关键词" :max="6" />
+</div>
+</div>
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `modelValue` | `string[]` | `[]` | 标签数组 |
+| `max` | `number` | `0` | 最大数量（0 不限） |

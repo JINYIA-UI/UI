@@ -12,8 +12,12 @@ import {
   YBreadcrumb,
   YButton,
   YCard,
+  YCarousel,
   YCheckbox,
+  YCodeBlock,
+  YColorPicker,
   YCommandPalette,
+  YContextMenu,
   YDatePicker,
   YDescriptions,
   YDialog,
@@ -23,6 +27,7 @@ import {
   YDropdown,
   YEmpty,
   YFileDrop,
+  YImage,
   YInput,
   YInputNumber,
   YKbd,
@@ -33,21 +38,26 @@ import {
   YProgress,
   YRadioGroup,
   YRate,
+  YResult,
   YScrollbar,
   YSelect,
   YSkeleton,
+  YSlider,
   YStat,
   YSteps,
   YSwitch,
   YTable,
   YTabs,
   YTag,
+  YTagInput,
   YTextarea,
+  YTimePicker,
   YTimeline,
   YTooltip,
   YTree,
 } from '@/components/ui'
 import { allComponents, componentGroups, findComponentBySlug } from '@/data/components'
+import EditOnGithub from '@/components/EditOnGithub.vue'
 import { useLocale } from '@/composables/useLocale'
 import { clearToasts, pushToast } from '@/composables/useToast'
 import { copyText } from '@/lib/clipboard'
@@ -58,6 +68,19 @@ const { locale, t } = useLocale()
 
 const activeSlug = computed(() => String(route.params.slug || 'button'))
 const current = computed(() => findComponentBySlug(activeSlug.value))
+
+const GROUP_MD_MAP = {
+  Elements: 'elements.md',
+  Forms: 'forms.md',
+  'Data Display': 'data-display.md',
+  Navigation: 'navigation.md',
+  Overlays: 'overlays.md',
+  Layouts: 'layouts.md',
+}
+const editUrl = computed(() => {
+  const file = GROUP_MD_MAP[current.value.group?.en] || 'README.md'
+  return `https://github.com/JINYIA-UI/ui/edit/main/packages/vuepress-theme/template/docs/components/${file}`
+})
 
 const currentIndex = computed(() =>
   allComponents.findIndex((item) => item.slug === current.value.slug),
@@ -269,6 +292,24 @@ const docsToc = computed(() => [
 ])
 const adminState = reactive({ collapsed: false, activeKey: 'overview' })
 const scrollbarAlways = ref(true)
+const colorVal = ref('#0052d9')
+const carouselIdx = ref(0)
+const carouselItems = computed(() => [
+  { key: 1, badge: '01', title: t('Tencent Blue', '腾讯蓝'), description: t('Default #0052d9 accent across all components.', '默认主色 #0052d9。') },
+  { key: 2, badge: '02', title: t('VuePress 2 Theme', 'VuePress 2 主题'), description: t('Bilingual docs starter with logo included.', '自带站点 Logo 与中英双语模板。') },
+  { key: 3, badge: '03', title: t('CSS Variables', 'CSS 变量'), description: t('Override tokens globally after style.css.', '引入样式后直接覆盖变量。') },
+])
+const codeSample = `import { createApp } from 'vue'\nimport JinyiaUI from '@jinyia-ui/ui'\nimport '@jinyia-ui/ui/style.css'\nimport App from './App.vue'\n\ncreateApp(App).use(JinyiaUI).mount('#app')`
+const codeLineNums = ref(true)
+const timeVal = ref('14:30')
+const sliderVal = ref(42)
+const tagInputVal = ref(['Vue 3', 'UI'])
+const ctxItems = computed(() => [
+  { key: 'copy', label: t('Copy', '复制'), note: '⌘C' },
+  { key: 'rename', label: t('Rename', '重命名') },
+  { divider: true },
+  { key: 'del', label: t('Delete', '删除'), danger: true },
+])
 const demoLocale = ref('en')
 const dateState = reactive({ value: '2026-12-26', clearable: true, size: 'md' })
 const treeState = reactive({ selected: 'elements' })
@@ -589,6 +630,24 @@ const liveCode = computed(() => {
       return `<YLocaleSwitch v-model="locale" size="sm" />`
     case 'scrollbar':
       return `<YScrollbar height="200px"${scrollbarAlways.value ? ' always' : ''}>\n  <div class="content">...</div>\n</YScrollbar>\n\n<!-- Or fixed reading bar -->\n<YScrollbar mode="page" />`
+    case 'color-picker':
+      return `<YColorPicker v-model="color" label="Accent color" />`
+    case 'carousel':
+      return `<YCarousel v-model="index" :items="slides" height="200px" />`
+    case 'code-block':
+      return `<YCodeBlock filename="main.js" :code="code"${codeLineNums.value ? ' show-line-numbers' : ''} />`
+    case 'time-picker':
+      return `<YTimePicker v-model="time" label="Time" clearable />`
+    case 'slider':
+      return `<YSlider v-model="value" :min="0" :max="100" label="Opacity" />`
+    case 'tag-input':
+      return `<YTagInput v-model="tags" label="Keywords" :max="6" />`
+    case 'image':
+      return `<YImage src="/mark.png" alt="JINYIA UI" width="120px" height="120px" fit="contain" previewable />`
+    case 'result':
+      return `<YResult tone="success" title="Published" description="Package is live on npm." />`
+    case 'context-menu':
+      return `<YContextMenu :items="items" @select="onSelect">\n  <div>Right-click here</div>\n</YContextMenu>`
     default:
       return ''
   }
@@ -686,7 +745,7 @@ const sides = opt(['right', 'left'])
 
     <!-- Left sticky sidebar -->
     <aside class="docs-sidebar" :class="{ 'is-open': sidebarOpen }" :aria-label="t('Components list', '组件目录')">
-      <YInput v-model="sidebarFilter" size="sm" clearable :placeholder="t('Filter 45...', '筛选 45 个组件...')" />
+      <YInput v-model="sidebarFilter" size="sm" clearable :placeholder="t('Filter 54...', '筛选 54 个组件...')" />
 
       <nav class="docs-sidebar__nav">
         <div v-for="group in filteredGroups" :key="group.key" class="docs-group">
@@ -1132,6 +1191,50 @@ const sides = opt(['right', 'left'])
                 </div>
               </YScrollbar>
             </div>
+
+            <div v-else-if="current.slug === 'color-picker'" class="stage-row">
+              <YColorPicker v-model="colorVal" :label="t('Accent color', '主题色')" />
+            </div>
+
+            <div v-else-if="current.slug === 'carousel'" style="width: 100%; max-width: 520px;">
+              <YCarousel v-model="carouselIdx" :items="carouselItems" height="190px" />
+            </div>
+
+            <div v-else-if="current.slug === 'code-block'" style="width: 100%; max-width: 520px;">
+              <YCodeBlock filename="main.js" :code="codeSample" :show-line-numbers="codeLineNums" />
+            </div>
+
+            <div v-else-if="current.slug === 'time-picker'" style="width: 100%; max-width: 240px;">
+              <YTimePicker v-model="timeVal" :label="t('Time', '时间')" clearable />
+            </div>
+
+            <div v-else-if="current.slug === 'slider'" style="width: 100%; max-width: 340px;">
+              <YSlider v-model="sliderVal" :min="0" :max="100" :label="t('Volume', '音量')" />
+            </div>
+
+            <div v-else-if="current.slug === 'tag-input'" style="width: 100%; max-width: 360px;">
+              <YTagInput v-model="tagInputVal" :label="t('Keywords', '关键词')" :max="6" />
+            </div>
+
+            <div v-else-if="current.slug === 'image'" class="stage-row">
+              <YImage src="/mark.png" alt="JINYIA UI" width="112px" height="112px" fit="contain" previewable />
+            </div>
+
+            <div v-else-if="current.slug === 'result'" style="width: 100%;">
+              <YResult tone="success" :title="t('Published', '发布成功')" :description="t('All checks passed.', '所有检查已通过。')">
+                <template #action>
+                  <YButton size="sm">{{ t('Done', '完成') }}</YButton>
+                </template>
+              </YResult>
+            </div>
+
+            <div v-else-if="current.slug === 'context-menu'" style="width: 100%; max-width: 360px;">
+              <YContextMenu :items="ctxItems" @select="(item) => pushToast({ title: item.label, tone: item.danger ? 'warning' : 'info', duration: 1800 })">
+                <div style="padding: 36px 20px; text-align: center; color: var(--text-2); background: var(--surface); border: 1px dashed var(--border-strong); border-radius: 14px; font-size: 13.5px;">
+                  {{ t('Right-click inside this box', '在此区域点击鼠标右键') }}
+                </div>
+              </YContextMenu>
+            </div>
           </div>
 
           <div class="playground__controls">
@@ -1429,6 +1532,12 @@ const sides = opt(['right', 'left'])
             <template v-else-if="current.slug === 'scrollbar'">
               <div class="ctrl-checks">
                 <YSwitch v-model="scrollbarAlways" label="always" show-label size="sm" />
+              </div>
+            </template>
+
+            <template v-else-if="current.slug === 'code-block'">
+              <div class="ctrl-checks">
+                <YSwitch v-model="codeLineNums" label="showLineNumbers" show-label size="sm" />
               </div>
             </template>
           </div>
@@ -1793,6 +1902,8 @@ const sides = opt(['right', 'left'])
           <strong>{{ nextComp.name }} · {{ tr(nextComp.title) }}</strong>
         </RouterLink>
       </nav>
+
+      <EditOnGithub :href="editUrl" />
     </article>
 
     <!-- Right sticky TOC -->

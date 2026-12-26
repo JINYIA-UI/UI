@@ -8,7 +8,7 @@ const FOCUSABLE =
 </script>
 
 <script setup>
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 
 defineOptions({ name: 'YDialog' })
 
@@ -28,7 +28,8 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue', 'opened', 'closed'])
 
-const uid = `y-dialog-${++dialogSequence}`
+const uid = useId()
+const mounted = ref(false)
 const titleId = `${uid}-title`
 const panelRef = ref(null)
 let returnFocus = null
@@ -145,6 +146,7 @@ watch(
 )
 
 onMounted(() => {
+  mounted.value = true
   if (props.modelValue) activate()
 })
 
@@ -154,7 +156,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <Teleport to="body">
+  <Teleport v-if="mounted" to="body">
     <Transition name="y-dialog">
       <div v-if="modelValue" class="y-dialog">
         <div class="y-dialog__scrim" aria-hidden="true" @click="closeOnOverlay && close()"></div>

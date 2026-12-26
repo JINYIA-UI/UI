@@ -3,11 +3,11 @@ let pinSequence = 0
 </script>
 
 <script setup>
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, ref, useId, watch } from 'vue'
 
 defineOptions({ name: 'YPinInput' })
 
-const uid = `y-pin-${++pinSequence}`
+const uid = useId()
 const model = defineModel({ type: String, default: '' })
 
 const props = defineProps({

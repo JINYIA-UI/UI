@@ -263,6 +263,34 @@ html, body {
   text-align: center;
 }
 
+.jy-vp-edit-wrap {
+  display: flex;
+  align-items: center;
+  padding-top: 18px;
+  margin-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.jy-vp-edit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-3);
+  font-size: 13px;
+  font-weight: 550;
+  text-decoration: none;
+  transition: color 140ms var(--ease-out);
+}
+
+.jy-vp-edit-link:hover {
+  color: var(--accent);
+}
+
+.jy-vp-edit-link svg {
+  display: block;
+  flex: none;
+}
+
 .jy-vp-not-found {
   display: grid;
   place-items: center;

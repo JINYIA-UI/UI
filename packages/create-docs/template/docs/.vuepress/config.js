@@ -31,6 +31,7 @@ export default defineUserConfig({
         navbar: [
           { text: 'Guide', link: '/guide/' },
           { text: 'Components', link: '/components/' },
+          { text: 'VuePress', link: '/vuepress/' },
           { text: 'Theme', link: '/theme/' },
         ],
         sidebar: {
@@ -66,7 +67,19 @@ export default defineUserConfig({
               text: 'Theme',
               children: [
                 { text: 'Colors & Radius', link: '/theme/' },
+                { text: 'VuePress Theme', link: '/vuepress/' },
                 { text: 'Getting Started', link: '/guide/' },
+                { text: 'All Components (58)', link: '/components/' },
+              ],
+            },
+          ],
+          '/vuepress/': [
+            {
+              text: 'VuePress Theme',
+              children: [
+                { text: 'Features & Comments', link: '/vuepress/' },
+                { text: 'Getting Started', link: '/guide/' },
+                { text: 'Colors & Radius', link: '/theme/' },
                 { text: 'All Components (58)', link: '/components/' },
               ],
             },
@@ -85,6 +98,7 @@ export default defineUserConfig({
         navbar: [
           { text: '指南', link: '/zh/guide/' },
           { text: '组件', link: '/components/' },
+          { text: 'VuePress 主题', link: '/zh/vuepress/' },
           { text: '主题', link: '/theme/' },
         ],
         sidebar: {
@@ -93,7 +107,18 @@ export default defineUserConfig({
               text: '指南',
               children: [
                 { text: '安装与上手', link: '/zh/guide/' },
+                { text: 'VuePress 主题', link: '/zh/vuepress/' },
                 { text: '组件总览 (58)', link: '/components/' },
+                { text: '主题与变量', link: '/theme/' },
+              ],
+            },
+          ],
+          '/zh/vuepress/': [
+            {
+              text: 'VuePress 主题',
+              children: [
+                { text: '功能与评论配置', link: '/zh/vuepress/' },
+                { text: '安装与上手', link: '/zh/guide/' },
                 { text: '主题与变量', link: '/theme/' },
               ],
             },

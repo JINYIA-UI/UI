@@ -14,6 +14,7 @@ const { locale, setLocale, t } = useLocale()
 const navItems = computed(() => [
   { to: '/docs', match: 'docs', label: t('Docs', '文档') },
   { to: '/components/button', match: 'components', label: t('Components', '组件') },
+  { to: '/vuepress', match: 'vuepress', label: t('VuePress', 'VuePress 主题') },
   { to: '/theme', match: 'theme', label: t('Theme', '主题') },
 ])
 
@@ -45,6 +46,7 @@ const searchResults = computed(() => {
 function isActive(match) {
   if (match === 'docs') return route.name === 'docs'
   if (match === 'components') return route.name === 'components'
+  if (match === 'vuepress') return route.name === 'vuepress'
   if (match === 'theme') return route.name === 'theme'
   return false
 }
@@ -210,6 +212,7 @@ onBeforeUnmount(() => {
         <nav class="site-footer__links" :aria-label="t('Footer links', '页脚链接')">
           <RouterLink to="/docs">{{ t('Docs', '文档') }}</RouterLink>
           <RouterLink to="/components/button">{{ t('Components', '组件') }}</RouterLink>
+          <RouterLink to="/vuepress">{{ t('VuePress', 'VuePress 主题') }}</RouterLink>
           <RouterLink to="/theme">{{ t('Theme', '主题') }}</RouterLink>
         </nav>
       </div>

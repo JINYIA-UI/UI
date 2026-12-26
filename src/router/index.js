@@ -3,6 +3,7 @@ import HomeView from '@/views/HomeView.vue'
 import DocsView from '@/views/DocsView.vue'
 import ComponentsView from '@/views/ComponentsView.vue'
 import ThemeView from '@/views/ThemeView.vue'
+import VuePressView from '@/views/VuePressView.vue'
 import { findComponentBySlug } from '@/data/components'
 import { locale } from '@/composables/useLocale'
 
@@ -34,6 +35,11 @@ const router = createRouter({
       component: ThemeView,
     },
     {
+      path: '/vuepress',
+      name: 'vuepress',
+      component: VuePressView,
+    },
+    {
       path: '/:pathMatch(.*)*',
       redirect: '/',
     },
@@ -56,6 +62,10 @@ router.afterEach((to) => {
   }
   if (to.name === 'theme') {
     document.title = locale.value === 'zh' ? '主题 · JINYIA UI' : 'Theme · JINYIA UI'
+    return
+  }
+  if (to.name === 'vuepress') {
+    document.title = locale.value === 'zh' ? 'VuePress 主题 · JINYIA UI' : 'VuePress Theme · JINYIA UI'
     return
   }
   document.title = locale.value === 'zh' ? 'JINYIA UI · Vue 3 组件库' : 'JINYIA UI · Vue 3 Components'

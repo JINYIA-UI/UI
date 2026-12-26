@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import {
   usePageData,
   usePageFrontmatter,
@@ -11,12 +11,15 @@ import {
 import {
   YAppShell,
   YBackTop,
+  YBreadcrumb,
   YButton,
   YDocsLayout,
   YLocaleSwitch,
   YScrollbar,
+  YTag,
   pushToast,
 } from '@jinyia-ui/ui'
+import JinyiaComment from '../components/JinyiaComment.vue'
 
 const pageData = usePageData()
 const frontmatter = usePageFrontmatter()
@@ -145,6 +148,168 @@ const nextItem = computed(() => {
 })
 
 const scannedToc = ref([])
+const mounted = ref(false)
+const proseRef = ref(null)
+const wordCount = ref(0)
+const readingMinutes = ref(0)
+
+/* Original image preview lightbox state */
+const imgPreviewOpen = ref(false)
+const imgPreviewSrc = ref('')
+const imgPreviewAlt = ref('')
+const imgPreviewScale = ref(1)
+
+const isZh = computed(() => currentLocalePrefix.value === '/zh/')
+
+const breadcrumbItems = computed(() => {
+  if (themeOptions.breadcrumb === false || frontmatter.value.breadcrumb === false) return []
+  const homeLabel = isZh.value ? '首页' : 'Home'
+  const homeTo = isZh.value ? '/zh/' : '/'
+  const items = [{ label: homeLabel, to: homeTo }]
+  const parts = (route.path || '/').replace(/\.html$/, '').split('/').filter(Boolean)
+  if (parts[0] === 'zh') parts.shift()
+  const sectionMap = {
+    guide: isZh.value ? '指南' : 'Guide',
+    components: isZh.value ? '组件' : 'Components',
+    theme: isZh.value ? '主题' : 'Theme',
+    vuepress: isZh.value ? 'VuePress 主题' : 'VuePress',
+  }
+  if (parts.length > 1) {
+    const sec = parts[0]
+    items.push({
+      label: sectionMap[sec] || sec,
+      to: isZh.value && sec === 'guide' ? `/zh/${sec}/` : `/${sec}/`,
+    })
+  }
+  const title = pageData.value?.title || frontmatter.value.title || sectionMap[parts[0]] || parts[parts.length - 1] || homeLabel
+  if (title && title !== homeLabel) {
+    items.push({ label: title })
+  }
+  return items.length > 1 ? items : []
+})
+
+const pageTags = computed(() => {
+  const tags = frontmatter.value.tags || frontmatter.value.tag
+  if (!tags) return []
+  return Array.isArray(tags) ? tags : [String(tags)]
+})
+
+const displayDate = computed(() => {
+  const raw = frontmatter.value.date
+  if (!raw) return ''
+  const str = typeof raw === 'string' ? raw : raw instanceof Date ? raw.toISOString() : String(raw)
+  return /^\d{4}-\d{2}-\d{2}/.test(str) ? str.slice(0, 10) : str
+})
+
+const showPageMeta = computed(() => {
+  if (themeOptions.pageInfo === false || frontmatter.value.pageInfo === false) return false
+  return Boolean(
+    frontmatter.value.author ||
+    frontmatter.value.date ||
+    frontmatter.value.category ||
+    pageTags.value.length ||
+    (mounted.value && wordCount.value > 0),
+  )
+})
+
+const commentConfig = computed(() => {
+  if (frontmatter.value.comment === false) return null
+  const cfg = themeOptions.comment
+  if (!cfg || typeof cfg !== 'object' || !cfg.provider) return null
+  return cfg
+})
+
+function computeReadingStats() {
+  if (typeof document === 'undefined' || !proseRef.value) return
+  const text = (proseRef.value.textContent || '').replace(/\s+/g, ' ').trim()
+  const cjk = (text.match(/[\u4e00-\u9fa5]/g) || []).length
+  const words = (text.replace(/[\u4e00-\u9fa5]/g, ' ').match(/[A-Za-z0-9_]+/g) || []).length
+  const total = cjk + words
+  wordCount.value = total
+  readingMinutes.value = total > 0 ? Math.max(1, Math.ceil(cjk / 350 + words / 200)) : 0
+}
+
+function attachCodeCopyButtons() {
+  if (typeof document === 'undefined' || themeOptions.copyCode === false || !proseRef.value) return
+  const pres = proseRef.value.querySelectorAll('pre')
+  const copyLabel = isZh.value ? '复制' : 'Copy'
+  const copiedLabel = isZh.value ? '已复制' : 'Copied'
+  for (const pre of pres) {
+    if (pre.querySelector('.jy-vp-code-copy')) continue
+    pre.classList.add('has-jy-copy')
+    const btn = document.createElement('button')
+    btn.type = 'button'
+    btn.className = 'jy-vp-code-copy'
+    btn.textContent = copyLabel
+    btn.addEventListener('click', async (ev) => {
+      ev.stopPropagation()
+      const codeEl = pre.querySelector('code')
+      const content = codeEl ? codeEl.textContent || '' : pre.textContent || ''
+      try {
+        await navigator.clipboard.writeText(content)
+        btn.textContent = copiedLabel
+        btn.classList.add('is-copied')
+        setTimeout(() => {
+          btn.textContent = copyLabel
+          btn.classList.remove('is-copied')
+        }, 1600)
+      } catch {
+        pushToast({ title: isZh.value ? '复制失败' : 'Copy failed', tone: 'warning', duration: 1800 })
+      }
+    })
+    pre.appendChild(btn)
+  }
+}
+
+function onProseClick(e) {
+  if (themeOptions.imagePreview === false || frontmatter.value.imagePreview === false) return
+  const target = e.target
+  if (!target || target.tagName !== 'IMG') return
+  if (target.closest('.y-image')) return
+  const src = target.getAttribute('src')
+  if (!src) return
+  imgPreviewSrc.value = src
+  imgPreviewAlt.value = target.getAttribute('alt') || ''
+  imgPreviewScale.value = 1
+  imgPreviewOpen.value = true
+}
+
+function closeImgPreview() {
+  imgPreviewOpen.value = false
+  imgPreviewScale.value = 1
+}
+
+function zoomImg(delta) {
+  imgPreviewScale.value = Math.min(4, Math.max(0.25, Math.round((imgPreviewScale.value + delta) * 100) / 100))
+}
+
+function onImgWheel(e) {
+  if (!imgPreviewOpen.value) return
+  zoomImg(e.deltaY < 0 ? 0.25 : -0.25)
+}
+
+function downloadPreviewImg() {
+  if (typeof document === 'undefined' || !imgPreviewSrc.value) return
+  const a = document.createElement('a')
+  a.href = imgPreviewSrc.value
+  const clean = imgPreviewSrc.value.split('?')[0].split('#')[0]
+  a.download = clean.split('/').pop() || 'image.png'
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+}
+
+function onGlobalKey(e) {
+  if (!imgPreviewOpen.value) return
+  if (e.key === 'Escape') closeImgPreview()
+  else if (e.key === '+' || e.key === '=') zoomImg(0.25)
+  else if (e.key === '-') zoomImg(-0.25)
+  else if (e.key === '0') imgPreviewScale.value = 1
+}
+
+function onBreadcrumbSelect(item) {
+  if (item?.to) router.push(item.to)
+}
 
 function scanDomHeaders() {
   if (typeof document === 'undefined') return
@@ -156,15 +321,31 @@ function scanDomHeaders() {
   }))
 }
 
+function enhanceDocPage() {
+  nextTick(() => {
+    scanDomHeaders()
+    computeReadingStats()
+    attachCodeCopyButtons()
+  })
+}
+
 onMounted(() => {
-  nextTick(scanDomHeaders)
+  mounted.value = true
+  enhanceDocPage()
+  window.addEventListener('keydown', onGlobalKey)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onGlobalKey)
 })
 
 watch(
   () => route.path,
   () => {
     scannedToc.value = []
-    nextTick(scanDomHeaders)
+    wordCount.value = 0
+    readingMinutes.value = 0
+    enhanceDocPage()
   },
 )
 
@@ -361,12 +542,29 @@ async function copyInstall(cmd, label = 'Copied') {
       filterable
       @navigate="onNavigate"
     >
-      <div class="jy-vp-prose">
+      <div v-if="breadcrumbItems.length" class="jy-vp-breadcrumb">
+        <YBreadcrumb :items="breadcrumbItems" @select="onBreadcrumbSelect" />
+      </div>
+
+      <div v-if="showPageMeta" class="jy-vp-meta">
+        <span v-if="frontmatter.author">{{ frontmatter.author }}</span>
+        <span v-if="displayDate">{{ displayDate }}</span>
+        <span v-if="frontmatter.category">{{ frontmatter.category }}</span>
+        <span v-if="mounted && wordCount > 0">
+          {{ isZh ? `约 ${wordCount} 字` : `${wordCount} words` }}
+        </span>
+        <span v-if="mounted && readingMinutes > 0">
+          {{ isZh ? `阅读约 ${readingMinutes} 分钟` : `${readingMinutes} min read` }}
+        </span>
+        <YTag v-for="tag in pageTags" :key="tag" size="sm" tone="info">{{ tag }}</YTag>
+      </div>
+
+      <div ref="proseRef" class="jy-vp-prose" @click="onProseClick">
         <Content />
       </div>
 
-      <template v-if="editUrl" #footer>
-        <div class="jy-vp-edit-wrap">
+      <template v-if="editUrl || commentConfig" #footer>
+        <div v-if="editUrl" class="jy-vp-edit-wrap">
           <a
             :href="editUrl"
             target="_blank"
@@ -379,10 +577,39 @@ async function copyInstall(cmd, label = 'Copied') {
             <span>{{ activeThemeLocale.editLinkText || 'Edit this page on GitHub' }}</span>
           </a>
         </div>
+        <JinyiaComment v-if="commentConfig" :config="commentConfig" :lang="isZh ? 'zh' : 'en'" />
       </template>
     </YDocsLayout>
 
     <YBackTop :label="currentLocalePrefix === '/zh/' ? '顶部' : 'Top'" />
+
+    <Teleport v-if="mounted" to="body">
+      <div
+        v-if="imgPreviewOpen"
+        class="jy-vp-img-lightbox"
+        role="dialog"
+        aria-modal="true"
+        @click.self="closeImgPreview"
+        @wheel.prevent="onImgWheel"
+      >
+        <button type="button" class="jy-vp-img-close" aria-label="Close preview" @click.stop="closeImgPreview">×</button>
+        <div class="jy-vp-img-stage" @click.self="closeImgPreview">
+          <img
+            :src="imgPreviewSrc"
+            :alt="imgPreviewAlt"
+            :style="{ transform: `scale(${imgPreviewScale})` }"
+            @click.stop
+          />
+        </div>
+        <div class="jy-vp-img-toolbar" @click.stop>
+          <button type="button" aria-label="Zoom out" :disabled="imgPreviewScale <= 0.25" @click="zoomImg(-0.25)">−</button>
+          <button type="button" class="is-pct" aria-label="Reset zoom" @click="imgPreviewScale = 1">{{ Math.round(imgPreviewScale * 100) }}%</button>
+          <button type="button" aria-label="Zoom in" :disabled="imgPreviewScale >= 4" @click="zoomImg(0.25)">+</button>
+          <span class="is-sep" aria-hidden="true"></span>
+          <button type="button" aria-label="Download image" @click="downloadPreviewImg">↓</button>
+        </div>
+      </div>
+    </Teleport>
 
     <template v-if="activeThemeLocale.footer" #footer>
       <p class="jy-vp-footer">{{ activeThemeLocale.footer }}</p>

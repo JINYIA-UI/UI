@@ -32,12 +32,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/JINYIA-UI/ui.git",
-    "directory": "packages/vuepress-theme"
+    "url": "git+https://github.com/JINYIA-UI/VuePress-theme.git"
   },
-  "homepage": "https://github.com/JINYIA-UI/ui#readme",
+  "homepage": "https://github.com/JINYIA-UI/VuePress-theme#readme",
   "bugs": {
-    "url": "https://github.com/JINYIA-UI/ui/issues"
+    "url": "https://github.com/JINYIA-UI/VuePress-theme/issues"
   },
   "keywords": [
     "vuepress",

@@ -5,32 +5,38 @@
 <h1 align="center">JINYIA UI</h1>
 
 <p align="center">
-  Vue 3 UI component library (54 components), VuePress 2 theme, and docs starter CLI.
+  Vue 3 UI component library (58 components), VuePress 2 docs theme, and starter CLI.
 </p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/@jinyia-ui/ui"><img src="https://img.shields.io/npm/v/@jinyia-ui/ui?color=0052d9&label=npm" alt="npm version" /></a>
   <a href="https://www.npmjs.com/package/@jinyia-ui/ui"><img src="https://img.shields.io/npm/dm/@jinyia-ui/ui?color=0052d9&label=downloads" alt="npm downloads" /></a>
-  <a href="https://vuejs.org/"><img src="https://img.shields.io/badge/vue-%5E3.4.0-42b883" alt="Vue 3" /></a>
+  <a href="https://vuejs.org/"><img src="https://img.shields.io/badge/vue-3.x-42b883" alt="Vue 3" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-0f172a" alt="License MIT" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/JINYIA-UI/UI">Component Library</a> ·
+  <a href="https://github.com/JINYIA-UI/VuePress-theme">VuePress 2 Theme</a> ·
+  <a href="./CHANGELOG.md">Changelog</a>
 </p>
 
 ## Packages
 
 | Package | Version | Path | Description |
 | --- | --- | --- | --- |
-| [`@jinyia-ui/ui`](./packages/ui) | `0.6.2` | `packages/ui` | 54 Vue 3 UI & layout components styled with CSS variables |
-| [`@jinyia-ui/vuepress-theme-jinyia`](./packages/vuepress-theme) | `0.1.3` | `packages/vuepress-theme` | VuePress 2 docs theme with bilingual `YLocaleSwitch` & `jinyia-docs` CLI |
+| [`@jinyia-ui/ui`](./packages/ui) | `0.6.2` | `packages/ui` | 58 Vue 3 UI, form, chart, overlay, and layout components |
+| [`@jinyia-ui/vuepress-theme-jinyia`](./packages/vuepress-theme) | `0.1.3` | `packages/vuepress-theme` | VuePress 2 docs theme with Waline/Giscus comments ([repo](https://github.com/JINYIA-UI/VuePress-theme)) |
 | [`@jinyia-ui/create-docs`](./packages/create-docs) | `0.1.1` | `packages/create-docs` | Interactive starter CLI (`--minimal`, `--yes`, `--force`) |
 
 ## Installation
 
 ```bash
-# pnpm
-pnpm add @jinyia-ui/ui
-
 # npm
 npm install @jinyia-ui/ui
+
+# pnpm
+pnpm add @jinyia-ui/ui
 
 # yarn
 yarn add @jinyia-ui/ui
@@ -73,7 +79,7 @@ const enabled = ref(true)
 
 ### Toast notifications
 
-Mount `<YToastHost />` once at the root of your app (already mounted by `@jinyia-ui/vuepress-theme-jinyia`), then call `pushToast()`:
+Mount `<YToastHost />` once at your root component (included by default in `@jinyia-ui/vuepress-theme-jinyia`), then call `pushToast()`:
 
 ```js
 import { pushToast } from '@jinyia-ui/ui'
@@ -87,7 +93,7 @@ pushToast({
 
 ## VuePress 2 Docs Starter
 
-Scaffold a bilingual VuePress 2 site (English default at `/`, Chinese at `/zh/`) with `package.json`, `docs/.vuepress/config.js`, logo assets (`mark.png` / `favicon.png`), and docs for all 45 components:
+The VuePress theme is maintained in its own repository at [JINYIA-UI/VuePress-theme](https://github.com/JINYIA-UI/VuePress-theme). You can scaffold a bilingual docs site (English default at `/`, Chinese at `/zh/`) with:
 
 ```bash
 # npm
@@ -106,7 +112,7 @@ Inside an existing project:
 npx -p @jinyia-ui/vuepress-theme-jinyia jinyia-docs init
 ```
 
-Start the dev server or build static files (`docs/.vuepress/dist`):
+Start locally or build static files into `docs/.vuepress/dist`:
 
 ```bash
 cd my-docs
@@ -115,96 +121,47 @@ npm run dev
 npm run build
 ```
 
-## Components (54)
+## Previews
+
+| Documentation Theme | Admin Dashboard |
+| --- | --- |
+| ![Documentation theme preview](./public/preview-docs.png) | ![Admin dashboard preview](./public/preview-admin.png) |
+
+## Components (58)
 
 | Category | Count | Components |
 | --- | --- | --- |
 | Elements | 7 | `YButton`, `YTabs`, `YBadge`, `YTag`, `YAvatar`, `YDivider`, `YKbd` |
 | Forms | 15 | `YInput`, `YTextarea`, `YInputNumber`, `YPinInput`, `YRate`, `YFileDrop`, `YSelect`, `YSwitch`, `YCheckbox`, `YRadioGroup`, `YDatePicker`, `YColorPicker`, `YTimePicker`, `YSlider`, `YTagInput` |
-| Data Display | 15 | `YProgress`, `YAlert`, `YCard`, `YAccordion`, `YStat`, `YTable`, `YDescriptions`, `YTimeline`, `YSkeleton`, `YEmpty`, `YTree`, `YCarousel`, `YCodeBlock`, `YImage`, `YResult` |
+| Data Display | 19 | `YProgress`, `YAlert`, `YCard`, `YAccordion`, `YStat`, `YTable`, `YDescriptions`, `YTimeline`, `YSkeleton`, `YEmpty`, `YTree`, `YCarousel`, `YCodeBlock`, `YImage`, `YResult`, `YLineChart`, `YBarChart`, `YGantt`, `YDonutChart` |
 | Navigation | 5 | `YBreadcrumb`, `YPagination`, `YSteps`, `YBackTop`, `YLocaleSwitch` |
 | Overlays | 8 | `YDialog`, `YDrawer`, `YPopover`, `YDropdown`, `YTooltip`, `YToastHost`, `YCommandPalette`, `YContextMenu` |
 | Layouts | 4 | `YAppShell`, `YDocsLayout`, `YAdminLayout`, `YScrollbar` |
 
-## Theming & Dark Mode
-
-Override CSS variables after importing `@jinyia-ui/ui/style.css`:
-
-```css
-:root {
-  --accent: #0052d9;
-  --accent-hover: #366ef4;
-  --button-primary: #0052d9;
-  --button-primary-hover: #366ef4;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-}
-
-:root[data-theme="night"] {
-  --accent: #4582e6;
-  --accent-hover: #699ef5;
-}
-```
-
-Switch dark mode programmatically:
-
-```js
-import { useAppearance } from '@jinyia-ui/ui'
-
-const { theme, toggleTheme } = useAppearance()
-// theme.value is 'paper' (light) or 'night' (dark)
-```
-
 ## Repository Structure
 
 ```text
-.
-├── .github/
-│   ├── ISSUE_TEMPLATE/
-│   │   ├── bug_report.yml
-│   │   └── feature_request.yml
-│   └── pull_request_template.md
 ├── packages/
-│   ├── ui/                    # @jinyia-ui/ui (45 Vue 3 components)
-│   │   ├── src/components/ui/
-│   │   ├── src/composables/
-│   │   ├── src/styles/
-│   │   ├── src/lib.js
-│   │   └── vite.config.js
-│   ├── vuepress-theme/        # @jinyia-ui/vuepress-theme-jinyia
-│   │   ├── src/cli/           # jinyia-docs CLI
-│   │   ├── src/client/        # Layout, NotFound, theme styles
-│   │   ├── src/node/          # Theme entry
-│   │   └── template/          # Bilingual VuePress starter template
-│   └── create-docs/           # @jinyia-ui/create-docs initializer
-│       ├── index.js
-│       └── template/          # Synced from packages/vuepress-theme/template
-├── public/                    # favicon.png, mark.png
-├── src/                       # Showcase documentation site (Vite + Vue Router)
-├── .editorconfig
+│   ├── ui/                 # @jinyia-ui/ui (58 Vue 3 components)
+│   ├── vuepress-theme/     # @jinyia-ui/vuepress-theme-jinyia
+│   └── create-docs/        # @jinyia-ui/create-docs starter CLI
+├── public/                 # Site mark, favicon, and preview images
+├── src/                    # Showcase docs site (Vite + Vue 3)
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
-├── LICENSE                    # MIT
-├── package.json
-└── vite.config.js
+└── LICENSE
 ```
 
-## Development
+## Local Development
 
 ```bash
-npm install            # link workspace packages
-npm run dev            # start showcase docs site
-npm run build:ui       # build packages/ui/dist
-npm run build:site     # build showcase docs site -> dist-site/
-npm run build          # build library + showcase site
-npm run sync:template  # sync theme template -> packages/create-docs/template
-npm run publish:ui     # publish @jinyia-ui/ui
-npm run publish:theme  # publish @jinyia-ui/vuepress-theme-jinyia
-npm run publish:create # publish @jinyia-ui/create-docs
+npm install
+npm run dev         # Start the showcase docs site
+npm run build:ui    # Build @jinyia-ui/ui library bundle
+npm run build:site  # Build showcase site to dist-site/
+npm run build       # Build both library and showcase site
 ```
-
-See [CONTRIBUTING.md](./CONTRIBUTING.md) and [CHANGELOG.md](./CHANGELOG.md).
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](./LICENSE) © 2026 JINYIA UI

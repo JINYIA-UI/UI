@@ -1,24 +1,48 @@
-# @jinyia-ui/vuepress-theme-jinyia
+<p align="center">
+  <img src="./template/docs/.vuepress/public/mark.png" alt="JINYIA UI" width="64" height="64" />
+</p>
 
-VuePress 2 theme built with `@jinyia-ui/ui`. All 54 `@jinyia-ui/ui` components are registered globally in Markdown by default.
+<h1 align="center">@jinyia-ui/vuepress-theme-jinyia</h1>
 
-## Quick Scaffold (Recommended)
+<p align="center">
+  VuePress 2 documentation theme built with <code>@jinyia-ui/ui</code> (58 components registered globally in Markdown).<br />
+  Also ready for admin dashboards and management pages when paired with <code>YAdminLayout</code> and built-in chart/table components.
+</p>
 
-Generate a complete, ready-to-publish documentation site including `package.json`, logo assets (`mark.png` / `favicon.png`), installation guide, all 39 component pages, and theme token docs:
+<p align="center">
+  <a href="https://www.npmjs.com/package/@jinyia-ui/vuepress-theme-jinyia"><img src="https://img.shields.io/npm/v/@jinyia-ui/vuepress-theme-jinyia?color=0052d9&label=npm" alt="npm version" /></a>
+  <a href="https://github.com/JINYIA-UI/UI"><img src="https://img.shields.io/badge/ui-58%20components-0052d9" alt="58 components" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-0f172a" alt="License MIT" /></a>
+</p>
+
+## Previews
+
+| Documentation Theme | Admin Dashboard |
+| --- | --- |
+| ![Documentation theme preview](./template/docs/.vuepress/public/preview-docs.png) | ![Admin dashboard preview](./template/docs/.vuepress/public/preview-admin.png) |
+
+## Quick Scaffold
+
+Create a ready-to-publish bilingual docs site (English default `/`, Chinese `/zh/`) with `package.json`, logo assets, guides, and docs for all 58 components:
 
 ```bash
 npm create @jinyia-ui/docs my-docs
-# or inside an existing project
-npx -p @jinyia-ui/vuepress-theme-jinyia jinyia-docs init
+# bare starter (home + guide only)
+npm create @jinyia-ui/docs my-docs -- --minimal
+```
 
+Inside an existing directory:
+
+```bash
+npx -p @jinyia-ui/vuepress-theme-jinyia jinyia-docs init
+```
+
+Start the dev server or build static files to `docs/.vuepress/dist`:
+
+```bash
 cd my-docs
 npm install
 npm run dev
-```
-
-Build static files to `docs/.vuepress/dist`:
-
-```bash
 npm run build
 ```
 
@@ -28,11 +52,10 @@ npm run build
 npm install -D vuepress@next @vuepress/bundler-vite@next vue @jinyia-ui/vuepress-theme-jinyia @jinyia-ui/ui
 ```
 
-## Configure
-
-Place `mark.png` and `favicon.png` inside `docs/.vuepress/public/`, then configure `docs/.vuepress/config.js`:
+## Configuration
 
 ```js
+// docs/.vuepress/config.js
 import { defineUserConfig } from 'vuepress'
 import { viteBundler } from '@vuepress/bundler-vite'
 import { jinyiaTheme } from '@jinyia-ui/vuepress-theme-jinyia'
@@ -47,102 +70,97 @@ export default defineUserConfig({
   theme: jinyiaTheme({
     brand: 'JINYIA UI',
     logo: '/mark.png',
-    repo: 'https://github.com/JINYIA-UI/ui',
+    repo: 'https://github.com/JINYIA-UI/UI',
+    breadcrumb: true,
+    pageInfo: true,
+    copyCode: true,
+    imagePreview: true,
+    editLink: true,
+    editLinkText: 'Edit this page on GitHub',
+    // Optional: Waline or Giscus comments
+    comment: {
+      provider: 'waline',
+      serverURL: 'https://your-waline-server.example.com',
+      pageview: true,
+      reaction: true,
+    },
     navbar: [
       { text: 'Guide', link: '/guide/' },
       { text: 'Components', link: '/components/' },
+      { text: 'VuePress', link: '/vuepress/' },
       { text: 'Theme', link: '/theme/' },
     ],
-    sidebar: {
-      '/guide/': [
-        {
-          text: 'Guide',
-          children: [
-            { text: 'Getting Started', link: '/guide/' },
-            { text: 'Components', link: '/components/' },
-            { text: 'Theme', link: '/theme/' },
-          ],
-        },
-      ],
-    },
     footer: 'MIT Licensed',
   }),
 })
 ```
 
-## Home Page Frontmatter
+## Features
 
-`docs/README.md`:
+| Feature | Option | Default | Description |
+| --- | --- | --- | --- |
+| Breadcrumb | `breadcrumb` | `true` | Automatic path trail above Markdown content (`YBreadcrumb`) |
+| Page Info | `pageInfo` | `true` | Author, date (`YYYY-MM-DD`), category, tags, word count, and reading time |
+| Code Copy | `copyCode` | `true` | Copy button on the top-right corner of every fenced code block |
+| Image Lightbox | `imagePreview` | `true` | Original viewer with zoom (`−`/`100%`/`+`), wheel zoom, download (`↓`), `Esc`, and click-outside close |
+| Scroll Progress | — | Built-in | Fixed top page reading progress bar (`YScrollbar`) |
+| Back to Top | — | Built-in | Floating bottom-right button (`YBackTop`) |
+| Comments | `comment` | `false` | SSR-safe **Waline** or **Giscus** integration synced with dark mode |
+| GitHub Edit Link | `editLink` | `true` | Links directly to the page's `.md` file on GitHub |
+| Dark Mode & i18n | `darkMode` / `locales` | `true` | Light/dark toggle and dropdown locale switch (`YLocaleSwitch`) |
+
+## Comments (Waline & Giscus)
+
+### Waline
+
+```js
+comment: {
+  provider: 'waline',
+  serverURL: 'https://your-waline-server.example.com',
+  lang: 'en', // or 'zh-CN'
+  dark: 'html[data-theme="night"]',
+  pageview: false,
+  reaction: false,
+}
+```
+
+### Giscus
+
+```js
+comment: {
+  provider: 'giscus',
+  repo: 'owner/repo',
+  repoId: 'R_kgDO...',
+  category: 'Announcements',
+  categoryId: 'DIC_kwDO...',
+  mapping: 'pathname',
+  lang: 'en',
+}
+```
+
+## Frontmatter Switches
+
+Override features per page in YAML frontmatter:
 
 ```yaml
 ---
-home: true
-heroImage: /mark.png
-heroAlt: JINYIA UI
-heroBadge: v0.6.2 · 43 Components
-heroText: JINYIA UI
-tagline: "Vue 3 components and docs theme styled with #0052D9."
-installCommand: npm install @jinyia-ui/ui
-actions:
-  - text: Get Started
-    link: /guide/
-  - text: Components
-    link: /components/
-    type: secondary
-features:
-  - title: CSS Variables
-    details: Override tokens directly in CSS with light and dark modes.
-  - title: Components included
-    details: Use YButton, YTabs, YAlert, and other components in Markdown.
-  - title: Auto TOC & Pager
-    details: Generates page outline and previous/next links from config.
+author: Alex Chen
+date: 2026-12-26
+category: Guide
+tags:
+  - VuePress 2
+breadcrumb: true
+pageInfo: true
+imagePreview: true
+comment: true
+editLink: true
 ---
 ```
 
-## Scaffolded Files
+## Related Repository
 
-```text
-my-docs/
-├── package.json
-├── .gitignore
-└── docs/
-    ├── .vuepress/
-    │   ├── config.js
-    │   └── public/
-    │       ├── favicon.png
-    │       └── mark.png
-    ├── README.md
-    ├── guide/
-    │   └── README.md
-    ├── components/
-    │   ├── README.md
-    │   ├── elements.md
-    │   ├── forms.md
-    │   ├── data-display.md
-    │   ├── navigation.md
-    │   ├── overlays.md
-    │   └── layouts.md
-    └── theme/
-        └── README.md
-```
-
-## Options
-
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `brand` | `string` | site title | Header brand label |
-| `logo` | `string` | `''` | Header logo URL (passed through `withBase`) |
-| `navbar` | `Array` | `[]` | Top navigation items (`{ text, link }`) |
-| `sidebar` | `Array \| Object` | `{}` | Sidebar groups or path-prefix map |
-| `repo` | `string` | `''` | Repository link button in header |
-| `repoLabel` | `string` | `'GitHub'` | Label for the repository button |
-| `footer` | `string` | `''` | Footer text |
-| `darkMode` | `boolean` | `true` | Show light/dark mode toggle |
-| `toc` | `boolean` | `true` | Show right-hand page outline |
-| `prevNext` | `boolean` | `true` | Show previous/next page cards |
-| `accentColor` | `string` | `''` | Override `--accent` / `--button-primary` |
-| `registerComponents` | `boolean` | `true` | Globally register `@jinyia-ui/ui` |
+- Component library & showcase docs: [JINYIA-UI/UI](https://github.com/JINYIA-UI/UI)
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](./LICENSE) © 2026 JINYIA UI

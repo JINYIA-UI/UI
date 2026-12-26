@@ -80,21 +80,21 @@ Set `data-theme="night"` on `<html>` or call `useAppearance().toggleTheme()` for
 
 ## Docs Site Starter
 
-Scaffold a full VuePress 2 documentation site preloaded with all 39 component pages and the site logo:
+Scaffold a VuePress 2 documentation site preloaded with 43 component pages and the site logo (pass `--minimal` for a bare starter):
 
 ```bash
 npm create @jinyia-ui/docs my-docs
 ```
 
-## Components (39)
+## Components (43)
 
 - **Elements (7)**: `YButton`, `YTabs`, `YBadge`, `YTag`, `YAvatar`, `YDivider`, `YKbd`
-- **Forms (10)**: `YInput`, `YTextarea`, `YInputNumber`, `YPinInput`, `YRate`, `YFileDrop`, `YSelect`, `YSwitch`, `YCheckbox`, `YRadioGroup`
-- **Data Display (10)**: `YProgress`, `YAlert`, `YCard`, `YAccordion`, `YStat`, `YTable`, `YDescriptions`, `YTimeline`, `YSkeleton`, `YEmpty`
-- **Navigation (3)**: `YBreadcrumb`, `YPagination`, `YSteps`
-- **Overlays (6)**: `YDialog`, `YDrawer`, `YPopover`, `YDropdown`, `YTooltip`, `YToastHost`
+- **Forms (11)**: `YInput`, `YTextarea`, `YInputNumber`, `YPinInput`, `YRate`, `YFileDrop`, `YSelect`, `YSwitch`, `YCheckbox`, `YRadioGroup`, `YDatePicker`
+- **Data Display (11)**: `YProgress`, `YAlert`, `YCard`, `YAccordion`, `YStat`, `YTable`, `YDescriptions`, `YTimeline`, `YSkeleton`, `YEmpty`, `YTree`
+- **Navigation (4)**: `YBreadcrumb`, `YPagination`, `YSteps`, `YBackTop`
+- **Overlays (7)**: `YDialog`, `YDrawer`, `YPopover`, `YDropdown`, `YTooltip`, `YToastHost`, `YCommandPalette`
 - **Layouts (3)**: `YAppShell`, `YDocsLayout`, `YAdminLayout`
 
 ## License
 
-[MIT](./LICENSE)
+[MITNC-1.1](./LICENSE) (`LicenseRef-MITNC-1.1`, based on [the-shop/mitnc](https://github.com/the-shop/mitnc))

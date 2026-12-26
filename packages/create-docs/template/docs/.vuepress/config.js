@@ -34,16 +34,16 @@ export default defineUserConfig({
       '/components/': [
         {
           text: '概览',
-          children: [{ text: '全部组件 (39)', link: '/components/' }],
+          children: [{ text: '全部组件 (43)', link: '/components/' }],
         },
         {
           text: '组件分类',
           children: [
             { text: '基础组件 (7)', link: '/components/elements.html' },
-            { text: '表单组件 (10)', link: '/components/forms.html' },
-            { text: '数据展示 (10)', link: '/components/data-display.html' },
-            { text: '导航组件 (3)', link: '/components/navigation.html' },
-            { text: '弹窗与提示 (6)', link: '/components/overlays.html' },
+            { text: '表单组件 (11)', link: '/components/forms.html' },
+            { text: '数据展示 (11)', link: '/components/data-display.html' },
+            { text: '导航组件 (4)', link: '/components/navigation.html' },
+            { text: '弹窗与提示 (7)', link: '/components/overlays.html' },
             { text: '页面布局 (3)', link: '/components/layouts.html' },
           ],
         },
@@ -54,7 +54,7 @@ export default defineUserConfig({
           children: [
             { text: '颜色与圆角', link: '/theme/' },
             { text: '安装与上手', link: '/guide/' },
-            { text: '全部组件 (39)', link: '/components/' },
+            { text: '全部组件 (43)', link: '/components/' },
           ],
         },
       ],
@@ -63,6 +63,6 @@ export default defineUserConfig({
     filterPlaceholder: '筛选文档...',
     notFoundText: '页面不存在',
     backToHome: '返回首页',
-    footer: 'MIT Licensed · JINYIA UI',
+    footer: 'MITNC-1.1 · JINYIA UI',
   }),
 })

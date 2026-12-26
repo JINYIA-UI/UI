@@ -4,11 +4,14 @@ import AdminLayout from './YAdminLayout.vue'
 import Alert from './YAlert.vue'
 import AppShell from './YAppShell.vue'
 import Avatar from './YAvatar.vue'
+import BackTop from './YBackTop.vue'
 import Badge from './YBadge.vue'
 import Breadcrumb from './YBreadcrumb.vue'
 import Button from './YButton.vue'
 import Card from './YCard.vue'
 import Checkbox from './YCheckbox.vue'
+import CommandPalette from './YCommandPalette.vue'
+import DatePicker from './YDatePicker.vue'
 import Descriptions from './YDescriptions.vue'
 import Dialog from './YDialog.vue'
 import Divider from './YDivider.vue'
@@ -38,6 +41,7 @@ import Textarea from './YTextarea.vue'
 import Timeline from './YTimeline.vue'
 import ToastHost from './YToastHost.vue'
 import Tooltip from './YTooltip.vue'
+import Tree from './YTree.vue'
 
 export { initAppearance, useAppearance } from '../../composables/useAppearance'
 export { useToast, pushToast, dismissToast, clearToasts } from '../../composables/useToast'
@@ -47,11 +51,14 @@ export const YAdminLayout = /* @__PURE__ */ withInstall(AdminLayout)
 export const YAlert = /* @__PURE__ */ withInstall(Alert)
 export const YAppShell = /* @__PURE__ */ withInstall(AppShell)
 export const YAvatar = /* @__PURE__ */ withInstall(Avatar)
+export const YBackTop = /* @__PURE__ */ withInstall(BackTop)
 export const YBadge = /* @__PURE__ */ withInstall(Badge)
 export const YBreadcrumb = /* @__PURE__ */ withInstall(Breadcrumb)
 export const YButton = /* @__PURE__ */ withInstall(Button)
 export const YCard = /* @__PURE__ */ withInstall(Card)
 export const YCheckbox = /* @__PURE__ */ withInstall(Checkbox)
+export const YCommandPalette = /* @__PURE__ */ withInstall(CommandPalette)
+export const YDatePicker = /* @__PURE__ */ withInstall(DatePicker)
 export const YDescriptions = /* @__PURE__ */ withInstall(Descriptions)
 export const YDialog = /* @__PURE__ */ withInstall(Dialog)
 export const YDivider = /* @__PURE__ */ withInstall(Divider)
@@ -81,6 +88,7 @@ export const YTextarea = /* @__PURE__ */ withInstall(Textarea)
 export const YTimeline = /* @__PURE__ */ withInstall(Timeline)
 export const YToastHost = /* @__PURE__ */ withInstall(ToastHost)
 export const YTooltip = /* @__PURE__ */ withInstall(Tooltip)
+export const YTree = /* @__PURE__ */ withInstall(Tree)
 
 const components = [
   YAccordion,
@@ -88,11 +96,14 @@ const components = [
   YAlert,
   YAppShell,
   YAvatar,
+  YBackTop,
   YBadge,
   YBreadcrumb,
   YButton,
   YCard,
   YCheckbox,
+  YCommandPalette,
+  YDatePicker,
   YDescriptions,
   YDialog,
   YDivider,
@@ -122,11 +133,12 @@ const components = [
   YTimeline,
   YToastHost,
   YTooltip,
+  YTree,
 ]
 
 const JinyiaUI = {
   name: 'JinyiaUI',
-  version: '0.6.1',
+  version: '0.6.2',
   install(app) {
     components.forEach((component) => app.use(component))
   },

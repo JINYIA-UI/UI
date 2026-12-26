@@ -18,7 +18,7 @@ const steps = [
 
 # 导航组件
 
-包含 `YBreadcrumb`、`YPagination` 与 `YSteps` 共 3 个导航组件。
+包含 `YBreadcrumb`、`YPagination`、`YSteps` 与 `YBackTop` 共 4 个导航组件。
 
 ## YBreadcrumb 面包屑
 
@@ -65,3 +65,15 @@ const steps = [
 | `items` | `Array<{ title, description?, value? }>` | `[]` | 步骤配置 |
 | `direction` | `'horizontal' \| 'vertical'` | `'horizontal'` | 排列方向 |
 | `clickable` | `boolean` | `false` | 允许点击切换 |
+
+## YBackTop 回到顶部
+
+<div class="jy-demo">
+<YBackTop contained label="Top" />
+</div>
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `visibilityHeight` | `number` | `280` | 触发显示的滚动高度（px） |
+| `label` | `string` | `'Top'` | 按钮文案 |
+| `contained` | `boolean` | `false` | 内嵌预览模式 |

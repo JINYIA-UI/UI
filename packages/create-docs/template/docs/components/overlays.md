@@ -4,6 +4,16 @@ import { pushToast } from '@jinyia-ui/ui'
 
 const dialogOpen = ref(false)
 const drawerOpen = ref(false)
+const cmdOpen = ref(false)
+const cmdGroups = [
+  {
+    title: '导航',
+    items: [
+      { id: 'guide', label: '安装与上手', shortcut: 'G' },
+      { id: 'theme', label: '颜色与圆角', shortcut: 'T' },
+    ],
+  },
+]
 
 const menuItems = [
   { key: 'edit', label: '编辑配置', note: 'E' },
@@ -28,7 +38,7 @@ function triggerToast(tone) {
 
 # 弹窗与提示
 
-包含 `YDialog`、`YDrawer`、`YPopover`、`YDropdown`、`YTooltip` 与 `YToastHost` 共 6 个浮层与通知组件。
+包含 `YDialog`、`YDrawer`、`YPopover`、`YDropdown`、`YTooltip`、`YToastHost` 与 `YCommandPalette` 共 7 个浮层与通知组件。
 
 ## YDialog 弹窗
 
@@ -144,3 +154,16 @@ VuePress 主题已默认挂载 `<YToastHost />`，直接调用 `pushToast()` 即
 | `message` | `string` | `''` | 正文 |
 | `tone` | `'ink' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'ink'` | 色调 |
 | `duration` | `number` | `4200` | 自动关闭延迟（ms，`0` 常驻） |
+
+## YCommandPalette 命令面板
+
+<div class="jy-demo">
+<YButton variant="outline" size="sm" @click="cmdOpen = true">打开命令面板</YButton>
+<YCommandPalette v-model="cmdOpen" :groups="cmdGroups" :shortcut="false" />
+</div>
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `modelValue` | `boolean` | `false` | 打开状态（`v-model`） |
+| `groups` | `Array<{ title?, items }>` | `[]` | 分组命令列表 |
+| `shortcut` | `boolean` | `true` | 是否绑定全局 `Cmd/Ctrl + K` |

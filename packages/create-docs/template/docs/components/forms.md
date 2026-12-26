@@ -16,6 +16,7 @@ const frameworkOptions = [
 const switched = ref(true)
 const checked = ref(true)
 const env = ref('prod')
+const date = ref('2026-12-26')
 const envOptions = [
   { value: 'dev', label: '开发环境', note: '本地热更新' },
   { value: 'prod', label: '生产环境', note: '静态构建发布' },
@@ -24,7 +25,7 @@ const envOptions = [
 
 # 表单组件
 
-包含 `YInput`、`YTextarea`、`YInputNumber`、`YPinInput`、`YRate`、`YFileDrop`、`YSelect`、`YSwitch`、`YCheckbox` 与 `YRadioGroup` 共 10 个表单组件。
+包含 `YInput`、`YTextarea`、`YInputNumber`、`YPinInput`、`YRate`、`YFileDrop`、`YSelect`、`YSwitch`、`YCheckbox`、`YRadioGroup` 与 `YDatePicker` 共 11 个表单组件。
 
 ## YInput 输入框
 
@@ -167,3 +168,18 @@ const envOptions = [
 | `modelValue` | `string \| number` | `''` | 当前值（`v-model`） |
 | `options` | `Array<{ value, label, note?, disabled? }>` | `[]` | 选项列表 |
 | `direction` | `'vertical' \| 'horizontal'` | `'vertical'` | 排列方向 |
+
+## YDatePicker 日期选择
+
+<div class="jy-demo">
+<div class="jy-demo-stack" style="max-width: 260px;">
+<YDatePicker v-model="date" label="发布日期" clearable />
+</div>
+</div>
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `modelValue` | `string` | `''` | 日期（`YYYY-MM-DD`） |
+| `clearable` | `boolean` | `false` | 显示清空按钮 |
+| `size` | `'sm' \| 'md'` | `'md'` | 高度预设 |
+| `disabled` | `boolean` | `false` | 禁用选择 |

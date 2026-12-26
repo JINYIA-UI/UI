@@ -1,6 +1,6 @@
 # 安装与上手
 
-本模板基于 VuePress 2 与 `@jinyia-ui/vuepress-theme-jinyia` 构建，默认已包含站点 Logo、全部 39 个组件文档与主题变量页。
+本模板基于 VuePress 2 与 `@jinyia-ui/vuepress-theme-jinyia` 构建，包含站点 Logo、43 个组件文档与主题变量页。加 `--minimal` 可生成仅含首页和指南的精简版。
 
 ## 环境要求
 

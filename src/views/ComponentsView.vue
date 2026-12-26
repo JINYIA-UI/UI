@@ -7,11 +7,14 @@ import {
   YAlert,
   YAppShell,
   YAvatar,
+  YBackTop,
   YBadge,
   YBreadcrumb,
   YButton,
   YCard,
   YCheckbox,
+  YCommandPalette,
+  YDatePicker,
   YDescriptions,
   YDialog,
   YDivider,
@@ -40,6 +43,7 @@ import {
   YTextarea,
   YTimeline,
   YTooltip,
+  YTree,
 } from '@/components/ui'
 import { allComponents, componentGroups, findComponentBySlug } from '@/data/components'
 import { useLocale } from '@/composables/useLocale'
@@ -262,6 +266,45 @@ const docsToc = computed(() => [
   { id: 'options', text: t('Options', '配置项'), level: 2 },
 ])
 const adminState = reactive({ collapsed: false, activeKey: 'overview' })
+const dateState = reactive({ value: '2026-12-26', clearable: true, size: 'md' })
+const treeState = reactive({ selected: 'elements' })
+const treeNodes = [
+  {
+    id: 'docs',
+    label: 'docs/',
+    children: [
+      { id: 'guide', label: 'guide/README.md', note: '指南' },
+      {
+        id: 'components',
+        label: 'components/',
+        children: [
+          { id: 'elements', label: 'elements.md', note: '7' },
+          { id: 'forms', label: 'forms.md', note: '11' },
+        ],
+      },
+    ],
+  },
+  { id: 'theme', label: 'theme/README.md', note: '变量' },
+]
+const cmdOpen = ref(false)
+const cmdGroups = computed(() => [
+  {
+    title: t('Navigation', '导航'),
+    items: [
+      { id: 'home', label: t('Go to Home', '回到首页'), shortcut: 'G H' },
+      { id: 'guide', label: t('Open Guide', '打开指南'), shortcut: 'G D' },
+    ],
+  },
+  {
+    title: t('Actions', '操作'),
+    items: [
+      { id: 'copy', label: t('Copy install command', '复制安装命令'), note: 'npm install @jinyia-ui/ui' },
+    ],
+  },
+])
+function onCmdSelect(item) {
+  pushToast({ title: item.label, tone: 'info', duration: 2000 })
+}
 const adminGroups = computed(() => [
   {
     title: t('Workspace', '工作台'),
@@ -530,6 +573,14 @@ const liveCode = computed(() => {
       return `<YDocsLayout :sidebar="sidebar" :toc="toc"${docsState.filterable ? ' filterable' : ''} :prev="prev" :next="next">\n  <p>Markdown or page content</p>\n</YDocsLayout>`
     case 'admin-layout':
       return `<YAdminLayout v-model:collapsed="collapsed" brand="Admin" title="Overview" :nav-groups="groups">\n  <p>Dashboard content</p>\n</YAdminLayout>`
+    case 'date-picker':
+      return `<YDatePicker v-model="date" label="Release date"${dateState.size === 'sm' ? ' size="sm"' : ''}${dateState.clearable ? ' clearable' : ''} />`
+    case 'tree':
+      return `<YTree v-model="selected" :nodes="nodes" :default-expanded-ids="['docs', 'components']" />`
+    case 'command-palette':
+      return `<YCommandPalette v-model="open" :groups="groups" @select="onSelect" />`
+    case 'back-top':
+      return `<YBackTop :visibility-height="280" label="Top" />`
     default:
       return ''
   }
@@ -627,7 +678,7 @@ const sides = opt(['right', 'left'])
 
     <!-- Left sticky sidebar -->
     <aside class="docs-sidebar" :class="{ 'is-open': sidebarOpen }" :aria-label="t('Components list', '组件目录')">
-      <YInput v-model="sidebarFilter" size="sm" clearable :placeholder="t('Filter 39...', '筛选 39 个组件...')" />
+      <YInput v-model="sidebarFilter" size="sm" clearable :placeholder="t('Filter 43...', '筛选 43 个组件...')" />
 
       <nav class="docs-sidebar__nav">
         <div v-for="group in filteredGroups" :key="group.key" class="docs-group">
@@ -1027,6 +1078,34 @@ const sides = opt(['right', 'left'])
                 </div>
               </YAdminLayout>
             </div>
+
+            <div v-else-if="current.slug === 'date-picker'" style="width: 100%; max-width: 280px;">
+              <YDatePicker
+                v-model="dateState.value"
+                :label="t('Release date', '发布日期')"
+                :size="dateState.size"
+                :clearable="dateState.clearable"
+              />
+            </div>
+
+            <div v-else-if="current.slug === 'tree'" style="width: 100%; max-width: 340px;">
+              <YTree
+                v-model="treeState.selected"
+                :nodes="treeNodes"
+                :default-expanded-ids="['docs', 'components']"
+              />
+            </div>
+
+            <div v-else-if="current.slug === 'command-palette'" class="stage-row">
+              <YButton size="sm" @click="cmdOpen = true">
+                {{ t('Open Command Palette (Ctrl/Cmd + K)', '打开命令面板 (Ctrl/Cmd + K)') }}
+              </YButton>
+              <YCommandPalette v-model="cmdOpen" :groups="cmdGroups" :shortcut="false" @select="onCmdSelect" />
+            </div>
+
+            <div v-else-if="current.slug === 'back-top'" class="stage-row">
+              <YBackTop contained label="Top" @click="pushToast({ title: t('Scrolled to top', '回到顶部'), tone: 'info', duration: 1800 })" />
+            </div>
           </div>
 
           <div class="playground__controls">
@@ -1311,6 +1390,13 @@ const sides = opt(['right', 'left'])
             <template v-else-if="current.slug === 'admin-layout'">
               <div class="ctrl-checks">
                 <YSwitch v-model="adminState.collapsed" label="collapsed" show-label size="sm" />
+              </div>
+            </template>
+
+            <template v-else-if="current.slug === 'date-picker'">
+              <YSelect v-model="dateState.size" label="size" size="sm" :options="size2" />
+              <div class="ctrl-checks">
+                <YSwitch v-model="dateState.clearable" label="clearable" show-label size="sm" />
               </div>
             </template>
           </div>

@@ -2,7 +2,7 @@
   "name": "@jinyia-ui/create-docs",
   "version": "0.1.0",
   "description": "Create a VuePress 2 documentation site using @jinyia-ui/vuepress-theme-jinyia.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "bin": {
     "create-docs": "./index.js"

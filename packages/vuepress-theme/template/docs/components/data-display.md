@@ -21,9 +21,22 @@ const rows = [
 
 const descItems = [
   { key: 'pkg', label: '包名', value: '@jinyia-ui/ui' },
-  { key: 'version', label: '版本', value: '0.6.1' },
+  { key: 'version', label: '版本', value: '0.6.2' },
   { key: 'color', label: '主色', value: '#0052D9' },
-  { key: 'license', label: '协议', value: 'MIT' },
+  { key: 'license', label: '协议', value: 'MITNC-1.1' },
+]
+
+const selectedNode = ref('forms')
+const treeNodes = [
+  {
+    id: 'docs',
+    label: 'docs/',
+    children: [
+      { id: 'guide', label: 'guide/README.md' },
+      { id: 'forms', label: 'components/forms.md', note: '11' },
+    ],
+  },
+  { id: 'theme', label: 'theme/README.md' },
 ]
 
 const timelineItems = [
@@ -34,7 +47,7 @@ const timelineItems = [
 
 # 数据展示
 
-包含 `YProgress`、`YAlert`、`YCard`、`YAccordion`、`YStat`、`YTable`、`YDescriptions`、`YTimeline`、`YSkeleton` 与 `YEmpty` 共 10 个组件。
+包含 `YProgress`、`YAlert`、`YCard`、`YAccordion`、`YStat`、`YTable`、`YDescriptions`、`YTimeline`、`YSkeleton`、`YEmpty` 与 `YTree` 共 11 个组件。
 
 ## YProgress 进度条
 
@@ -175,3 +188,15 @@ const timelineItems = [
 | --- | --- | --- | --- |
 | `title / description` | `string` | `'暂无内容' / ''` | 标题与说明 |
 | `compact` | `boolean` | `false` | 紧凑间距 |
+
+## YTree 树形控件
+
+<div class="jy-demo">
+<YTree v-model="selectedNode" :nodes="treeNodes" :default-expanded-ids="['docs']" />
+</div>
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `modelValue` | `string \| number` | `''` | 当前选中节点 id |
+| `nodes` | `Array<{ id, label, note?, children?, disabled? }>` | `[]` | 节点列表 |
+| `defaultExpandedIds` | `Array<string \| number>` | `[]` | 默认展开节点 id |

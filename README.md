@@ -6,13 +6,13 @@ Monorepo containing the Vue 3 component library, VuePress 2 theme, and starter C
 
 | Package | Path | Description |
 | --- | --- | --- |
-| [`@jinyia-ui/ui`](./packages/ui) | `packages/ui` | 39 Vue 3 UI & layout components (`0.6.1`) |
+| [`@jinyia-ui/ui`](./packages/ui) | `packages/ui` | 43 Vue 3 UI & layout components (`0.6.2`) |
 | [`@jinyia-ui/vuepress-theme-jinyia`](./packages/vuepress-theme) | `packages/vuepress-theme` | VuePress 2 theme + `jinyia-docs` CLI (`0.1.2`) |
-| [`@jinyia-ui/create-docs`](./packages/create-docs) | `packages/create-docs` | Starter project generator (`0.1.0`) |
+| [`@jinyia-ui/create-docs`](./packages/create-docs) | `packages/create-docs` | Interactive starter generator (`0.1.0`, supports `--minimal`) |
 
 ## Quick Start
 
-Create a complete, ready-to-publish docs site with `package.json`, `docs/.vuepress/config.js`, site logo (`mark.png` / `favicon.png`), installation guide, all 39 component pages, and theme token docs:
+Create a docs site with `package.json`, `docs/.vuepress/config.js`, site logo (`mark.png` / `favicon.png`), installation guide, 43 component pages, and theme token docs (pass `--minimal` for a bare starter):
 
 ```bash
 npm create @jinyia-ui/docs my-docs
@@ -58,4 +58,4 @@ npm run publish:create # publish @jinyia-ui/create-docs
 
 ## License
 
-[MIT](./LICENSE)
+[MITNC-1.1](./LICENSE) (`LicenseRef-MITNC-1.1`, based on [the-shop/mitnc](https://github.com/the-shop/mitnc))

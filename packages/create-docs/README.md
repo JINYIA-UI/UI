@@ -1,6 +1,6 @@
 # @jinyia-ui/create-docs
 
-Create a ready-to-publish VuePress 2 documentation site with `@jinyia-ui/vuepress-theme-jinyia`, `@jinyia-ui/ui`, site logo assets, `package.json` scripts, and docs for all 39 components.
+Create a VuePress 2 documentation site with `@jinyia-ui/vuepress-theme-jinyia`, `@jinyia-ui/ui`, site logo assets, `package.json` scripts, and docs for 43 components. Supports interactive prompts, `--minimal`, `--yes`, and `--force`.
 
 ## Usage
 
@@ -28,7 +28,7 @@ To initialize inside the current directory:
 npm create @jinyia-ui/docs .
 ```
 
-Pass `--force` to overwrite existing template files.
+Pass `--minimal` for a starter with only the home page, guide, logo, and config. Pass `--yes` (`-y`) to skip interactive prompts. Pass `--force` to overwrite existing template files.
 
 ## Generated Structure
 
@@ -59,4 +59,4 @@ my-docs/
 
 ## License
 
-[MIT](./LICENSE)
+[MITNC-1.1](./LICENSE) (`LicenseRef-MITNC-1.1`, based on [the-shop/mitnc](https://github.com/the-shop/mitnc))

@@ -1,6 +1,6 @@
 # @jinyia-ui/vuepress-theme-jinyia
 
-VuePress 2 theme using `@jinyia-ui/ui` and Tencent Blue (`#0052D9`). All 39 `@jinyia-ui/ui` components are registered globally in Markdown by default.
+VuePress 2 theme using `@jinyia-ui/ui` and Tencent Blue (`#0052D9`). All 43 `@jinyia-ui/ui` components are registered globally in Markdown by default.
 
 ## Quick Scaffold (Recommended)
 
@@ -67,7 +67,7 @@ export default defineUserConfig({
         },
       ],
     },
-    footer: 'MIT Licensed',
+    footer: 'MITNC-1.1',
   }),
 })
 ```
@@ -81,7 +81,7 @@ export default defineUserConfig({
 home: true
 heroImage: /mark.png
 heroAlt: JINYIA UI
-heroBadge: v0.6.1 · 39 Components
+heroBadge: v0.6.2 · 43 Components
 heroText: JINYIA UI
 tagline: "Vue 3 components and docs theme styled with #0052D9."
 installCommand: npm install @jinyia-ui/ui
@@ -147,4 +147,4 @@ my-docs/
 
 ## License
 
-[MIT](./LICENSE)
+[MITNC-1.1](./LICENSE) (`LicenseRef-MITNC-1.1`, based on [the-shop/mitnc](https://github.com/the-shop/mitnc))

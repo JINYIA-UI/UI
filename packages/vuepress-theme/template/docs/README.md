@@ -2,9 +2,9 @@
 home: true
 heroImage: /mark.png
 heroAlt: JINYIA UI
-heroBadge: v0.6.1 · 39 Components
+heroBadge: v0.6.2 · 43 Components
 heroText: JINYIA UI
-tagline: "Vue 3 组件库与文档主题，主色采用腾讯蓝 #0052D9。"
+tagline: "Vue 3 组件库与 VuePress 2 文档主题，默认主色 #0052D9。"
 installCommand: npm install @jinyia-ui/ui
 actions:
   - text: 开始使用
@@ -16,12 +16,12 @@ actions:
     link: /theme/
     type: secondary
 features:
-  - title: 39 个 Vue 3 组件
-    details: 覆盖基础、表单、数据展示、导航、浮层与页面布局，支持全量注册和按需导入。
-  - title: 腾讯蓝变量体系
-    details: "浅色主色 #0052D9，深色主色 #4582e6，覆盖 CSS 变量即可全局换肤。"
-  - title: VuePress 2 主题
-    details: 内置站点外壳、三栏文档布局、目录定位、深色模式与 Markdown 组件渲染。
+  - title: 43 个 Vue 3 组件
+    details: 包含表单、日期选择、树形列表、命令面板、弹窗与三栏文档布局。
+  - title: CSS 变量主题
+    details: "浅色主色 #0052D9，深色主色 #4582e6，直接覆盖变量即可修改配色。"
+  - title: 文档模板
+    details: 内置站点 Logo、导航、侧栏筛选、目录高亮与 Markdown 组件演示。
 ---
 
 <script setup>
@@ -69,7 +69,7 @@ const progress = ref(68)
 </YCard>
 <YCard title="快速导航" subtitle="文档与模板" padding="md">
 <div class="jy-demo-stack">
-<p class="jy-demo-note">这套站点由 npm 模板直接生成，包含站点 Logo、安装文档、全部 39 个组件页和主题变量说明，修改文案后即可执行构建发布。</p>
+<p class="jy-demo-note">由 @jinyia-ui/create-docs 生成，包含 mark.png、favicon.png、43 个组件文档和主题变量说明。支持 --minimal 生成精简版。</p>
 <div class="jy-demo-row">
 <YBadge tone="neutral" size="sm">docs/.vuepress/public/mark.png</YBadge>
 <YBadge tone="neutral" size="sm">docs/.vuepress/dist</YBadge>

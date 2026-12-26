@@ -248,7 +248,7 @@ onBeforeUnmount(() => {
       <div class="container hero__grid">
         <div class="hero__left">
           <RouterLink to="/components/button" class="hero__pill">
-            {{ t('v0.6 · 39 components + VuePress Theme →', 'v0.6 · 39 个组件 + VuePress 主题 →') }}
+            {{ t('v0.6.2 · 43 components + VuePress Theme →', 'v0.6.2 · 43 个组件 + VuePress 主题 →') }}
           </RouterLink>
 
           <h1 class="hero__title">

@@ -2,7 +2,7 @@
   "name": "@jinyia-ui/vuepress-theme-jinyia",
   "version": "0.1.2",
   "description": "VuePress 2 theme built with @jinyia-ui/ui and Tencent Blue (#0052D9).",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "main": "./src/node/index.js",
   "bin": {
@@ -20,7 +20,7 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@jinyia-ui/ui": "^0.6.1"
+    "@jinyia-ui/ui": "^0.6.2"
   },
   "peerDependencies": {
     "vue": "^3.4.0",

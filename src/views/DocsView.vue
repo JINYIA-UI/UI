@@ -254,7 +254,7 @@ function scrollTo(id) {
       <!-- Installation -->
       <section id="doc-install" class="guide-section">
         <div class="step-head">
-          <span class="step-num">1</span>
+          <span class="step-num">01</span>
           <h2>{{ t('Installation', '安装') }}</h2>
         </div>
 
@@ -283,7 +283,7 @@ function scrollTo(id) {
       <!-- Quick Start -->
       <section id="doc-usage" class="guide-section">
         <div class="step-head">
-          <span class="step-num">2</span>
+          <span class="step-num">02</span>
           <h2>{{ t('Quick Start', '基础用法') }}</h2>
         </div>
 
@@ -303,7 +303,7 @@ function scrollTo(id) {
       <!-- Notifications -->
       <section id="doc-toast" class="guide-section">
         <div class="step-head">
-          <span class="step-num">3</span>
+          <span class="step-num">03</span>
           <h2>{{ t('Toast Notifications', '消息提示') }}</h2>
         </div>
 
@@ -336,7 +336,7 @@ function scrollTo(id) {
       <!-- Theming -->
       <section id="doc-theme" class="guide-section">
         <div class="step-head">
-          <span class="step-num">4</span>
+          <span class="step-num">04</span>
           <h2>{{ t('Theming & Dark Mode', '主题与深色模式') }}</h2>
         </div>
 
@@ -373,7 +373,7 @@ function scrollTo(id) {
       <!-- VuePress Theme -->
       <section id="doc-vuepress" class="guide-section">
         <div class="step-head">
-          <span class="step-num">5</span>
+          <span class="step-num">05</span>
           <h2>{{ t('VuePress Theme', 'VuePress 主题') }}</h2>
         </div>
 
@@ -558,17 +558,25 @@ function scrollTo(id) {
 }
 
 .step-num {
-  display: grid;
+  display: inline-flex;
   flex: none;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  color: var(--accent-ink);
-  background: var(--accent-soft);
-  border-radius: 8px;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 12.5px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 760;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.step-num::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 14px;
+  background: var(--border-strong);
 }
 
 .step-head h2 {

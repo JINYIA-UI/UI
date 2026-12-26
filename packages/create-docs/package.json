@@ -1,0 +1,36 @@
+{
+  "name": "@jinyia-ui/create-docs",
+  "version": "0.1.0",
+  "description": "Create a VuePress 2 documentation site using @jinyia-ui/vuepress-theme-jinyia.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "create-docs": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "template",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JINYIA-UI/ui.git",
+    "directory": "packages/create-docs"
+  },
+  "homepage": "https://github.com/JINYIA-UI/ui#readme",
+  "bugs": {
+    "url": "https://github.com/JINYIA-UI/ui/issues"
+  },
+  "keywords": [
+    "vuepress",
+    "jinyia-ui",
+    "create",
+    "docs",
+    "starter"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "name": "@jinyia-ui/vuepress-theme-jinyia",
+  "version": "0.1.2",
+  "description": "VuePress 2 theme built with @jinyia-ui/ui and Tencent Blue (#0052D9).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/node/index.js",
+  "bin": {
+    "jinyia-docs": "./src/cli/index.js"
+  },
+  "exports": {
+    ".": "./src/node/index.js",
+    "./client": "./src/client/config.js",
+    "./styles": "./src/client/styles/index.css"
+  },
+  "files": [
+    "src",
+    "template",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@jinyia-ui/ui": "^0.6.1"
+  },
+  "peerDependencies": {
+    "vue": "^3.4.0",
+    "vuepress": "^2.0.0-rc.0 || ^2.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JINYIA-UI/ui.git",
+    "directory": "packages/vuepress-theme"
+  },
+  "homepage": "https://github.com/JINYIA-UI/ui#readme",
+  "bugs": {
+    "url": "https://github.com/JINYIA-UI/ui/issues"
+  },
+  "keywords": [
+    "vuepress",
+    "vuepress-theme",
+    "vue3",
+    "jinyia-ui",
+    "docs"
+  ]
+}

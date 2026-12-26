@@ -1,0 +1,135 @@
+import { withInstall } from './withInstall'
+import Accordion from './YAccordion.vue'
+import AdminLayout from './YAdminLayout.vue'
+import Alert from './YAlert.vue'
+import AppShell from './YAppShell.vue'
+import Avatar from './YAvatar.vue'
+import Badge from './YBadge.vue'
+import Breadcrumb from './YBreadcrumb.vue'
+import Button from './YButton.vue'
+import Card from './YCard.vue'
+import Checkbox from './YCheckbox.vue'
+import Descriptions from './YDescriptions.vue'
+import Dialog from './YDialog.vue'
+import Divider from './YDivider.vue'
+import DocsLayout from './YDocsLayout.vue'
+import Drawer from './YDrawer.vue'
+import Dropdown from './YDropdown.vue'
+import Empty from './YEmpty.vue'
+import FileDrop from './YFileDrop.vue'
+import Input from './YInput.vue'
+import InputNumber from './YInputNumber.vue'
+import Kbd from './YKbd.vue'
+import Pagination from './YPagination.vue'
+import PinInput from './YPinInput.vue'
+import Popover from './YPopover.vue'
+import Progress from './YProgress.vue'
+import RadioGroup from './YRadioGroup.vue'
+import Rate from './YRate.vue'
+import Select from './YSelect.vue'
+import Skeleton from './YSkeleton.vue'
+import Stat from './YStat.vue'
+import Steps from './YSteps.vue'
+import Switch from './YSwitch.vue'
+import Table from './YTable.vue'
+import Tabs from './YTabs.vue'
+import Tag from './YTag.vue'
+import Textarea from './YTextarea.vue'
+import Timeline from './YTimeline.vue'
+import ToastHost from './YToastHost.vue'
+import Tooltip from './YTooltip.vue'
+
+export { initAppearance, useAppearance } from '../../composables/useAppearance'
+export { useToast, pushToast, dismissToast, clearToasts } from '../../composables/useToast'
+
+export const YAccordion = /* @__PURE__ */ withInstall(Accordion)
+export const YAdminLayout = /* @__PURE__ */ withInstall(AdminLayout)
+export const YAlert = /* @__PURE__ */ withInstall(Alert)
+export const YAppShell = /* @__PURE__ */ withInstall(AppShell)
+export const YAvatar = /* @__PURE__ */ withInstall(Avatar)
+export const YBadge = /* @__PURE__ */ withInstall(Badge)
+export const YBreadcrumb = /* @__PURE__ */ withInstall(Breadcrumb)
+export const YButton = /* @__PURE__ */ withInstall(Button)
+export const YCard = /* @__PURE__ */ withInstall(Card)
+export const YCheckbox = /* @__PURE__ */ withInstall(Checkbox)
+export const YDescriptions = /* @__PURE__ */ withInstall(Descriptions)
+export const YDialog = /* @__PURE__ */ withInstall(Dialog)
+export const YDivider = /* @__PURE__ */ withInstall(Divider)
+export const YDocsLayout = /* @__PURE__ */ withInstall(DocsLayout)
+export const YDrawer = /* @__PURE__ */ withInstall(Drawer)
+export const YDropdown = /* @__PURE__ */ withInstall(Dropdown)
+export const YEmpty = /* @__PURE__ */ withInstall(Empty)
+export const YFileDrop = /* @__PURE__ */ withInstall(FileDrop)
+export const YInput = /* @__PURE__ */ withInstall(Input)
+export const YInputNumber = /* @__PURE__ */ withInstall(InputNumber)
+export const YKbd = /* @__PURE__ */ withInstall(Kbd)
+export const YPagination = /* @__PURE__ */ withInstall(Pagination)
+export const YPinInput = /* @__PURE__ */ withInstall(PinInput)
+export const YPopover = /* @__PURE__ */ withInstall(Popover)
+export const YProgress = /* @__PURE__ */ withInstall(Progress)
+export const YRadioGroup = /* @__PURE__ */ withInstall(RadioGroup)
+export const YRate = /* @__PURE__ */ withInstall(Rate)
+export const YSelect = /* @__PURE__ */ withInstall(Select)
+export const YSkeleton = /* @__PURE__ */ withInstall(Skeleton)
+export const YStat = /* @__PURE__ */ withInstall(Stat)
+export const YSteps = /* @__PURE__ */ withInstall(Steps)
+export const YSwitch = /* @__PURE__ */ withInstall(Switch)
+export const YTable = /* @__PURE__ */ withInstall(Table)
+export const YTabs = /* @__PURE__ */ withInstall(Tabs)
+export const YTag = /* @__PURE__ */ withInstall(Tag)
+export const YTextarea = /* @__PURE__ */ withInstall(Textarea)
+export const YTimeline = /* @__PURE__ */ withInstall(Timeline)
+export const YToastHost = /* @__PURE__ */ withInstall(ToastHost)
+export const YTooltip = /* @__PURE__ */ withInstall(Tooltip)
+
+const components = [
+  YAccordion,
+  YAdminLayout,
+  YAlert,
+  YAppShell,
+  YAvatar,
+  YBadge,
+  YBreadcrumb,
+  YButton,
+  YCard,
+  YCheckbox,
+  YDescriptions,
+  YDialog,
+  YDivider,
+  YDocsLayout,
+  YDrawer,
+  YDropdown,
+  YEmpty,
+  YFileDrop,
+  YInput,
+  YInputNumber,
+  YKbd,
+  YPagination,
+  YPinInput,
+  YPopover,
+  YProgress,
+  YRadioGroup,
+  YRate,
+  YSelect,
+  YSkeleton,
+  YStat,
+  YSteps,
+  YSwitch,
+  YTable,
+  YTabs,
+  YTag,
+  YTextarea,
+  YTimeline,
+  YToastHost,
+  YTooltip,
+]
+
+const JinyiaUI = {
+  name: 'JinyiaUI',
+  version: '0.6.1',
+  install(app) {
+    components.forEach((component) => app.use(component))
+  },
+}
+
+export default JinyiaUI

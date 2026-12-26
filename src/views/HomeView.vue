@@ -9,6 +9,7 @@ import {
   YCheckbox,
   YDialog,
   YInput,
+  YInputNumber,
   YProgress,
   YRadioGroup,
   YSelect,
@@ -22,6 +23,7 @@ import { useAppearance } from '@/composables/useAppearance'
 import { useLocale } from '@/composables/useLocale'
 import { pushToast } from '@/composables/useToast'
 import { copyText } from '@/lib/clipboard'
+import { highlightCode } from '@/lib/highlight'
 
 const router = useRouter()
 const { theme, toggleTheme } = useAppearance()
@@ -41,7 +43,7 @@ createApp(App).use(JinyiaUI).mount('#app')`,
   'tokens.css': `:root {
   --bg: #ffffff;
   --surface: #ffffff;
-  --accent: #3478ed;
+  --accent: #0052d9;
   --radius-md: 14px;
   --radius-lg: 20px;
 }`,
@@ -56,28 +58,7 @@ const enabled = ref(true)
 </template>`,
 }
 
-function escapeHtml(str) {
-  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-}
-
-const highlightedCode = computed(() => {
-  const raw = fileCode[activeFile.value] || ''
-  return raw
-    .split('\n')
-    .map((line) => {
-      const escaped = escapeHtml(line)
-      if (/^\s*\/\//.test(escaped)) {
-        return `<span class="tok-comment">${escaped}</span>`
-      }
-      return escaped
-        .replace(/(&lt;\/?[A-Za-z][A-Za-z0-9]*)/g, '<span class="tok-tag">$1</span>')
-        .replace(/(--[a-z-]+)(?=:)/g, '<span class="tok-prop">$1</span>')
-        .replace(/(#[0-9a-fA-F]{3,6})\b/g, '<span class="tok-val">$1</span>')
-        .replace(/('[^']*')/g, '<span class="tok-str">$1</span>')
-        .replace(/\b(import|from|const|export|default|setup)\b/g, '<span class="tok-kw">$1</span>')
-    })
-    .join('\n')
-})
+const highlightedCode = computed(() => highlightCode(fileCode[activeFile.value] || ''))
 
 const installCmd = 'npm install @jinyia-ui/ui'
 
@@ -132,9 +113,6 @@ const transferProgress = computed({
 function formatMoney(val) {
   return `$${val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 }
-function adjustAmount(delta) {
-  amount.value = Math.min(2500, Math.max(100, amount.value + delta))
-}
 
 const bugTitle = ref('')
 const severity = ref('medium')
@@ -154,7 +132,7 @@ const attachLog = ref(true)
 function submitBug() {
   pushToast({
     title: t('Issue logged', '已记录'),
-    message: bugTitle.value.trim() || t('Thanks, we got the report.', '收到反馈了。'),
+    message: bugTitle.value.trim() || t('Issue saved to the queue.', '问题已记录。'),
     tone: 'success',
     duration: 2400,
   })
@@ -205,8 +183,8 @@ const usage = reactive({
 })
 const blockAccordion = ref('q1')
 const blockAccordionItems = computed(() => [
-  { value: 'q1', title: t('CSS variable themes', 'CSS 变量主题'), content: t('Override --accent globally to rebrand every component.', '覆盖 --accent 即可切换整站主题色。') },
-  { value: 'q2', title: t('Dark mode support', '深色模式支持'), content: t('Toggle data-theme="night" on html anytime.', '随时切换 html 上的 data-theme="night"。') },
+  { value: 'q1', title: t('CSS variable themes', 'CSS 变量主题'), content: t('Override --accent in global CSS.', '在全局 CSS 中覆盖 --accent。') },
+  { value: 'q2', title: t('Dark mode support', '深色模式支持'), content: t('Set data-theme="night" on html.', '给 html 设置 data-theme="night"。') },
 ])
 const blockPlan = ref('pro')
 const blockPlanOptions = computed(() => [
@@ -227,17 +205,17 @@ function addQuota() {
 
 /* Live blue accent switcher (Naive UI / PrimeVue style) */
 const accents = [
-  { id: 'cobalt', name: 'Cobalt', hex: '#3478ed', hover: '#2867d8', ink: '#2560c7', soft: '#eaf1ff', softHover: '#dce8ff' },
+  { id: 'tencent', name: 'Tencent Blue', hex: '#0052d9', hover: '#366ef4', ink: '#003cab', soft: '#f2f3ff', softHover: '#d9e1ff' },
   { id: 'royal', name: 'Royal', hex: '#2563eb', hover: '#1d4ed8', ink: '#1d4ed8', soft: '#eff6ff', softHover: '#dbeafe' },
   { id: 'ocean', name: 'Ocean', hex: '#0284c7', hover: '#0369a1', ink: '#0369a1', soft: '#e0f2fe', softHover: '#bae6fd' },
   { id: 'indigo', name: 'Indigo', hex: '#4f46e5', hover: '#4338ca', ink: '#4338ca', soft: '#eef2ff', softHover: '#e0e7ff' },
 ]
-const activeAccent = ref('cobalt')
+const activeAccent = ref('tencent')
 
 function applyAccent(preset) {
   activeAccent.value = preset.id
   const root = document.documentElement.style
-  if (preset.id === 'cobalt') {
+  if (preset.id === 'tencent') {
     root.removeProperty('--accent')
     root.removeProperty('--accent-hover')
     root.removeProperty('--accent-ink')
@@ -270,12 +248,12 @@ onBeforeUnmount(() => {
       <div class="container hero__grid">
         <div class="hero__left">
           <RouterLink to="/components/button" class="hero__pill">
-            {{ t("What's new in v0.3 · 18 components →", '看看 v0.3 · 18 个组件 →') }}
+            {{ t('v0.6 · 39 components + VuePress Theme →', 'v0.6 · 39 个组件 + VuePress 主题 →') }}
           </RouterLink>
 
           <h1 class="hero__title">
-            {{ t('The Clean', '顺手好用的') }}<br />
-            <span>{{ t('Vue UI Library', 'Vue 3 组件库') }}</span>
+            Vue 3<br />
+            <span>{{ t('UI Components', '组件库') }}</span>
           </h1>
 
           <div class="hero__actions">
@@ -349,7 +327,7 @@ onBeforeUnmount(() => {
     <section class="container showcase">
       <div class="showcase__top">
         <YTabs v-model="showcaseTab" :items="showcaseTabs" :label="t('Showcase view', '展示切换')" />
-        <span class="showcase__note">{{ t('Same theme, every layout', '同一套样式，放哪都顺眼') }}</span>
+        <span class="showcase__note">{{ t('Interactive examples', '组件示例') }}</span>
       </div>
 
       <!-- Tab 1: Overview 4-column -->
@@ -357,10 +335,10 @@ onBeforeUnmount(() => {
         <div class="showcase-col">
           <YInput
             v-model="email"
-            :label="t('Your email', '你的邮箱')"
+            :label="t('Your email', '邮箱')"
             placeholder="you@example.com"
             required
-            :hint="t('We never share your email.', '不会乱发邮件，放心填。')"
+            :hint="t('Account notifications only.', '用于接收账户通知')"
           />
           <YInput
             v-model="searchText"
@@ -381,17 +359,18 @@ onBeforeUnmount(() => {
         <div class="showcase-col">
           <div class="col-head">
             <h3>{{ t('Transfer funds', '资金划转') }}</h3>
-            <p>{{ t('Move money between accounts.', '在账户之间快速转一笔。') }}</p>
+            <p>{{ t('Internal account transfer.', '账户间转账') }}</p>
           </div>
 
-          <div class="stepper-wrap">
-            <span class="field-lbl">{{ t('Amount', '金额') }}</span>
-            <div class="stepper">
-              <button type="button" aria-label="Decrease" @click="adjustAmount(-100)">−</button>
-              <strong>{{ formatMoney(amount) }}</strong>
-              <button type="button" aria-label="Increase" @click="adjustAmount(100)">+</button>
-            </div>
-          </div>
+          <YInputNumber
+            v-model="amount"
+            :label="t('Amount', '金额')"
+            prefix="$"
+            :min="100"
+            :max="2500"
+            :step="100"
+            :precision="2"
+          />
 
           <YSelect v-model="account" :label="t('From', '转出账户')" :options="accountOptions" />
           <YProgress v-model:value="transferProgress" :label="t('Daily limit', '今日额度')" />
@@ -407,14 +386,14 @@ onBeforeUnmount(() => {
 
         <div class="showcase-col">
           <div class="col-head">
-            <h3>{{ t('Report an issue', '提个问题') }}</h3>
-            <p>{{ t('Help us fix things faster.', '写清楚一点，方便更快定位。') }}</p>
+            <h3>{{ t('Report an issue', '提交问题') }}</h3>
+            <p>{{ t('Submit a bug report.', '反馈使用中遇到的问题') }}</p>
           </div>
 
           <YInput
             v-model="bugTitle"
             :label="t('Title', '标题')"
-            :placeholder="t('Short summary of the bug', '简单说下哪里不对')"
+            :placeholder="t('Short summary of the bug', '简要描述问题')"
           />
 
           <div class="two-col">
@@ -432,7 +411,7 @@ onBeforeUnmount(() => {
 
           <div class="col-head col-head--center">
             <h3>{{ t('Sprint snapshot', '本周进度') }}</h3>
-            <p>{{ t('Switch ranges or preview dialogs.', '切一下周期，或者打开弹窗试试。') }}</p>
+            <p>{{ t('Range switcher and modal.', '周期切换与弹窗') }}</p>
           </div>
 
           <YTabs v-model="planRange" :items="planRangeItems" :label="t('Range', '周期')" />
@@ -453,7 +432,7 @@ onBeforeUnmount(() => {
         <div class="card block-card">
           <div class="col-head">
             <h3>{{ t('Sign in', '登录账户') }}</h3>
-            <p>{{ t('Welcome back.', '输入邮箱和密码继续。') }}</p>
+            <p>{{ t('Account login', '邮箱密码登录') }}</p>
           </div>
           <YInput v-model="auth.email" :label="t('Email', '邮箱')" placeholder="name@company.com" clearable />
           <YInput v-model="auth.password" type="password" :label="t('Password', '密码')" placeholder="••••••••" />
@@ -466,7 +445,7 @@ onBeforeUnmount(() => {
         <div class="card block-card">
           <div class="col-head">
             <h3>{{ t('Notifications', '通知设置') }}</h3>
-            <p>{{ t('Choose what reaches you.', '按需打开你关心的提醒。') }}</p>
+            <p>{{ t('Manage alerts', '管理通知项') }}</p>
           </div>
           <div class="pref-list">
             <div class="pref-row">
@@ -505,18 +484,18 @@ onBeforeUnmount(() => {
                 <p>{{ t('Plan & feedback.', '版本与反馈。') }}</p>
               </div>
             </div>
-            <YTag tone="info" size="sm">v0.3</YTag>
+            <YTag tone="info" size="sm">v0.6</YTag>
           </div>
           <YRadioGroup v-model="blockPlan" direction="horizontal" :options="blockPlanOptions" />
           <YAccordion v-model="blockAccordion" :items="blockAccordionItems" />
-          <YTextarea v-model="blockNote" :placeholder="t('Quick note...', '留一句备注...')" :rows="2" />
+          <YTextarea v-model="blockNote" :placeholder="t('Add a note...', '填写备注...')" :rows="2" />
           <YButton variant="paper" block class="col-bottom-btn" @click="addQuota">
             {{ t('Add quota', '扩充额度') }}
           </YButton>
         </div>
       </div>
 
-      <!-- Tab 3: All 12 quick grid -->
+      <!-- Tab 3: All 28 quick grid -->
       <div v-else class="catalog-grid">
         <RouterLink
           v-for="item in allComponents"
@@ -536,7 +515,7 @@ onBeforeUnmount(() => {
     <!-- Live blue accent strip (Naive UI / PrimeVue inspired) -->
     <section class="container accent-section">
       <div class="card accent-bar">
-        <span class="accent-bar__label">{{ t('Try accent color', '试试切换主色') }}</span>
+        <span class="accent-bar__label">{{ t('Accent color', '切换主题色') }}</span>
         <div class="accent-bar__swatches" role="group" :aria-label="t('Accent colors', '主色选项')">
           <button
             v-for="preset in accents"
@@ -554,14 +533,14 @@ onBeforeUnmount(() => {
           <YButton variant="outline" size="sm" @click="toggleTheme">
             {{ theme === 'paper' ? t('Dark mode', '深色模式') : t('Light mode', '浅色模式') }}
           </YButton>
-          <YButton v-if="activeAccent !== 'cobalt'" variant="quiet" size="sm" @click="applyAccent(accents[0])">
+          <YButton v-if="activeAccent !== 'tencent'" variant="quiet" size="sm" @click="applyAccent(accents[0])">
             {{ t('Reset', '重置') }}
           </YButton>
         </div>
       </div>
     </section>
 
-    <!-- Bottom grouped 18-component index -->
+    <!-- Bottom grouped 36-component index -->
     <section class="container index-section">
       <div class="index-head">
         <h2>{{ t('Components', '全部组件') }}</h2>
@@ -596,8 +575,8 @@ onBeforeUnmount(() => {
       <p class="dialog-copy">
         {{
           t(
-            'Focus stays inside the dialog while it is open. Press Escape or click outside to close.',
-            '打开期间焦点会留在弹窗里，按 Esc 或者点旁边空白处就能关掉。',
+            'Press Esc or click the backdrop to close.',
+            '按 Esc 或点击遮罩关闭。',
           )
         }}
       </p>
@@ -612,12 +591,12 @@ onBeforeUnmount(() => {
 <style scoped>
 /* ---------- Hero ---------- */
 .hero {
-  background: linear-gradient(180deg, #ffffff 0%, #f7faff 56%, #e7f0ff 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f6f8ff 56%, #e6ecff 100%);
   border-bottom: 1px solid var(--border);
 }
 
 :root[data-theme="night"] .hero {
-  background: linear-gradient(180deg, #0f141e 0%, #111a2b 58%, #152540 100%);
+  background: linear-gradient(180deg, #0f141e 0%, #11182a 58%, #162347 100%);
 }
 
 .hero__grid {
@@ -726,10 +705,10 @@ onBeforeUnmount(() => {
 
 .editor-shell {
   overflow: hidden;
-  background: #edf3fc;
-  border: 1px solid #d9e4f5;
+  background: #eef2ff;
+  border: 1px solid #d9e1ff;
   border-radius: 18px;
-  box-shadow: 0 18px 44px rgba(24, 58, 122, 0.1);
+  box-shadow: 0 18px 44px rgba(0, 60, 171, 0.08);
 }
 
 :root[data-theme="night"] .editor-shell {
@@ -815,52 +794,6 @@ onBeforeUnmount(() => {
   font: inherit;
 }
 
-.editor-body :deep(.tok-kw) {
-  color: #2563eb;
-  font-weight: 600;
-}
-
-.editor-body :deep(.tok-str) {
-  color: #0d9488;
-}
-
-.editor-body :deep(.tok-comment) {
-  color: #94a3b8;
-}
-
-.editor-body :deep(.tok-tag) {
-  color: #3478ed;
-  font-weight: 600;
-}
-
-.editor-body :deep(.tok-prop) {
-  color: #4f46e5;
-}
-
-.editor-body :deep(.tok-val) {
-  color: #0284c7;
-}
-
-:root[data-theme="night"] .editor-body :deep(.tok-kw) {
-  color: #7ab0ff;
-}
-
-:root[data-theme="night"] .editor-body :deep(.tok-str) {
-  color: #5eead4;
-}
-
-:root[data-theme="night"] .editor-body :deep(.tok-tag) {
-  color: #8bb6ff;
-}
-
-:root[data-theme="night"] .editor-body :deep(.tok-prop) {
-  color: #a5b4fc;
-}
-
-:root[data-theme="night"] .editor-body :deep(.tok-val) {
-  color: #7dd3fc;
-}
-
 .editor-bar {
   display: flex;
   align-items: center;
@@ -873,7 +806,7 @@ onBeforeUnmount(() => {
   padding: 5px 10px;
   color: var(--text-2);
   background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(52, 120, 237, 0.14);
+  border: 1px solid rgba(0, 82, 217, 0.16);
   border-radius: 8px;
   cursor: pointer;
   font-family: var(--font-mono);
@@ -972,54 +905,6 @@ onBeforeUnmount(() => {
   color: var(--text);
   font-size: 13px;
   font-weight: 600;
-}
-
-.stepper-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.field-lbl {
-  color: var(--text-2);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.stepper {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 44px;
-  padding: 0 6px;
-  background: var(--surface-2);
-  border-radius: var(--radius-md);
-}
-
-.stepper button {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  color: var(--accent);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  cursor: pointer;
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1;
-}
-
-.stepper button:hover {
-  border-color: var(--accent);
-}
-
-.stepper strong {
-  color: var(--text);
-  font-size: 14.5px;
-  font-weight: 740;
-  font-variant-numeric: tabular-nums;
 }
 
 .two-col {

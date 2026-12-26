@@ -1,0 +1,68 @@
+@keyframes y-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes y-check-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(-1px) rotate(42deg) scale(0.55);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-1px) rotate(42deg) scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-1px) rotate(42deg) scale(1);
+  }
+}
+
+@keyframes y-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+@keyframes y-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Smooth transitions for core components without altering resting appearance */
+.y-btn {
+  transition:
+    background-color var(--dur-1) var(--ease-out),
+    border-color var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out),
+    box-shadow var(--dur-1) var(--ease-out),
+    transform 100ms var(--ease-out);
+}
+
+.y-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.y-switch__track {
+  transition: background-color var(--dur-2) var(--ease-out);
+}
+
+.y-switch__thumb {
+  transition:
+    transform var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

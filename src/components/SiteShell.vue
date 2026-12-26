@@ -12,7 +12,7 @@ const { theme, toggleTheme } = useAppearance()
 const { locale, toggleLocale, t } = useLocale()
 
 const navItems = computed(() => [
-  { to: '/', match: 'home', label: t('Docs', '首页') },
+  { to: '/docs', match: 'docs', label: t('Docs', '文档') },
   { to: '/components/button', match: 'components', label: t('Components', '组件') },
   { to: '/theme', match: 'theme', label: t('Theme', '主题') },
 ])
@@ -45,7 +45,7 @@ const searchResults = computed(() => {
 })
 
 function isActive(match) {
-  if (match === 'home') return route.name === 'home'
+  if (match === 'docs') return route.name === 'docs'
   if (match === 'components') return route.name === 'components'
   if (match === 'theme') return route.name === 'theme'
   return false
@@ -189,7 +189,7 @@ onBeforeUnmount(() => {
         </div>
 
         <nav class="site-footer__links" :aria-label="t('Footer links', '页脚链接')">
-          <RouterLink to="/">{{ t('Docs', '首页') }}</RouterLink>
+          <RouterLink to="/docs">{{ t('Docs', '文档') }}</RouterLink>
           <RouterLink to="/components/button">{{ t('Components', '组件') }}</RouterLink>
           <RouterLink to="/theme">{{ t('Theme', '主题') }}</RouterLink>
         </nav>
@@ -200,7 +200,7 @@ onBeforeUnmount(() => {
       <div class="search-modal">
         <YInput
           v-model="searchQuery"
-          :placeholder="t('Type a name like button, input, dialog...', '输入组件名，比如 button、输入框、弹窗')"
+          :placeholder="t('Type a name like button, input, dialog...', '输入组件名，例如 button、input、dialog')"
           autofocus
           clearable
           @enter="onSearchEnter"
@@ -220,8 +220,8 @@ onBeforeUnmount(() => {
 
         <YEmpty
           v-else
-          :title="t('No matching components', '没找到匹配的组件')"
-          :description="t('Try searching by name like YInput, form, or dialog.', '换个关键词试试，比如 YInput、表单或弹窗。')"
+          :title="t('No matching components', '未找到匹配组件')"
+          :description="t('Try YInput, form, or dialog.', '试试 YInput、表单或弹窗')"
           compact
         />
       </div>

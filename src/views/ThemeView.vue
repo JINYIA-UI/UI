@@ -10,15 +10,15 @@ const { theme, setTheme } = useAppearance()
 const { locale, t } = useLocale()
 
 const themes = computed(() => [
-  { value: 'paper', name: t('Light', '浅色'), note: t('White canvas with crisp blue accents', '干净白底配品牌蓝') },
-  { value: 'night', name: t('Dark', '深色'), note: t('Deep navy canvas for low-light reading', '深蓝灰底色，晚上看着不刺眼') },
+  { value: 'paper', name: t('Light', '浅色'), note: t('Default light theme', '默认浅色') },
+  { value: 'night', name: t('Dark', '深色'), note: t('Default dark theme', '默认深色') },
 ])
 
 const colorTokens = computed(() => [
   { name: t('Background', '页面背景'), token: '--bg' },
   { name: t('Surface', '卡片表面'), token: '--surface' },
   { name: t('Muted surface', '次级表面'), token: '--surface-2' },
-  { name: t('Accent blue', '品牌蓝'), token: '--accent' },
+  { name: t('Tencent Blue', '腾讯蓝'), token: '--accent' },
   { name: t('Text', '主文字'), token: '--text' },
   { name: t('Secondary text', '次文字'), token: '--text-2' },
   { name: t('Success', '成功'), token: '--green' },
@@ -53,7 +53,7 @@ onMounted(readComputedTokens)
 function chooseTheme(value, name) {
   if (!setTheme(value)) return
   pushToast({
-    title: t(`Switched to ${name}`, `已切到${name}主题`),
+    title: t(`${name} mode`, `已切换为${name}`),
     tone: value === 'night' ? 'info' : 'ink',
     duration: 2000,
   })
@@ -86,8 +86,8 @@ async function copyThemeVariables() {
 <template>
   <div class="container theme-page">
     <header class="theme-head">
-      <h1>{{ t('Theme', '主题与配色') }}</h1>
-      <p>{{ t('All colors and corners come from plain CSS variables. Override them anywhere in your app.', '颜色和圆角都写在 CSS 变量里，想换肤直接改值就行。') }}</p>
+      <h1>{{ t('Theme', '主题') }}</h1>
+      <p>{{ t('CSS variables for colors and border radius.', '通过 CSS 变量配置配色和圆角。') }}</p>
     </header>
 
     <section class="card block" aria-labelledby="theme-title">
@@ -129,7 +129,7 @@ async function copyThemeVariables() {
       <header class="block__head">
         <div>
           <h2 id="color-title" class="section-title">{{ t('Colors', '颜色变量') }}</h2>
-          <p class="section-subtitle">{{ t('Click any swatch to copy its variable reference.', '点任意色卡就能复制变量名。') }}</p>
+          <p class="section-subtitle">{{ t('Click to copy variable.', '点击色卡复制变量名') }}</p>
         </div>
         <YButton variant="outline" size="sm" @click="copyThemeVariables">
           {{ t('Copy all', '复制全部') }}
@@ -237,9 +237,9 @@ async function copyThemeVariables() {
 
 .theme-preview {
   --pv-bg: #ffffff;
-  --pv-card: #f4f8fe;
-  --pv-border: #e5ecf4;
-  --pv-accent: #3478ed;
+  --pv-card: #f5f7ff;
+  --pv-border: #e4e9f5;
+  --pv-accent: #0052d9;
   --pv-ink: #0f172a;
 
   display: flex;
@@ -256,7 +256,7 @@ async function copyThemeVariables() {
   --pv-bg: #0f141e;
   --pv-card: #161e2e;
   --pv-border: #263247;
-  --pv-accent: #5b96ff;
+  --pv-accent: #4582e6;
   --pv-ink: #f1f5f9;
 }
 

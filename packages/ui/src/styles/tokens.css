@@ -1,0 +1,117 @@
+/* JINYIA UI · Design Tokens */
+:root {
+  color-scheme: light;
+
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-display: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  /* Clean white & TDesign Tencent Blue palette */
+  --bg: #ffffff;
+  --bg-2: #f5f7ff;
+  --surface: #ffffff;
+  --surface-2: #f3f5fa;
+  --surface-3: #e7ecf7;
+  --text: #0f172a;
+  --text-2: #475569;
+  --text-3: #64748b;
+  --border: #e4e9f5;
+  --border-strong: #cdd6eb;
+  --hairline: rgba(15, 23, 42, 0.06);
+
+  /* Brand blue (TDesign Tencent Blue #0052D9) */
+  --accent: #0052d9;
+  --accent-hover: #366ef4;
+  --accent-ink: #003cab;
+  --accent-soft: #f2f3ff;
+  --accent-soft-hover: #d9e1ff;
+  --accent-ring: rgba(0, 82, 217, 0.28);
+  --on-accent: #ffffff;
+  --button-primary: #0052d9;
+  --button-primary-hover: #366ef4;
+  --button-primary-text: #ffffff;
+  --button-primary-shadow: 0 6px 16px rgba(0, 82, 217, 0.22);
+  --focus: #0052d9;
+
+  /* Status colors */
+  --green: #1e9258;
+  --green-soft: #e7f6ee;
+  --amber: #b37412;
+  --amber-soft: #fef3dc;
+  --red: #d44650;
+  --red-soft: #fdeeee;
+
+  --glass: rgba(255, 255, 255, 0.88);
+  --scrim: rgba(15, 23, 42, 0.28);
+
+  --shadow-sm: 0 2px 12px rgba(15, 38, 86, 0.045), 0 1px 2px rgba(15, 38, 86, 0.03);
+  --shadow-md: 0 10px 30px rgba(15, 38, 86, 0.08), 0 2px 6px rgba(15, 38, 86, 0.035);
+  --shadow-lg: 0 24px 60px rgba(15, 30, 62, 0.18);
+  --shadow-accent: 0 6px 16px rgba(0, 82, 217, 0.22);
+
+  /* Radii */
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --tab-pill: #ffffff;
+
+  /* Layout */
+  --container-max: 1280px;
+  --header-h: 64px;
+  --gutter: clamp(16px, 3vw, 32px);
+
+  /* Motion */
+  --dur-1: 150ms;
+  --dur-2: 200ms;
+  --dur-3: 280ms;
+  --ease-out: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+:root[data-theme="night"] {
+  color-scheme: dark;
+
+  --bg: #0f141e;
+  --bg-2: #141c2b;
+  --surface: #161e2e;
+  --surface-2: #1e283b;
+  --surface-3: #2a364d;
+  --text: #f1f5f9;
+  --text-2: #b2bfd2;
+  --text-3: #8896ac;
+  --border: #263247;
+  --border-strong: #394863;
+  --hairline: rgba(226, 235, 250, 0.08);
+
+  --accent: #4582e6;
+  --accent-hover: #699ef5;
+  --accent-ink: #8ab4f8;
+  --accent-soft: #17274d;
+  --accent-soft-hover: #1f3366;
+  --accent-ring: rgba(69, 130, 230, 0.42);
+  --on-accent: #0b1526;
+  --button-primary: #0052d9;
+  --button-primary-hover: #2667ff;
+  --button-primary-text: #ffffff;
+  --button-primary-shadow: 0 6px 18px rgba(0, 60, 171, 0.46);
+  --focus: #699ef5;
+
+  --green: #56c78c;
+  --green-soft: #183428;
+  --amber: #e6b360;
+  --amber-soft: #352b1b;
+  --red: #f2848c;
+  --red-soft: #3a2127;
+
+  --glass: rgba(15, 20, 30, 0.88);
+  --scrim: rgba(0, 0, 0, 0.58);
+
+  --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.36), 0 2px 6px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.54);
+  --shadow-accent: 0 6px 18px rgba(0, 60, 171, 0.46);
+
+  --tab-pill: #2a3448;
+}

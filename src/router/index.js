@@ -1,5 +1,6 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
+import DocsView from '@/views/DocsView.vue'
 import ComponentsView from '@/views/ComponentsView.vue'
 import ThemeView from '@/views/ThemeView.vue'
 import { findComponentBySlug } from '@/data/components'
@@ -12,6 +13,11 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: HomeView,
+    },
+    {
+      path: '/docs',
+      name: 'docs',
+      component: DocsView,
     },
     {
       path: '/components',
@@ -38,6 +44,10 @@ const router = createRouter({
 })
 
 router.afterEach((to) => {
+  if (to.name === 'docs') {
+    document.title = locale.value === 'zh' ? '文档 · JINYIA UI' : 'Docs · JINYIA UI'
+    return
+  }
   if (to.name === 'components') {
     const comp = findComponentBySlug(String(to.params.slug || 'button'))
     const label = locale.value === 'zh' ? comp.title.zh : comp.title.en
@@ -45,10 +55,10 @@ router.afterEach((to) => {
     return
   }
   if (to.name === 'theme') {
-    document.title = locale.value === 'zh' ? '主题与变量 · JINYIA UI' : 'Theme · JINYIA UI'
+    document.title = locale.value === 'zh' ? '主题 · JINYIA UI' : 'Theme · JINYIA UI'
     return
   }
-  document.title = locale.value === 'zh' ? 'JINYIA UI · Vue 3 组件库' : 'JINYIA UI · The Clean Vue UI Library'
+  document.title = locale.value === 'zh' ? 'JINYIA UI · Vue 3 组件库' : 'JINYIA UI · Vue 3 Components'
 })
 
 export default router

@@ -1,74 +1,59 @@
-# @jinyia-ui/ui
+# JINYIA UI
 
-A clean blue-and-white Vue 3 UI component library with light and dark mode, keyboard navigation, and plain CSS variable theming.
+Monorepo containing the Vue 3 component library, VuePress 2 theme, and starter CLI, styled with Tencent Blue (`#0052D9`) and CSS variables.
 
-- Repository: [github.com/JINYIA-UI/ui](https://github.com/JINYIA-UI/ui)
-- Package: `@jinyia-ui/ui`
+## Packages
 
-## Installation
-
-```bash
-npm install @jinyia-ui/ui
-```
-
-> Vue `^3.4.0` is required as a peer dependency.
+| Package | Path | Description |
+| --- | --- | --- |
+| [`@jinyia-ui/ui`](./packages/ui) | `packages/ui` | 39 Vue 3 UI & layout components (`0.6.1`) |
+| [`@jinyia-ui/vuepress-theme-jinyia`](./packages/vuepress-theme) | `packages/vuepress-theme` | VuePress 2 theme + `jinyia-docs` CLI (`0.1.2`) |
+| [`@jinyia-ui/create-docs`](./packages/create-docs) | `packages/create-docs` | Starter project generator (`0.1.0`) |
 
 ## Quick Start
 
-### Register all components
-
-```js
-import { createApp } from 'vue'
-import JinyiaUI from '@jinyia-ui/ui'
-import '@jinyia-ui/ui/style.css'
-import App from './App.vue'
-
-createApp(App).use(JinyiaUI).mount('#app')
-```
-
-### Import on demand
-
-```vue
-<script setup>
-import { ref } from 'vue'
-import { YButton, YInput, YSwitch, YAccordion } from '@jinyia-ui/ui'
-import '@jinyia-ui/ui/style.css'
-
-const name = ref('')
-const alerts = ref(true)
-</script>
-```
-
-## Components (18)
-
-| Group | Component | Description |
-| --- | --- | --- |
-| Elements | `YButton` | Five variants, three sizes, disabled, and loading spinner |
-| Elements | `YTabs` | Segmented switcher with smooth sliding pill and keyboard navigation |
-| Elements | `YBadge` | Compact 8px rounded label in five muted colors |
-| Elements | `YTag` | Removable chip for keywords and filters |
-| Elements | `YAvatar` | Image avatar with automatic initials fallback |
-| Forms | `YInput` | Text input with `clearable`, `showCount`, and validation state |
-| Forms | `YTextarea` | Multi-line text input with counter and validation |
-| Forms | `YSelect` | Accessible dropdown menu with keyboard navigation |
-| Forms | `YSwitch` | Pill toggle with two sizes and clickable label |
-| Forms | `YCheckbox` | Rounded checkbox with title and optional description |
-| Forms | `YRadioGroup` | Single-choice group with vertical/horizontal layouts |
-| Data Display | `YProgress` | Circular ring or interactive draggable capsule slider |
-| Data Display | `YAlert` | Soft inline status banner with optional dismiss button |
-| Data Display | `YCard` | Structured card with header, extra, body, and footer slots |
-| Data Display | `YAccordion` | Expandable panel supporting single or multiple mode |
-| Data Display | `YEmpty` | Placeholder state with optional action slot |
-| Overlays | `YDialog` | Modal dialog with focus trap, Escape key, and scroll-lock counting |
-| Overlays | `YToastHost` | Dark bottom notification stack with pause-on-hover |
-
-## Local Development
+Create a complete, ready-to-publish docs site with `package.json`, `docs/.vuepress/config.js`, site logo (`mark.png` / `favicon.png`), installation guide, all 39 component pages, and theme token docs:
 
 ```bash
+npm create @jinyia-ui/docs my-docs
+# or
+pnpm create @jinyia-ui/docs my-docs
+
+cd my-docs
 npm install
-npm run dev         # Start the documentation site
-npm run build       # Build the library into dist/
-npm run build:site  # Build the documentation site into dist-site/
+npm run dev
+```
+
+Build static output to `docs/.vuepress/dist`:
+
+```bash
+npm run build
+```
+
+Use the component library in an existing Vue 3 project:
+
+```bash
+npm install @jinyia-ui/ui
+# or
+pnpm add @jinyia-ui/ui
+# or
+yarn add @jinyia-ui/ui
+```
+
+> If your default npm mirror (such as `registry.npmmirror.com`) lags behind a new release, append `--registry=https://registry.npmjs.org/`.
+
+## Workspace Commands
+
+```bash
+npm install            # link workspace packages
+npm run dev            # run documentation site
+npm run build:ui       # build packages/ui/dist
+npm run build:site     # build root docs site -> dist-site/
+npm run build          # build library + docs site
+npm run sync:template  # sync theme template -> packages/create-docs/template
+npm run publish:ui     # publish @jinyia-ui/ui
+npm run publish:theme  # publish @jinyia-ui/vuepress-theme-jinyia
+npm run publish:create # publish @jinyia-ui/create-docs
 ```
 
 ## License

@@ -4,9 +4,9 @@ import router from './router'
 import JinyiaUI from '@/components/ui'
 import { initAppearance } from '@/composables/useAppearance'
 import { initLocale } from '@/composables/useLocale'
-import './styles/tokens.css'
+import '@/styles/tokens.css'
 import './styles/base.css'
-import './styles/motion.css'
+import '@/styles/motion.css'
 
 initAppearance()
 initLocale()

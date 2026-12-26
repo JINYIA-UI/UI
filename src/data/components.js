@@ -710,6 +710,26 @@ export const componentGroups = [
         events: [{ name: 'click', payload: `MouseEvent`, desc: { en: 'Emitted when clicked.', zh: '点击时触发。' } }],
         slots: [],
       },
+      {
+        slug: 'locale-switch',
+        name: 'YLocaleSwitch',
+        title: { en: 'Locale Switch', zh: '语言切换' },
+        group: { en: 'Navigation', zh: '导航组件' },
+        summary: {
+          en: 'Dropdown selector for switching site or app languages.',
+          zh: '下拉式语言切换器，菜单挂载至 body，支持键盘 Esc 关闭。',
+        },
+        props: [
+          { name: 'modelValue', type: `string`, default: `'en'`, desc: { en: 'Active locale value (v-model).', zh: '当前语言值（v-model）。' } },
+          { name: 'locales', type: `Array<{ value, label, short? }>`, default: `[en, zh]`, desc: { en: 'Available language options.', zh: '可选语言列表。' } },
+          { name: 'size', type: `'sm' | 'md'`, default: `'sm'`, desc: { en: 'Button height preset.', zh: '按钮高度。' } },
+        ],
+        events: [
+          { name: 'update:modelValue', payload: `string`, desc: { en: 'Emitted when switching language.', zh: '切换语言时触发。' } },
+          { name: 'change', payload: `string`, desc: { en: 'Emitted after selecting a new option.', zh: '选择新语言后触发。' } },
+        ],
+        slots: [],
+      },
     ],
   },
   {
@@ -937,6 +957,7 @@ export const componentGroups = [
         },
         props: [
           { name: 'brand', type: `string`, default: `'JINYIA Admin'`, desc: { en: 'Sidebar brand label.', zh: '左侧品牌名称。' } },
+          { name: 'logo', type: `string`, default: `''`, desc: { en: 'Brand logo image URL.', zh: '左侧品牌 Logo 图片地址。' } },
           { name: 'title', type: `string`, default: `''`, desc: { en: 'Header page title.', zh: '顶栏当前页面标题。' } },
           { name: 'navGroups', type: `Array<{ title?, items }>`, default: `[]`, desc: { en: 'Grouped navigation items.', zh: '分组菜单项。' } },
           { name: 'collapsed', type: `boolean`, default: `false`, desc: { en: 'Collapsed state (v-model:collapsed).', zh: '折叠状态（v-model:collapsed）。' } },
@@ -950,6 +971,24 @@ export const componentGroups = [
           { name: 'brand / sidebar-footer', desc: { en: 'Sidebar header and bottom slots.', zh: '侧边栏头部与底部。' } },
           { name: 'header-left / header-right / default', desc: { en: 'Top bar areas and main content.', zh: '顶栏左右区及主内容区。' } },
         ],
+      },
+      {
+        slug: 'scrollbar',
+        name: 'YScrollbar',
+        title: { en: 'Scrollbar', zh: '滚动条' },
+        group: { en: 'Layouts', zh: '页面布局' },
+        summary: {
+          en: 'Custom draggable container scrollbar or fixed page scroll progress bar.',
+          zh: '自定义可拖动容器滚动条，或固定在顶栏下方的页面滚动进度条。',
+        },
+        props: [
+          { name: 'mode', type: `'container' | 'page'`, default: `'container'`, desc: { en: 'Container scrollbar or top page progress bar.', zh: '容器模式或页面顶栏进度条模式。' } },
+          { name: 'height / maxHeight', type: `string`, default: `''`, desc: { en: 'Container scroll height.', zh: '容器滚动高度上限。' } },
+          { name: 'always', type: `boolean`, default: `false`, desc: { en: 'Keeps thumb visible at all times.', zh: '始终显示滚动条滑块。' } },
+          { name: 'offsetTop', type: `string`, default: `'var(--header-h, 64px)'`, desc: { en: 'Top offset in page mode.', zh: '页面模式距顶部偏移。' } },
+        ],
+        events: [{ name: 'scroll', payload: `Event`, desc: { en: 'Emitted when container scrolls.', zh: '容器滚动时触发。' } }],
+        slots: [{ name: 'default', desc: { en: 'Scrollable content in container mode.', zh: '容器模式下的可滚动内容。' } }],
       },
     ],
   },

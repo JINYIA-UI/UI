@@ -9,6 +9,7 @@ const breadcrumbs = [
 
 const page = ref(2)
 const currentStep = ref(2)
+const demoLocale = ref('en')
 const steps = [
   { title: '安装依赖', description: 'npm install' },
   { title: '编写文档', description: 'docs/*.md' },
@@ -18,7 +19,7 @@ const steps = [
 
 # 导航组件
 
-包含 `YBreadcrumb`、`YPagination`、`YSteps` 与 `YBackTop` 共 4 个导航组件。
+包含 `YBreadcrumb`、`YPagination`、`YSteps`、`YBackTop` 与 `YLocaleSwitch` 共 5 个导航组件。
 
 ## YBreadcrumb 面包屑
 
@@ -77,3 +78,18 @@ const steps = [
 | `visibilityHeight` | `number` | `280` | 触发显示的滚动高度（px） |
 | `label` | `string` | `'Top'` | 按钮文案 |
 | `contained` | `boolean` | `false` | 内嵌预览模式 |
+
+## YLocaleSwitch 语言切换
+
+<div class="jy-demo">
+<div class="jy-demo-row">
+<YLocaleSwitch v-model="demoLocale" size="sm" />
+<span class="jy-demo-note">当前：{{ demoLocale }}</span>
+</div>
+</div>
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `modelValue` | `string` | `'en'` | 当前语言值（`v-model`） |
+| `locales` | `Array<{ value, label, short? }>` | `[en, zh]` | 语言选项列表 |
+| `size` | `'sm' \| 'md'` | `'sm'` | 按钮高度 |

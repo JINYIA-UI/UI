@@ -8,6 +8,7 @@ const collapsed = defineModel('collapsed', { type: Boolean, default: false })
 
 const props = defineProps({
   brand: { type: String, default: 'JINYIA Admin' },
+  logo: { type: String, default: '' },
   title: { type: String, default: '' },
   navGroups: { type: Array, default: () => [] },
   contained: Boolean,
@@ -37,7 +38,7 @@ function onSelect(item, event) {
     <aside class="y-admin__rail" aria-label="Admin navigation">
       <div class="y-admin__brand">
         <slot name="brand">
-          <span class="y-admin__brand-mark">{{ brand.slice(0, 1) }}</span>
+          <img v-if="logo" :src="logo" :alt="brand" class="y-admin__brand-logo" width="26" height="26" />
           <strong v-if="!collapsed" class="y-admin__brand-text">{{ brand }}</strong>
         </slot>
       </div>
@@ -58,8 +59,7 @@ function onSelect(item, event) {
               :title="collapsed ? item.label : undefined"
               @click="onSelect(item, $event)"
             >
-              <span class="y-admin__item-badge-dot">{{ item.label.slice(0, 1) }}</span>
-              <span v-if="!collapsed" class="y-admin__item-label">{{ item.label }}</span>
+              <span class="y-admin__item-label">{{ item.label }}</span>
               <small v-if="!collapsed && item.badge" class="y-admin__item-badge">{{ item.badge }}</small>
             </a>
             <button
@@ -70,8 +70,7 @@ function onSelect(item, event) {
               :title="collapsed ? item.label : undefined"
               @click="onSelect(item, $event)"
             >
-              <span class="y-admin__item-badge-dot">{{ item.label.slice(0, 1) }}</span>
-              <span v-if="!collapsed" class="y-admin__item-label">{{ item.label }}</span>
+              <span class="y-admin__item-label">{{ item.label }}</span>
               <small v-if="!collapsed && item.badge" class="y-admin__item-badge">{{ item.badge }}</small>
             </button>
           </template>
@@ -192,17 +191,13 @@ function onSelect(item, event) {
   padding: 0;
 }
 
-.y-admin__brand-mark {
-  display: grid;
+.y-admin__brand-logo {
+  display: block;
   flex: none;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  color: var(--button-primary-text);
-  background: var(--accent);
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 800;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  border-radius: 6px;
 }
 
 .y-admin__brand-text {
@@ -259,7 +254,8 @@ function onSelect(item, event) {
 
 .y-admin.is-collapsed .y-admin__item {
   justify-content: center;
-  padding: 0;
+  padding: 0 6px;
+  text-align: center;
 }
 
 .y-admin__item:hover {
@@ -271,25 +267,6 @@ function onSelect(item, event) {
   color: var(--accent);
   background: var(--accent-soft);
   font-weight: 680;
-}
-
-.y-admin__item-badge-dot {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  color: var(--text-3);
-  background: var(--surface-2);
-  border-radius: 6px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.y-admin__item.is-active .y-admin__item-badge-dot {
-  color: var(--button-primary-text);
-  background: var(--accent);
 }
 
 .y-admin__item-label {

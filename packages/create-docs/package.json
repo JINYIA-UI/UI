@@ -1,6 +1,6 @@
 {
   "name": "@jinyia-ui/create-docs",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Create a VuePress 2 documentation site using @jinyia-ui/vuepress-theme-jinyia.",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",

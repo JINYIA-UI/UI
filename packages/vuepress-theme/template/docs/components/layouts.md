@@ -29,7 +29,7 @@ const adminGroups = [
 
 # 页面布局
 
-包含 `YAppShell`、`YDocsLayout` 与 `YAdminLayout` 共 3 个布局组件，均支持 `contained` 属性用于卡片内嵌预览。
+包含 `YAppShell`、`YDocsLayout`、`YAdminLayout` 与 `YScrollbar` 共 4 个布局组件，前三个支持 `contained` 内嵌预览。
 
 ## YAppShell 站点外壳
 
@@ -68,7 +68,7 @@ const adminGroups = [
 ## YAdminLayout 后台布局
 
 <div class="jy-demo" style="padding: 12px;">
-<YAdminLayout v-model:collapsed="adminCollapsed" brand="JINYIA Admin" title="控制台" :nav-groups="adminGroups" contained>
+<YAdminLayout v-model:collapsed="adminCollapsed" brand="JINYIA Admin" logo="/mark.png" title="控制台" :nav-groups="adminGroups" contained>
 <div class="jy-demo-row">
 <YButton variant="outline" size="sm" @click="adminCollapsed = !adminCollapsed">{{ adminCollapsed ? '展开侧栏' : '收起侧栏' }}</YButton>
 <span class="jy-demo-note">工作区内容</span>
@@ -78,7 +78,29 @@ const adminGroups = [
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `brand / title` | `string` | `'JINYIA Admin' / ''` | 品牌名与顶栏标题 |
+| `brand / logo / title` | `string` | `'JINYIA Admin' / '' / ''` | 品牌名、Logo 地址与顶栏标题 |
 | `navGroups` | `Array<{ title?, items }>` | `[]` | 分组导航 |
 | `collapsed` | `boolean` | `false` | 折叠状态（`v-model:collapsed`） |
 | `contained` | `boolean` | `false` | 内嵌预览模式 |
+
+## YScrollbar 滚动条
+
+<div class="jy-demo" style="padding: 0; overflow: hidden;">
+<YScrollbar height="160px" always>
+<div style="padding: 14px 18px; display: flex; flex-direction: column; gap: 10px;">
+<p class="jy-demo-note">第 1 行：支持鼠标悬停显示与拖动滑块。</p>
+<p class="jy-demo-note">第 2 行：点击轨道空白处可直接跳转。</p>
+<p class="jy-demo-note">第 3 行：设 mode="page" 可作为顶栏下方的页面阅读进度条。</p>
+<p class="jy-demo-note">第 4 行：示例内容用于触发滚动高度。</p>
+<p class="jy-demo-note">第 5 行：示例内容用于触发滚动高度。</p>
+<p class="jy-demo-note">第 6 行：示例内容用于触发滚动高度。</p>
+<p class="jy-demo-note">第 7 行：示例内容用于触发滚动高度。</p>
+</div>
+</YScrollbar>
+</div>
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `mode` | `'container' \| 'page'` | `'container'` | 容器滚动条或页面进度条 |
+| `height / maxHeight` | `string` | `''` | 容器滚动高度 |
+| `always` | `boolean` | `false` | 始终显示滑块 |

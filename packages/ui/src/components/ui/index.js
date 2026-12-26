@@ -23,12 +23,14 @@ import FileDrop from './YFileDrop.vue'
 import Input from './YInput.vue'
 import InputNumber from './YInputNumber.vue'
 import Kbd from './YKbd.vue'
+import LocaleSwitch from './YLocaleSwitch.vue'
 import Pagination from './YPagination.vue'
 import PinInput from './YPinInput.vue'
 import Popover from './YPopover.vue'
 import Progress from './YProgress.vue'
 import RadioGroup from './YRadioGroup.vue'
 import Rate from './YRate.vue'
+import Scrollbar from './YScrollbar.vue'
 import Select from './YSelect.vue'
 import Skeleton from './YSkeleton.vue'
 import Stat from './YStat.vue'
@@ -70,12 +72,14 @@ export const YFileDrop = /* @__PURE__ */ withInstall(FileDrop)
 export const YInput = /* @__PURE__ */ withInstall(Input)
 export const YInputNumber = /* @__PURE__ */ withInstall(InputNumber)
 export const YKbd = /* @__PURE__ */ withInstall(Kbd)
+export const YLocaleSwitch = /* @__PURE__ */ withInstall(LocaleSwitch)
 export const YPagination = /* @__PURE__ */ withInstall(Pagination)
 export const YPinInput = /* @__PURE__ */ withInstall(PinInput)
 export const YPopover = /* @__PURE__ */ withInstall(Popover)
 export const YProgress = /* @__PURE__ */ withInstall(Progress)
 export const YRadioGroup = /* @__PURE__ */ withInstall(RadioGroup)
 export const YRate = /* @__PURE__ */ withInstall(Rate)
+export const YScrollbar = /* @__PURE__ */ withInstall(Scrollbar)
 export const YSelect = /* @__PURE__ */ withInstall(Select)
 export const YSkeleton = /* @__PURE__ */ withInstall(Skeleton)
 export const YStat = /* @__PURE__ */ withInstall(Stat)
@@ -115,12 +119,14 @@ const components = [
   YInput,
   YInputNumber,
   YKbd,
+  YLocaleSwitch,
   YPagination,
   YPinInput,
   YPopover,
   YProgress,
   YRadioGroup,
   YRate,
+  YScrollbar,
   YSelect,
   YSkeleton,
   YStat,

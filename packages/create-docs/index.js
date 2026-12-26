@@ -9,7 +9,7 @@ const TEMPLATE_DIR = path.resolve(__dirname, './template')
 
 const DEFAULT_DEV_DEPS = {
   '@jinyia-ui/ui': '^0.6.2',
-  '@jinyia-ui/vuepress-theme-jinyia': '^0.1.2',
+  '@jinyia-ui/vuepress-theme-jinyia': '^0.1.3',
   '@vuepress/bundler-vite': '^2.0.0-rc.33',
   vue: '^3.5.0',
   vuepress: '^2.0.0-rc.33',
@@ -28,6 +28,8 @@ function isIncludedInMinimal(relPath) {
   if (normalized === '_gitignore') return true
   if (normalized === 'docs/README.md') return true
   if (normalized === 'docs/guide/README.md') return true
+  if (normalized === 'docs/zh/README.md') return true
+  if (normalized === 'docs/zh/guide/README.md') return true
   if (normalized === 'docs/.vuepress/config.js') return true
   if (normalized.startsWith('docs/.vuepress/public/')) return true
   return false
@@ -39,7 +41,7 @@ function copyTemplate(src, dest, { force, minimal, base }, created, skipped) {
     const srcPath = path.join(src, entry.name)
     const relPath = path.relative(base, srcPath)
     if (entry.isDirectory()) {
-      if (minimal && !['docs', 'docs/.vuepress', 'docs/.vuepress/public', 'docs/guide'].includes(relPath.split(path.sep).join('/'))) {
+      if (minimal && !['docs', 'docs/.vuepress', 'docs/.vuepress/public', 'docs/guide', 'docs/zh', 'docs/zh/guide'].includes(relPath.split(path.sep).join('/'))) {
         continue
       }
       copyTemplate(srcPath, path.join(dest, entry.name), { force, minimal, base }, created, skipped)
@@ -70,9 +72,10 @@ import { jinyiaTheme } from '@jinyia-ui/vuepress-theme-jinyia'
 
 export default defineUserConfig({
   bundler: viteBundler(),
-  lang: 'zh-CN',
-  title: ${JSON.stringify(title)},
-  description: 'Documentation site built with VuePress 2 and JINYIA UI.',
+  locales: {
+    '/': { lang: 'en-US', title: ${JSON.stringify(title)}, description: 'Documentation site built with VuePress 2 and JINYIA UI.' },
+    '/zh/': { lang: 'zh-CN', title: ${JSON.stringify(title)}, description: '基于 VuePress 2 与 JINYIA UI 的文档站点。' },
+  },
   head: [
     ['link', { rel: 'icon', href: '/favicon.png' }],
     ['link', { rel: 'apple-touch-icon', href: '/favicon.png' }],
@@ -81,22 +84,26 @@ export default defineUserConfig({
     brand: ${JSON.stringify(title)},
     logo: '/mark.png',
     repo: 'https://github.com/JINYIA-UI/ui',
-    navbar: [
-      { text: '指南', link: '/guide/' },
-    ],
-    sidebar: {
-      '/guide/': [
-        {
-          text: '指南',
-          children: [{ text: '安装与上手', link: '/guide/' }],
-        },
-      ],
+    locales: {
+      '/': {
+        selectLanguageName: 'English',
+        selectLanguageShort: 'EN',
+        navbar: [{ text: 'Guide', link: '/guide/' }],
+        sidebar: { '/guide/': [{ text: 'Guide', children: [{ text: 'Getting Started', link: '/guide/' }] }] },
+        tocTitle: 'On this page',
+        filterPlaceholder: 'Filter docs...',
+        footer: 'MITNC-1.1 · ${title.replace(/'/g, "\\'")}',
+      },
+      '/zh/': {
+        selectLanguageName: '简体中文',
+        selectLanguageShort: '中文',
+        navbar: [{ text: '指南', link: '/zh/guide/' }],
+        sidebar: { '/zh/guide/': [{ text: '指南', children: [{ text: '安装与上手', link: '/zh/guide/' }] }] },
+        tocTitle: '本页目录',
+        filterPlaceholder: '筛选文档...',
+        footer: 'MITNC-1.1 · ${title.replace(/'/g, "\\'")}',
+      },
     },
-    tocTitle: '本页目录',
-    filterPlaceholder: '筛选文档...',
-    notFoundText: '页面不存在',
-    backToHome: '返回首页',
-    footer: 'MITNC-1.1 · ${title.replace(/'/g, "\\'")}',
   }),
 })
 `

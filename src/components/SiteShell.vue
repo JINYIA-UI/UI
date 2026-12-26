@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
-import { YDialog, YEmpty, YInput } from '@/components/ui'
+import { YDialog, YEmpty, YInput, YLocaleSwitch } from '@/components/ui'
 import { useAppearance } from '@/composables/useAppearance'
 import { useLocale } from '@/composables/useLocale'
 import { allComponents } from '@/data/components'
@@ -9,7 +9,7 @@ import { allComponents } from '@/data/components'
 const route = useRoute()
 const router = useRouter()
 const { theme, toggleTheme } = useAppearance()
-const { locale, toggleLocale, t } = useLocale()
+const { locale, setLocale, t } = useLocale()
 
 const navItems = computed(() => [
   { to: '/docs', match: 'docs', label: t('Docs', '文档') },
@@ -24,8 +24,6 @@ const searchQuery = ref('')
 const nextThemeLabel = computed(() =>
   theme.value === 'paper' ? t('Dark', '深色') : t('Light', '浅色'),
 )
-
-const langSwitchLabel = computed(() => (locale.value === 'en' ? '中文' : 'EN'))
 
 const searchResults = computed(() => {
   const kw = searchQuery.value.trim().toLowerCase()
@@ -129,14 +127,11 @@ onBeforeUnmount(() => {
             <span class="kbd">⌘K</span>
           </button>
 
-          <button
-            type="button"
-            class="header-btn"
-            :aria-label="t('Switch language to Chinese', '切换为英文')"
-            @click="toggleLocale"
-          >
-            {{ langSwitchLabel }}
-          </button>
+          <YLocaleSwitch
+            :model-value="locale"
+            size="sm"
+            @update:model-value="setLocale"
+          />
 
           <button
             type="button"

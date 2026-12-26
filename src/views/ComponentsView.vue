@@ -26,12 +26,14 @@ import {
   YInput,
   YInputNumber,
   YKbd,
+  YLocaleSwitch,
   YPagination,
   YPinInput,
   YPopover,
   YProgress,
   YRadioGroup,
   YRate,
+  YScrollbar,
   YSelect,
   YSkeleton,
   YStat,
@@ -266,6 +268,8 @@ const docsToc = computed(() => [
   { id: 'options', text: t('Options', '配置项'), level: 2 },
 ])
 const adminState = reactive({ collapsed: false, activeKey: 'overview' })
+const scrollbarAlways = ref(true)
+const demoLocale = ref('en')
 const dateState = reactive({ value: '2026-12-26', clearable: true, size: 'md' })
 const treeState = reactive({ selected: 'elements' })
 const treeNodes = [
@@ -568,11 +572,11 @@ const liveCode = computed(() => {
     case 'dropdown':
       return `<YDropdown :items="items" placement="${dropdownState.placement}" @select="onSelect">\n  <YButton variant="outline">Actions</YButton>\n</YDropdown>`
     case 'app-shell':
-      return `<YAppShell brand="My Site" :nav="nav"${shellState.withSidebar ? ' :sidebar="sidebar"' : ''}${!shellState.showThemeToggle ? ' :show-theme-toggle="false"' : ''}>\n  <p>Main page content</p>\n</YAppShell>`
+      return `<YAppShell brand="My Site" logo="/mark.png" :nav="nav"${shellState.withSidebar ? ' :sidebar="sidebar"' : ''}${!shellState.showThemeToggle ? ' :show-theme-toggle="false"' : ''}>\n  <p>Main page content</p>\n</YAppShell>`
     case 'docs-layout':
       return `<YDocsLayout :sidebar="sidebar" :toc="toc"${docsState.filterable ? ' filterable' : ''} :prev="prev" :next="next">\n  <p>Markdown or page content</p>\n</YDocsLayout>`
     case 'admin-layout':
-      return `<YAdminLayout v-model:collapsed="collapsed" brand="Admin" title="Overview" :nav-groups="groups">\n  <p>Dashboard content</p>\n</YAdminLayout>`
+      return `<YAdminLayout v-model:collapsed="collapsed" brand="Admin" logo="/mark.png" title="Overview" :nav-groups="groups">\n  <p>Dashboard content</p>\n</YAdminLayout>`
     case 'date-picker':
       return `<YDatePicker v-model="date" label="Release date"${dateState.size === 'sm' ? ' size="sm"' : ''}${dateState.clearable ? ' clearable' : ''} />`
     case 'tree':
@@ -581,6 +585,10 @@ const liveCode = computed(() => {
       return `<YCommandPalette v-model="open" :groups="groups" @select="onSelect" />`
     case 'back-top':
       return `<YBackTop :visibility-height="280" label="Top" />`
+    case 'locale-switch':
+      return `<YLocaleSwitch v-model="locale" size="sm" />`
+    case 'scrollbar':
+      return `<YScrollbar height="200px"${scrollbarAlways.value ? ' always' : ''}>\n  <div class="content">...</div>\n</YScrollbar>\n\n<!-- Or fixed reading bar -->\n<YScrollbar mode="page" />`
     default:
       return ''
   }
@@ -678,7 +686,7 @@ const sides = opt(['right', 'left'])
 
     <!-- Left sticky sidebar -->
     <aside class="docs-sidebar" :class="{ 'is-open': sidebarOpen }" :aria-label="t('Components list', '组件目录')">
-      <YInput v-model="sidebarFilter" size="sm" clearable :placeholder="t('Filter 43...', '筛选 43 个组件...')" />
+      <YInput v-model="sidebarFilter" size="sm" clearable :placeholder="t('Filter 45...', '筛选 45 个组件...')" />
 
       <nav class="docs-sidebar__nav">
         <div v-for="group in filteredGroups" :key="group.key" class="docs-group">
@@ -1032,6 +1040,7 @@ const sides = opt(['right', 'left'])
             <div v-else-if="current.slug === 'app-shell'" class="stage-layout">
               <YAppShell
                 brand="JINYIA Docs"
+                logo="/mark.png"
                 :nav="shellNav"
                 :sidebar="shellState.withSidebar ? shellSidebar : []"
                 :show-theme-toggle="shellState.showThemeToggle"
@@ -1064,6 +1073,7 @@ const sides = opt(['right', 'left'])
               <YAdminLayout
                 v-model:collapsed="adminState.collapsed"
                 brand="JINYIA"
+                logo="/mark.png"
                 :title="t('Overview', '概览')"
                 :nav-groups="adminGroups"
                 contained
@@ -1105,6 +1115,22 @@ const sides = opt(['right', 'left'])
 
             <div v-else-if="current.slug === 'back-top'" class="stage-row">
               <YBackTop contained label="Top" @click="pushToast({ title: t('Scrolled to top', '回到顶部'), tone: 'info', duration: 1800 })" />
+            </div>
+
+            <div v-else-if="current.slug === 'locale-switch'" class="stage-row">
+              <YLocaleSwitch v-model="demoLocale" size="sm" />
+              <YLocaleSwitch v-model="demoLocale" size="md" />
+              <span class="ex-hint">{{ demoLocale }}</span>
+            </div>
+
+            <div v-else-if="current.slug === 'scrollbar'" style="width: 100%; max-width: 420px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface);">
+              <YScrollbar height="180px" :always="scrollbarAlways">
+                <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px 18px;">
+                  <p v-for="n in 10" :key="n" style="margin: 0; color: var(--text-2); font-size: 13.5px;">
+                    {{ t(`Scrollable row #${n} — drag thumb or click track.`, `第 ${n} 行示例内容，可拖动滑块或点击轨道。`) }}
+                  </p>
+                </div>
+              </YScrollbar>
             </div>
           </div>
 
@@ -1397,6 +1423,12 @@ const sides = opt(['right', 'left'])
               <YSelect v-model="dateState.size" label="size" size="sm" :options="size2" />
               <div class="ctrl-checks">
                 <YSwitch v-model="dateState.clearable" label="clearable" show-label size="sm" />
+              </div>
+            </template>
+
+            <template v-else-if="current.slug === 'scrollbar'">
+              <div class="ctrl-checks">
+                <YSwitch v-model="scrollbarAlways" label="always" show-label size="sm" />
               </div>
             </template>
           </div>

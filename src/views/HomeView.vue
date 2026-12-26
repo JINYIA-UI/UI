@@ -12,6 +12,7 @@ import {
   YInputNumber,
   YProgress,
   YRadioGroup,
+  YScrollbar,
   YSelect,
   YSwitch,
   YTabs,
@@ -239,17 +240,25 @@ function applyAccent(preset) {
 onBeforeUnmount(() => {
   if (authTimer) clearTimeout(authTimer)
 })
+
+function scrollToShowcase() {
+  const el = document.getElementById('home-showcase')
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
 </script>
 
 <template>
   <div class="home">
+    <YScrollbar mode="page" />
+
     <!-- Hero: trimmed, direct, Nuxt UI split layout -->
     <section class="hero">
       <div class="container hero__grid">
         <div class="hero__left">
-          <RouterLink to="/components/button" class="hero__pill">
-            {{ t('v0.6.2 · 43 components + VuePress Theme →', 'v0.6.2 · 43 个组件 + VuePress 主题 →') }}
-          </RouterLink>
+          <div class="hero__meta">
+            <img src="/mark.png" alt="JINYIA UI" class="hero__logo" width="24" height="24" />
+            <span class="hero__version">{{ t('v0.6.2 · 45 components · VuePress Theme', 'v0.6.2 · 45 个组件 · VuePress 主题') }}</span>
+          </div>
 
           <h1 class="hero__title">
             Vue 3<br />
@@ -321,10 +330,15 @@ onBeforeUnmount(() => {
           </div>
         </div>
       </div>
+
+      <button type="button" class="hero__scroll-cue" @click="scrollToShowcase">
+        <span>{{ t('Scroll to preview', '向下滚动查看预览') }}</span>
+        <span aria-hidden="true">↓</span>
+      </button>
     </section>
 
     <!-- Interactive multi-view showcase (Nuxt UI + shadcn-vue + PrimeVue inspired) -->
-    <section class="container showcase">
+    <section id="home-showcase" class="container showcase">
       <div class="showcase__top">
         <YTabs v-model="showcaseTab" :items="showcaseTabs" :label="t('Showcase view', '展示切换')" />
         <span class="showcase__note">{{ t('Interactive examples', '组件示例') }}</span>
@@ -591,21 +605,51 @@ onBeforeUnmount(() => {
 <style scoped>
 /* ---------- Hero ---------- */
 .hero {
-  background: linear-gradient(180deg, #ffffff 0%, #f6f8ff 56%, #e6ecff 100%);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - var(--header-h, 64px));
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
 }
 
-:root[data-theme="night"] .hero {
-  background: linear-gradient(180deg, #0f141e 0%, #11182a 58%, #162347 100%);
+.hero__scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  color: var(--text-3);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 550;
+  transform: translateX(-50%);
+  transition: color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+}
+
+.hero__scroll-cue:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.showcase {
+  scroll-margin-top: calc(var(--header-h, 64px) + 12px);
 }
 
 .hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: clamp(32px, 5vw, 64px);
+  gap: clamp(32px, 5vw, 60px);
   align-items: center;
-  padding-top: clamp(44px, 5.5vw, 70px);
-  padding-bottom: clamp(44px, 5.5vw, 66px);
+  padding-top: clamp(36px, 4.5vw, 56px);
+  padding-bottom: clamp(36px, 4.5vw, 54px);
 }
 
 .hero__left {
@@ -615,19 +659,25 @@ onBeforeUnmount(() => {
   min-width: 0;
 }
 
-.hero__pill {
+.hero__meta {
   display: inline-flex;
   align-items: center;
-  padding: 5px 12px;
-  color: var(--accent-ink);
-  background: var(--accent-soft);
-  border-radius: var(--radius-pill);
-  font-size: 12.5px;
-  font-weight: 650;
+  gap: 9px;
 }
 
-.hero__pill:hover {
-  background: var(--accent-soft-hover);
+.hero__logo {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.hero__version {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
 }
 
 .hero__title {

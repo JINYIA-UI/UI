@@ -10,10 +10,9 @@ import {
 } from 'vuepress/client'
 import {
   YAppShell,
-  YBadge,
   YButton,
-  YCard,
   YDocsLayout,
+  YLocaleSwitch,
   pushToast,
 } from '@jinyia-ui/ui'
 
@@ -25,14 +24,48 @@ const router = useRouter()
 
 const themeOptions = typeof __JINYIA_THEME_OPTIONS__ !== 'undefined' ? __JINYIA_THEME_OPTIONS__ : {}
 
-const brand = computed(() => themeOptions.brand || siteLocale.value?.title || 'JINYIA UI')
+const currentLocalePrefix = computed(() => {
+  const locales = themeOptions.locales
+  if (!locales || typeof locales !== 'object') return '/'
+  const keys = Object.keys(locales).sort((a, b) => b.length - a.length)
+  return keys.find((prefix) => route.path.startsWith(prefix)) || '/'
+})
+
+const activeThemeLocale = computed(() => {
+  const locales = themeOptions.locales
+  if (locales && typeof locales === 'object' && locales[currentLocalePrefix.value]) {
+    return { ...themeOptions, ...locales[currentLocalePrefix.value] }
+  }
+  return themeOptions
+})
+
+const localeOptions = computed(() => {
+  const locales = themeOptions.locales
+  if (!locales || typeof locales !== 'object') return []
+  return Object.entries(locales).map(([prefix, cfg]) => ({
+    value: prefix,
+    label: cfg.selectLanguageName || (prefix === '/zh/' ? '简体中文' : 'English'),
+    short: cfg.selectLanguageShort || (prefix === '/zh/' ? '中文' : 'EN'),
+  }))
+})
+
+function onLocaleChange(targetPrefix) {
+  const from = currentLocalePrefix.value
+  if (!targetPrefix || targetPrefix === from) return
+  const rel = route.path.startsWith(from) ? route.path.slice(from.length) : route.path.replace(/^\//, '')
+  const candidate = `${targetPrefix}${rel}`.replace(/\/{2,}/g, '/')
+  const matched = router.getRoutes?.().some((r) => r.path === candidate || r.aliasOf?.path === candidate)
+  router.push(matched ? candidate : targetPrefix)
+}
+
+const brand = computed(() => activeThemeLocale.value.brand || siteLocale.value?.title || 'JINYIA UI')
 const logoUrl = computed(() => (themeOptions.logo ? withBase(themeOptions.logo) : ''))
 const heroImageUrl = computed(() =>
   frontmatter.value.heroImage ? withBase(frontmatter.value.heroImage) : '',
 )
 
 const navItems = computed(() => {
-  const list = Array.isArray(themeOptions.navbar) ? themeOptions.navbar : []
+  const list = Array.isArray(activeThemeLocale.value.navbar) ? activeThemeLocale.value.navbar : []
   return list.map((item) => {
     const to = item.link || item.to
     const isExternal = Boolean(to && /^https?:\/\//.test(to))
@@ -40,7 +73,7 @@ const navItems = computed(() => {
       label: item.text || item.label || '',
       to: isExternal ? undefined : to,
       href: isExternal ? to : undefined,
-      active: !isExternal && to ? route.path === to || (to !== '/' && route.path.startsWith(to)) : false,
+      active: !isExternal && to ? route.path === to || (to !== '/' && to !== '/zh/' && route.path.startsWith(to)) : false,
     }
   })
 })
@@ -89,7 +122,7 @@ function resolveSidebarGroups(sidebarConfig, currentPath) {
   })
 }
 
-const sidebarGroups = computed(() => resolveSidebarGroups(themeOptions.sidebar, route.path))
+const sidebarGroups = computed(() => resolveSidebarGroups(activeThemeLocale.value.sidebar, route.path))
 
 const flatSidebarItems = computed(() =>
   sidebarGroups.value.flatMap((group) => group.items.filter((item) => item.to)),
@@ -168,11 +201,11 @@ function onActionClick(action) {
   router.push(link)
 }
 
-async function copyInstall(cmd) {
+async function copyInstall(cmd, label = 'Copied') {
   if (!cmd || typeof navigator === 'undefined') return
   try {
     await navigator.clipboard.writeText(cmd)
-    pushToast({ title: 'Copied', message: cmd, tone: 'success', duration: 2000 })
+    pushToast({ title: label, message: cmd.split('\n')[0], tone: 'success', duration: 2000 })
   } catch {
     pushToast({ title: 'Copy failed', tone: 'warning', duration: 2000 })
   }
@@ -188,8 +221,9 @@ async function copyInstall(cmd) {
     :full-bleed-body="isHome"
     @navigate="onNavigate"
   >
-    <template v-if="themeOptions.repo" #actions>
+    <template v-if="themeOptions.repo || localeOptions.length > 1" #actions>
       <a
+        v-if="themeOptions.repo"
         :href="themeOptions.repo"
         target="_blank"
         rel="noopener noreferrer"
@@ -197,51 +231,79 @@ async function copyInstall(cmd) {
       >
         {{ themeOptions.repoLabel || 'GitHub' }}
       </a>
+      <YLocaleSwitch
+        v-if="localeOptions.length > 1"
+        :model-value="currentLocalePrefix"
+        :locales="localeOptions"
+        size="sm"
+        @update:model-value="onLocaleChange"
+      />
     </template>
 
     <!-- Home Layout -->
     <div v-if="isHome" class="jy-vp-home">
       <section class="jy-vp-hero">
-        <div class="jy-vp-hero__inner">
-          <img
-            v-if="heroImageUrl"
-            :src="heroImageUrl"
-            :alt="frontmatter.heroAlt || brand"
-            class="jy-vp-hero__logo"
-            width="56"
-            height="56"
-          />
-          <YBadge v-if="frontmatter.heroBadge" tone="info" size="sm">
-            {{ frontmatter.heroBadge }}
-          </YBadge>
-          <h1 class="jy-vp-hero__title">
-            {{ frontmatter.heroText || brand }}
-          </h1>
-          <p v-if="frontmatter.tagline" class="jy-vp-hero__tagline">
-            {{ frontmatter.tagline }}
-          </p>
+        <div class="jy-vp-hero__grid" :class="{ 'has-code': Boolean(frontmatter.heroCode) }">
+          <div class="jy-vp-hero__left">
+            <div v-if="heroImageUrl || frontmatter.heroBadge" class="jy-vp-hero__meta">
+              <img
+                v-if="heroImageUrl"
+                :src="heroImageUrl"
+                :alt="frontmatter.heroAlt || brand"
+                class="jy-vp-hero__logo"
+                width="28"
+                height="28"
+              />
+              <span v-if="frontmatter.heroBadge" class="jy-vp-hero__version">
+                {{ frontmatter.heroBadge }}
+              </span>
+            </div>
 
-          <div v-if="Array.isArray(frontmatter.actions) && frontmatter.actions.length" class="jy-vp-hero__actions">
-            <YButton
-              v-for="action in frontmatter.actions"
-              :key="action.text"
-              :variant="action.type === 'secondary' ? 'outline' : 'ink'"
-              size="lg"
-              @click="onActionClick(action)"
-            >
-              {{ action.text }}
-            </YButton>
+            <h1 class="jy-vp-hero__title">
+              {{ frontmatter.heroText || brand }}
+            </h1>
+            <p v-if="frontmatter.tagline" class="jy-vp-hero__tagline">
+              {{ frontmatter.tagline }}
+            </p>
+
+            <div class="jy-vp-hero__row">
+              <div v-if="Array.isArray(frontmatter.actions) && frontmatter.actions.length" class="jy-vp-hero__actions">
+                <YButton
+                  v-for="action in frontmatter.actions"
+                  :key="action.text"
+                  :variant="action.type === 'secondary' ? 'outline' : 'ink'"
+                  size="lg"
+                  @click="onActionClick(action)"
+                >
+                  {{ action.text }}
+                </YButton>
+              </div>
+
+              <button
+                v-if="frontmatter.installCommand"
+                type="button"
+                class="jy-vp-install"
+                @click="copyInstall(frontmatter.installCommand)"
+              >
+                <code>{{ frontmatter.installCommand }}</code>
+                <span>Copy</span>
+              </button>
+            </div>
           </div>
 
-          <button
-            v-if="frontmatter.installCommand"
-            type="button"
-            class="jy-vp-install"
-            @click="copyInstall(frontmatter.installCommand)"
-          >
-            <code>{{ frontmatter.installCommand }}</code>
-            <span>Copy</span>
-          </button>
+          <div v-if="frontmatter.heroCode" class="jy-vp-hero__code">
+            <div class="jy-vp-hero__code-head">
+              <span>{{ frontmatter.heroCodeTitle || 'main.js' }}</span>
+              <button
+                type="button"
+                class="jy-vp-hero__code-copy"
+                @click="copyInstall(frontmatter.heroCode, 'Code copied')"
+              >
+                Copy
+              </button>
+            </div>
+            <pre><code>{{ frontmatter.heroCode }}</code></pre>
+          </div>
         </div>
       </section>
 
@@ -249,15 +311,14 @@ async function copyInstall(cmd) {
         v-if="Array.isArray(frontmatter.features) && frontmatter.features.length"
         class="jy-vp-features"
       >
-        <YCard
+        <div
           v-for="feat in frontmatter.features"
           :key="feat.title"
-          :title="feat.title"
-          padding="md"
-          hoverable
+          class="jy-vp-feature"
         >
+          <h2>{{ feat.title }}</h2>
           <p>{{ feat.details }}</p>
-        </YCard>
+        </div>
       </section>
 
       <section class="jy-vp-home-content jy-vp-prose">
@@ -272,8 +333,8 @@ async function copyInstall(cmd) {
       :toc="tocItems"
       :prev="prevItem"
       :next="nextItem"
-      :toc-title="themeOptions.tocTitle || 'On this page'"
-      :filter-placeholder="themeOptions.filterPlaceholder || 'Filter...'"
+      :toc-title="activeThemeLocale.tocTitle || 'On this page'"
+      :filter-placeholder="activeThemeLocale.filterPlaceholder || 'Filter...'"
       filterable
       @navigate="onNavigate"
     >
@@ -282,8 +343,8 @@ async function copyInstall(cmd) {
       </div>
     </YDocsLayout>
 
-    <template v-if="themeOptions.footer" #footer>
-      <p class="jy-vp-footer">{{ themeOptions.footer }}</p>
+    <template v-if="activeThemeLocale.footer" #footer>
+      <p class="jy-vp-footer">{{ activeThemeLocale.footer }}</p>
     </template>
   </YAppShell>
 </template>

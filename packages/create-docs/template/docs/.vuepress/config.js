@@ -39,7 +39,7 @@ export default defineUserConfig({
               text: 'Guide',
               children: [
                 { text: 'Getting Started', link: '/guide/' },
-                { text: 'Components (54)', link: '/components/' },
+                { text: 'Components (58)', link: '/components/' },
                 { text: 'Theme Tokens', link: '/theme/' },
               ],
             },
@@ -47,14 +47,14 @@ export default defineUserConfig({
           '/components/': [
             {
               text: 'Overview',
-              children: [{ text: 'All Components (54)', link: '/components/' }],
+              children: [{ text: 'All Components (58)', link: '/components/' }],
             },
             {
               text: 'Categories',
               children: [
                 { text: 'Elements (7)', link: '/components/elements.html' },
                 { text: 'Forms (15)', link: '/components/forms.html' },
-                { text: 'Data Display (15)', link: '/components/data-display.html' },
+                { text: 'Data Display (19)', link: '/components/data-display.html' },
                 { text: 'Navigation (5)', link: '/components/navigation.html' },
                 { text: 'Overlays (8)', link: '/components/overlays.html' },
                 { text: 'Layouts (4)', link: '/components/layouts.html' },
@@ -67,7 +67,7 @@ export default defineUserConfig({
               children: [
                 { text: 'Colors & Radius', link: '/theme/' },
                 { text: 'Getting Started', link: '/guide/' },
-                { text: 'All Components (54)', link: '/components/' },
+                { text: 'All Components (58)', link: '/components/' },
               ],
             },
           ],
@@ -93,7 +93,7 @@ export default defineUserConfig({
               text: '指南',
               children: [
                 { text: '安装与上手', link: '/zh/guide/' },
-                { text: '组件总览 (54)', link: '/components/' },
+                { text: '组件总览 (58)', link: '/components/' },
                 { text: '主题与变量', link: '/theme/' },
               ],
             },

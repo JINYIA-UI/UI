@@ -9,6 +9,7 @@ import {
   YAvatar,
   YBackTop,
   YBadge,
+  YBarChart,
   YBreadcrumb,
   YButton,
   YCard,
@@ -23,14 +24,17 @@ import {
   YDialog,
   YDivider,
   YDocsLayout,
+  YDonutChart,
   YDrawer,
   YDropdown,
   YEmpty,
   YFileDrop,
+  YGantt,
   YImage,
   YInput,
   YInputNumber,
   YKbd,
+  YLineChart,
   YLocaleSwitch,
   YPagination,
   YPinInput,
@@ -383,6 +387,36 @@ const exRadioOptions = computed(() => [
   { value: 'monthly', label: t('Monthly', '按月') },
   { value: 'yearly', label: t('Yearly', '按年') },
 ])
+const demoChartLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+const demoLineSeries = computed(() => [
+  { name: t('Visits', '访问量'), data: [320, 480, 410, 620, 580, 740, 810], color: '#0052d9' },
+  { name: t('Installs', '安装量'), data: [120, 190, 210, 280, 310, 390, 460], color: '#2ba471' },
+])
+const demoBarItems = [
+  { label: 'Elements', value: 7 },
+  { label: 'Forms', value: 15 },
+  { label: 'Data', value: 19 },
+  { label: 'Nav', value: 5 },
+  { label: 'Overlays', value: 8 },
+  { label: 'Layouts', value: 4 },
+]
+const demoBarDir = ref('vertical')
+const demoBarDirOpts = computed(() => [
+  { value: 'vertical', label: t('Vertical', '纵向') },
+  { value: 'horizontal', label: t('Horizontal', '横向') },
+])
+const demoGanttTasks = computed(() => [
+  { id: 1, title: t('Design tokens', '设计变量'), assignee: 'Lin', start: '2026-12-01', end: '2026-12-06', progress: 100, tone: 'success' },
+  { id: 2, title: t('Core forms', '表单组件'), assignee: 'Wu', start: '2026-12-05', end: '2026-12-15', progress: 82, tone: 'accent' },
+  { id: 3, title: t('Chart suite', '图表组件'), assignee: 'Chen', start: '2026-12-12', end: '2026-12-24', progress: 65, tone: 'warning' },
+  { id: 4, title: t('Docs & release', '文档与发布'), assignee: 'Team', start: '2026-12-20', end: '2026-12-28', progress: 40, tone: 'accent' },
+])
+const demoDonutItems = computed(() => [
+  { label: t('Forms', '表单'), value: 15 },
+  { label: t('Data Display', '数据展示'), value: 19 },
+  { label: t('Overlays', '浮层'), value: 8 },
+  { label: t('Others', '其他'), value: 16 },
+])
 
 function resetPlayground() {
   canvasMode.value = 'grid'
@@ -646,6 +680,14 @@ const liveCode = computed(() => {
       return `<YImage src="/mark.png" alt="JINYIA UI" width="120px" height="120px" fit="contain" previewable />`
     case 'result':
       return `<YResult tone="success" title="Published" description="Package is live on npm." />`
+    case 'line-chart':
+      return `<YLineChart :labels="labels" :series="series" :height="220" smooth area />`
+    case 'bar-chart':
+      return `<YBarChart :items="items" direction="${demoBarDir.value}" :height="200" clickable />`
+    case 'gantt':
+      return `<YGantt :tasks="tasks" today="2026-12-20" />`
+    case 'donut-chart':
+      return `<YDonutChart :items="items" center-label="Total" :center-value="58" />`
     case 'context-menu':
       return `<YContextMenu :items="items" @select="onSelect">\n  <div>Right-click here</div>\n</YContextMenu>`
     default:
@@ -1226,6 +1268,23 @@ const sides = opt(['right', 'left'])
                   <YButton size="sm">{{ t('Done', '完成') }}</YButton>
                 </template>
               </YResult>
+            </div>
+
+            <div v-else-if="current.slug === 'line-chart'" style="width: 100%;">
+              <YLineChart :labels="demoChartLabels" :series="demoLineSeries" :height="220" smooth area />
+            </div>
+
+            <div v-else-if="current.slug === 'bar-chart'" style="width: 100%; display: flex; flex-direction: column; gap: 12px;">
+              <YTabs v-model="demoBarDir" :items="demoBarDirOpts" label="Bar direction" />
+              <YBarChart :items="demoBarItems" :direction="demoBarDir" :height="200" clickable @select="(item) => pushToast({ title: item.label, message: String(item.value), tone: 'info', duration: 1800 })" />
+            </div>
+
+            <div v-else-if="current.slug === 'gantt'" style="width: 100%;">
+              <YGantt :tasks="demoGanttTasks" today="2026-12-20" @select="(task) => pushToast({ title: task.title, message: `${task.rangeLabel} · ${task.progress}%`, tone: 'info', duration: 2000 })" />
+            </div>
+
+            <div v-else-if="current.slug === 'donut-chart'" style="width: 100%; max-width: 280px;">
+              <YDonutChart :items="demoDonutItems" :center-label="t('Components', '组件数')" :center-value="58" />
             </div>
 
             <div v-else-if="current.slug === 'context-menu'" style="width: 100%; max-width: 360px;">

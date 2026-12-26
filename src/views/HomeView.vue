@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, reactive, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import {
   YAccordion,
@@ -7,6 +7,7 @@ import {
   YAvatar,
   YBackTop,
   YBadge,
+  YBarChart,
   YBreadcrumb,
   YButton,
   YCarousel,
@@ -19,14 +20,17 @@ import {
   YDescriptions,
   YDialog,
   YDivider,
+  YDonutChart,
   YDrawer,
   YDropdown,
   YEmpty,
   YFileDrop,
+  YGantt,
   YImage,
   YInput,
   YInputNumber,
   YKbd,
+  YLineChart,
   YLocaleSwitch,
   YPagination,
   YPinInput,
@@ -270,8 +274,68 @@ function applyAccent(preset) {
   root.setProperty('--focus', preset.hex)
 }
 
+const bentoWallRef = ref(null)
+let masonryObserver = null
+let masonryRaf = 0
+
+function layoutMasonry() {
+  const wall = bentoWallRef.value
+  if (!wall) return
+  const cards = wall.querySelectorAll(':scope > .bento-card')
+  for (const card of cards) {
+    const h = Math.ceil(card.getBoundingClientRect().height)
+    const next = `span ${h + 16}`
+    if (card.style.gridRowEnd !== next) {
+      card.style.gridRowEnd = next
+    }
+  }
+}
+
+function scheduleMasonry() {
+  if (typeof requestAnimationFrame === 'undefined') {
+    layoutMasonry()
+    return
+  }
+  if (masonryRaf) cancelAnimationFrame(masonryRaf)
+  masonryRaf = requestAnimationFrame(() => {
+    masonryRaf = 0
+    layoutMasonry()
+  })
+}
+
+function setupMasonryObserver() {
+  if (masonryObserver) {
+    masonryObserver.disconnect()
+    masonryObserver = null
+  }
+  const wall = bentoWallRef.value
+  if (!wall) return
+  layoutMasonry()
+  if (typeof ResizeObserver === 'undefined') return
+  masonryObserver = new ResizeObserver(scheduleMasonry)
+  masonryObserver.observe(wall)
+  for (const card of wall.querySelectorAll(':scope > .bento-card')) {
+    masonryObserver.observe(card)
+  }
+}
+
+onMounted(() => {
+  nextTick(setupMasonryObserver)
+})
+
+watch(showcaseTab, (tab) => {
+  if (tab === 'overview') {
+    nextTick(setupMasonryObserver)
+  } else if (masonryObserver) {
+    masonryObserver.disconnect()
+    masonryObserver = null
+  }
+})
+
 onBeforeUnmount(() => {
   if (authTimer) clearTimeout(authTimer)
+  if (masonryRaf) cancelAnimationFrame(masonryRaf)
+  if (masonryObserver) masonryObserver.disconnect()
 })
 
 function scrollToShowcase() {
@@ -287,8 +351,33 @@ const bentoSlider = ref(42)
 const bentoTagInput = ref(['Vue 3', 'UI'])
 const bentoSlide = ref(0)
 const bentoSlides = computed(() => [
-  { badge: '01', title: t('54 Components', '54 个组件'), description: t('Vue 3 apps & docs.', '覆盖业务与文档场景。') },
+  { badge: '01', title: t('58 Components', '58 个组件'), description: t('Vue 3 apps & docs.', '覆盖业务与文档场景。') },
   { badge: '02', title: t('CSS Variables', 'CSS 变量'), description: t('Light & dark themes.', '支持浅色与深色模式。') },
+])
+const bentoChartLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+const bentoLineSeries = computed(() => [
+  { name: t('Visits', '访问量'), data: [320, 480, 410, 620, 580, 740, 810], color: '#0052d9' },
+  { name: t('Installs', '安装量'), data: [120, 190, 210, 280, 310, 390, 460], color: '#2ba471' },
+])
+const bentoBarItems = [
+  { label: 'Elem', value: 7 },
+  { label: 'Forms', value: 15 },
+  { label: 'Data', value: 19 },
+  { label: 'Nav', value: 5 },
+  { label: 'Over', value: 8 },
+  { label: 'Layout', value: 4 },
+]
+const bentoGanttTasks = computed(() => [
+  { id: 1, title: t('Design tokens', '设计变量'), assignee: 'Lin', start: '2026-12-01', end: '2026-12-06', progress: 100, tone: 'success' },
+  { id: 2, title: t('Core forms', '表单组件'), assignee: 'Wu', start: '2026-12-05', end: '2026-12-15', progress: 82, tone: 'accent' },
+  { id: 3, title: t('Chart suite', '图表组件'), assignee: 'Chen', start: '2026-12-12', end: '2026-12-24', progress: 65, tone: 'warning' },
+  { id: 4, title: t('Docs & release', '文档与发布'), assignee: 'Team', start: '2026-12-20', end: '2026-12-28', progress: 40, tone: 'accent' },
+])
+const bentoDonutItems = computed(() => [
+  { label: t('Forms', '表单'), value: 15 },
+  { label: t('Data Display', '数据展示'), value: 19 },
+  { label: t('Overlays', '浮层'), value: 8 },
+  { label: t('Others', '其他'), value: 16 },
 ])
 const bentoSelectedRows = ref([1])
 const bentoSnippet = `import { createApp } from 'vue'\nimport JinyiaUI from '@jinyia-ui/ui'\nimport '@jinyia-ui/ui/style.css'\n\ncreateApp(App).use(JinyiaUI).mount('#app')`
@@ -312,7 +401,7 @@ const bentoTreeNodes = [
     id: 'packages',
     label: 'packages/',
     children: [
-      { id: 'ui', label: 'ui/', note: '54' },
+      { id: 'ui', label: 'ui/', note: '58' },
       { id: 'forms', label: 'theme/', note: '0.1.3' },
       { id: 'cli', label: 'create-docs/', note: '0.1.1' },
     ],
@@ -334,7 +423,7 @@ const bentoTimeline = computed(() => [
   { id: 3, title: t('MIT License', 'MIT 开源协议'), time: 'Dec 26', tone: 'neutral' },
 ])
 const bentoDesc = computed(() => [
-  { key: 'comp', label: t('Components', '组件数'), value: '54' },
+  { key: 'comp', label: t('Components', '组件数'), value: '58' },
   { key: 'accent', label: t('Accent', '主色'), value: '#0052D9' },
   { key: 'vue', label: 'Vue', value: '^3.4.0' },
   { key: 'lic', label: t('License', '许可'), value: 'MIT' },
@@ -350,7 +439,7 @@ const bentoCmdGroups = computed(() => [
     title: t('Navigation', '导航'),
     items: [
       { id: 'docs', label: t('Installation guide', '安装指南'), shortcut: 'G' },
-      { id: 'comp', label: t('All 54 components', '全部 54 个组件'), shortcut: 'C' },
+      { id: 'comp', label: t('All 58 components', '全部 58 个组件'), shortcut: 'C' },
       { id: 'theme', label: t('Theme tokens', '主题变量'), shortcut: 'T' },
     ],
   },
@@ -395,7 +484,7 @@ function removeBentoTag(idx) {
         <div class="hero__left">
           <div class="hero__meta">
             <img src="/mark.png" alt="JINYIA UI" class="hero__logo" width="24" height="24" />
-            <span class="hero__version">{{ t('v0.6.2 · 54 components · VuePress Theme', 'v0.6.2 · 54 个组件 · VuePress 主题') }}</span>
+            <span class="hero__version">{{ t('v0.6.2 · 58 components · VuePress Theme', 'v0.6.2 · 58 个组件 · VuePress 主题') }}</span>
           </div>
 
           <h1 class="hero__title">
@@ -483,7 +572,7 @@ function removeBentoTag(idx) {
       </div>
 
       <!-- Tab 1: Adaptive Bento card grid -->
-      <div v-if="showcaseTab === 'overview'" class="bento-wall">
+      <div v-if="showcaseTab === 'overview'" ref="bentoWallRef" class="bento-wall">
         <div class="bento-card">
           <YInput
               v-model="email"
@@ -569,7 +658,7 @@ function removeBentoTag(idx) {
             <YResult
               tone="success"
               :title="t('Ready to ship', '构建通过')"
-              :description="t('All 54 components verified.', '54 个组件已通过校验。')"
+              :description="t('All 58 components verified.', '58 个组件已通过校验。')"
             />
           </div>
 
@@ -686,6 +775,38 @@ function removeBentoTag(idx) {
 
           <div class="bento-card bento-card--wide">
             <YCodeBlock filename="main.js" :code="bentoSnippet" show-line-numbers />
+          </div>
+
+          <div class="bento-card bento-card--wide">
+            <div class="col-head">
+              <h3>{{ t('Weekly traffic', '周访问趋势') }}</h3>
+              <p>YLineChart</p>
+            </div>
+            <YLineChart :labels="bentoChartLabels" :series="bentoLineSeries" :height="200" smooth area />
+          </div>
+
+          <div class="bento-card bento-card--wide">
+            <div class="col-head">
+              <h3>{{ t('Project timeline', '项目排期甘特图') }}</h3>
+              <p>YGantt</p>
+            </div>
+            <YGantt :tasks="bentoGanttTasks" today="2026-12-20" />
+          </div>
+
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Category count', '分类统计') }}</h3>
+              <p>YBarChart</p>
+            </div>
+            <YBarChart :items="bentoBarItems" :height="180" />
+          </div>
+
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Distribution', '组件占比') }}</h3>
+              <p>YDonutChart</p>
+            </div>
+            <YDonutChart :items="bentoDonutItems" :size="140" :thickness="18" :center-label="t('Total', '总计')" :center-value="58" />
           </div>
 
           <div class="bento-card">
@@ -825,7 +946,7 @@ function removeBentoTag(idx) {
           <div class="bento-card">
             <div class="bento-row" style="justify-content: space-between;">
               <YBackTop contained label="Top" />
-              <RouterLink to="/components/button" class="index-more">{{ t('All 54 components →', '全部 54 个组件 →') }}</RouterLink>
+              <RouterLink to="/components/button" class="index-more">{{ t('All 58 components →', '全部 58 个组件 →') }}</RouterLink>
             </div>
           </div>
       </div>
@@ -1041,19 +1162,22 @@ function removeBentoTag(idx) {
   scroll-margin-top: calc(var(--header-h, 64px) + 12px);
 }
 
-/* ---------- Adaptive Bento Wall ---------- */
+/* ---------- Adaptive Bento Wall (Masonry) ---------- */
 .bento-wall {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-auto-rows: 1px;
   grid-auto-flow: dense;
-  gap: 16px;
-  align-items: stretch;
+  column-gap: 16px;
+  row-gap: 0;
+  align-items: start;
 }
 
 .bento-card {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  margin-bottom: 16px;
   padding: 18px;
   background: var(--surface);
   border: 1px solid var(--border);

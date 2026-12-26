@@ -6,6 +6,7 @@ import AppShell from './YAppShell.vue'
 import Avatar from './YAvatar.vue'
 import BackTop from './YBackTop.vue'
 import Badge from './YBadge.vue'
+import BarChart from './YBarChart.vue'
 import Breadcrumb from './YBreadcrumb.vue'
 import Button from './YButton.vue'
 import Card from './YCard.vue'
@@ -20,14 +21,17 @@ import Descriptions from './YDescriptions.vue'
 import Dialog from './YDialog.vue'
 import Divider from './YDivider.vue'
 import DocsLayout from './YDocsLayout.vue'
+import DonutChart from './YDonutChart.vue'
 import Drawer from './YDrawer.vue'
 import Dropdown from './YDropdown.vue'
 import Empty from './YEmpty.vue'
 import FileDrop from './YFileDrop.vue'
+import Gantt from './YGantt.vue'
 import Image from './YImage.vue'
 import Input from './YInput.vue'
 import InputNumber from './YInputNumber.vue'
 import Kbd from './YKbd.vue'
+import LineChart from './YLineChart.vue'
 import LocaleSwitch from './YLocaleSwitch.vue'
 import Pagination from './YPagination.vue'
 import PinInput from './YPinInput.vue'
@@ -64,6 +68,7 @@ export const YAppShell = /* @__PURE__ */ withInstall(AppShell)
 export const YAvatar = /* @__PURE__ */ withInstall(Avatar)
 export const YBackTop = /* @__PURE__ */ withInstall(BackTop)
 export const YBadge = /* @__PURE__ */ withInstall(Badge)
+export const YBarChart = /* @__PURE__ */ withInstall(BarChart)
 export const YBreadcrumb = /* @__PURE__ */ withInstall(Breadcrumb)
 export const YButton = /* @__PURE__ */ withInstall(Button)
 export const YCard = /* @__PURE__ */ withInstall(Card)
@@ -78,14 +83,17 @@ export const YDescriptions = /* @__PURE__ */ withInstall(Descriptions)
 export const YDialog = /* @__PURE__ */ withInstall(Dialog)
 export const YDivider = /* @__PURE__ */ withInstall(Divider)
 export const YDocsLayout = /* @__PURE__ */ withInstall(DocsLayout)
+export const YDonutChart = /* @__PURE__ */ withInstall(DonutChart)
 export const YDrawer = /* @__PURE__ */ withInstall(Drawer)
 export const YDropdown = /* @__PURE__ */ withInstall(Dropdown)
 export const YEmpty = /* @__PURE__ */ withInstall(Empty)
 export const YFileDrop = /* @__PURE__ */ withInstall(FileDrop)
+export const YGantt = /* @__PURE__ */ withInstall(Gantt)
 export const YImage = /* @__PURE__ */ withInstall(Image)
 export const YInput = /* @__PURE__ */ withInstall(Input)
 export const YInputNumber = /* @__PURE__ */ withInstall(InputNumber)
 export const YKbd = /* @__PURE__ */ withInstall(Kbd)
+export const YLineChart = /* @__PURE__ */ withInstall(LineChart)
 export const YLocaleSwitch = /* @__PURE__ */ withInstall(LocaleSwitch)
 export const YPagination = /* @__PURE__ */ withInstall(Pagination)
 export const YPinInput = /* @__PURE__ */ withInstall(PinInput)
@@ -120,6 +128,7 @@ const components = [
   YAvatar,
   YBackTop,
   YBadge,
+  YBarChart,
   YBreadcrumb,
   YButton,
   YCard,
@@ -134,14 +143,17 @@ const components = [
   YDialog,
   YDivider,
   YDocsLayout,
+  YDonutChart,
   YDrawer,
   YDropdown,
   YEmpty,
   YFileDrop,
+  YGantt,
   YImage,
   YInput,
   YInputNumber,
   YKbd,
+  YLineChart,
   YLocaleSwitch,
   YPagination,
   YPinInput,

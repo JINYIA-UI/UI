@@ -30,7 +30,7 @@
   --button-primary: #0052d9;
   --button-primary-hover: #366ef4;
   --button-primary-text: #ffffff;
-  --button-primary-shadow: 0 6px 16px rgba(0, 82, 217, 0.22);
+  --button-primary-shadow: none;
   --focus: #0052d9;
 
   /* Status colors */
@@ -47,7 +47,7 @@
   --shadow-sm: 0 2px 12px rgba(15, 38, 86, 0.045), 0 1px 2px rgba(15, 38, 86, 0.03);
   --shadow-md: 0 10px 30px rgba(15, 38, 86, 0.08), 0 2px 6px rgba(15, 38, 86, 0.035);
   --shadow-lg: 0 24px 60px rgba(15, 30, 62, 0.18);
-  --shadow-accent: 0 6px 16px rgba(0, 82, 217, 0.22);
+  --shadow-accent: none;
 
   /* Radii */
   --radius-xs: 8px;
@@ -95,7 +95,7 @@
   --button-primary: #0052d9;
   --button-primary-hover: #2667ff;
   --button-primary-text: #ffffff;
-  --button-primary-shadow: 0 6px 18px rgba(0, 60, 171, 0.46);
+  --button-primary-shadow: none;
   --focus: #699ef5;
 
   --green: #56c78c;
@@ -111,7 +111,7 @@
   --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.22);
   --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.36), 0 2px 6px rgba(0, 0, 0, 0.2);
   --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.54);
-  --shadow-accent: 0 6px 18px rgba(0, 60, 171, 0.46);
+  --shadow-accent: none;
 
   --tab-pill: #2a3448;
 }

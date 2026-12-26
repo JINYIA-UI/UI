@@ -42,6 +42,10 @@
     transform 100ms var(--ease-out);
 }
 
+.y-btn:not(:focus-visible) {
+  box-shadow: none;
+}
+
 .y-btn:active:not(:disabled) {
   transform: scale(0.98);
 }

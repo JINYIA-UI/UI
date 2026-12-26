@@ -200,7 +200,7 @@ onBeforeUnmount(() => {
           <span>JINYIA UI</span>
           <span class="site-footer__sep" aria-hidden="true">·</span>
           <a
-            href="https://github.com/JINYIA-UI/ui/blob/main/LICENSE"
+            href="https://github.com/JINYIA-UI/ui/blob/ui/LICENSE"
             target="_blank"
             rel="noopener noreferrer"
             class="site-footer__license"

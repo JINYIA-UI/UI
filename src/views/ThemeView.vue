@@ -170,7 +170,7 @@ async function copyThemeVariables() {
       </div>
     </section>
 
-    <EditOnGithub href="https://github.com/JINYIA-UI/ui/edit/main/packages/vuepress-theme/template/docs/theme/README.md" />
+    <EditOnGithub href="https://github.com/JINYIA-UI/ui/edit/ui/packages/vuepress-theme/template/docs/theme/README.md" />
   </div>
 </template>
 

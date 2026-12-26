@@ -11,7 +11,7 @@ const DEFAULT_OPTIONS = {
   repo: '',
   repoLabel: 'GitHub',
   docsRepo: '',
-  docsBranch: 'main',
+  docsBranch: 'ui',
   docsDir: 'docs',
   editLink: true,
   editLinkText: 'Edit this page on GitHub',

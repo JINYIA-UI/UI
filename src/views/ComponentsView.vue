@@ -83,7 +83,7 @@ const GROUP_MD_MAP = {
 }
 const editUrl = computed(() => {
   const file = GROUP_MD_MAP[current.value.group?.en] || 'README.md'
-  return `https://github.com/JINYIA-UI/ui/edit/main/packages/vuepress-theme/template/docs/components/${file}`
+  return `https://github.com/JINYIA-UI/ui/edit/ui/packages/vuepress-theme/template/docs/components/${file}`
 })
 
 const currentIndex = computed(() =>

@@ -13,6 +13,8 @@ tags:
 
 `@jinyia-ui/vuepress-theme-jinyia` is a ready-to-use VuePress 2 **documentation theme** built with `@jinyia-ui/ui` (58 components globally registered for Markdown). The same component suite can also be used for **admin dashboards and management pages** by combining `YAdminLayout`, `YStat`, charts (`YLineChart`, `YBarChart`, `YDonutChart`, `YGantt`), and `YTable`.
 
+<YAlert tone="info" compact>Open source in <code>https://github.com/JINYIA-UI/ui</code>: <code>@jinyia-ui/ui</code> source &amp; docs live on the <code>ui</code> branch, and <code>@jinyia-ui/vuepress-theme-jinyia</code> is maintained on the <code>vuepress</code> branch.</YAlert>
+
 ## Previews
 
 <div class="jy-demo-grid">

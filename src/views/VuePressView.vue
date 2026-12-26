@@ -122,8 +122,8 @@ async function copyTextWithToast(text) {
 
 const editUrl = computed(() =>
   locale.value === 'zh'
-    ? 'https://github.com/JINYIA-UI/ui/edit/main/packages/vuepress-theme/template/docs/zh/vuepress/README.md'
-    : 'https://github.com/JINYIA-UI/ui/edit/main/packages/vuepress-theme/template/docs/vuepress/README.md',
+    ? 'https://github.com/JINYIA-UI/ui/edit/ui/packages/vuepress-theme/template/docs/zh/vuepress/README.md'
+    : 'https://github.com/JINYIA-UI/ui/edit/ui/packages/vuepress-theme/template/docs/vuepress/README.md',
 )
 </script>
 
@@ -142,6 +142,14 @@ const editUrl = computed(() =>
           t(
             'Designed as a VuePress 2 Documentation Theme out of the box, and also ready for Admin Dashboard / management pages when paired with YAdminLayout and the 58 built-in components (including Waline / Giscus comments for docs).',
             '定位为即开即用的 VuePress 2 文档主题，同时也可配合 YAdminLayout 与内置 58 个组件直接用于管理员后台管理页面（文档模式支持接入 Waline / Giscus 评论）。',
+          )
+        }}
+      </p>
+      <p class="vp-repo-note">
+        {{
+          t(
+            'Open source in JINYIA-UI/ui: @jinyia-ui/ui source and docs live on the ui branch, and @jinyia-ui/vuepress-theme-jinyia is maintained on the vuepress branch.',
+            '开源于 JINYIA-UI/ui 仓库：@jinyia-ui/ui 源码与文档位于 ui 分支，@jinyia-ui/vuepress-theme-jinyia 主题维护在 vuepress 分支。',
           )
         }}
       </p>
@@ -259,6 +267,11 @@ const editUrl = computed(() =>
   color: var(--text-2);
   font-size: 15px;
   line-height: 1.7;
+}
+
+.vp-head .vp-repo-note {
+  color: var(--text-3);
+  font-size: 13px;
 }
 
 .vp-install {

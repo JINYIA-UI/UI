@@ -13,8 +13,8 @@ const { theme, toggleTheme } = useAppearance()
 const { locale, t } = useLocale()
 const editUrl = computed(() =>
   locale.value === 'zh'
-    ? 'https://github.com/JINYIA-UI/ui/edit/main/packages/vuepress-theme/template/docs/zh/guide/README.md'
-    : 'https://github.com/JINYIA-UI/ui/edit/main/packages/vuepress-theme/template/docs/guide/README.md',
+    ? 'https://github.com/JINYIA-UI/ui/edit/ui/packages/vuepress-theme/template/docs/zh/guide/README.md'
+    : 'https://github.com/JINYIA-UI/ui/edit/ui/packages/vuepress-theme/template/docs/guide/README.md',
 )
 
 const pm = ref('npm')

@@ -1094,13 +1094,11 @@ function removeBentoTag(idx) {
   background: #eef2ff;
   border: 1px solid #d9e1ff;
   border-radius: 18px;
-  box-shadow: 0 18px 44px rgba(0, 60, 171, 0.08);
 }
 
 :root[data-theme="night"] .editor-shell {
   background: #141c2c;
   border-color: #283650;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
 }
 
 .editor-head {

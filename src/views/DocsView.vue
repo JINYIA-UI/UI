@@ -90,58 +90,7 @@ const themeJsCode = `import { useAppearance } from '@jinyia-ui/ui'
 const { theme, toggleTheme } = useAppearance()
 // theme.value is 'paper' (light) or 'night' (dark)`
 
-const vpInstallCmd = `npm create @jinyia-ui/docs my-docs
-# or inside an existing folder
-npx -p @jinyia-ui/vuepress-theme-jinyia jinyia-docs init`
-const vpConfigCode = `// docs/.vuepress/config.js
-import { defineUserConfig } from 'vuepress'
-import { viteBundler } from '@vuepress/bundler-vite'
-import { jinyiaTheme } from '@jinyia-ui/vuepress-theme-jinyia'
-
-export default defineUserConfig({
-  bundler: viteBundler(),
-  title: 'JINYIA UI',
-  head: [
-    ['link', { rel: 'icon', href: '/favicon.png' }],
-    ['link', { rel: 'apple-touch-icon', href: '/favicon.png' }],
-  ],
-  theme: jinyiaTheme({
-    brand: 'JINYIA UI',
-    logo: '/mark.png',
-    repo: 'https://github.com/JINYIA-UI/ui',
-    navbar: [
-      { text: 'Guide', link: '/guide/' },
-      { text: 'Components', link: '/components/' },
-      { text: 'Theme', link: '/theme/' },
-    ],
-    sidebar: {
-      '/guide/': [
-        { text: 'Guide', children: [{ text: 'Start', link: '/guide/' }] },
-      ],
-    },
-    footer: 'MIT Licensed',
-  }),
-})`
-const vpHomeCode = `---
-home: true
-heroImage: /mark.png
-heroAlt: JINYIA UI
-heroBadge: v0.6.2 · 54 Components
-heroText: JINYIA UI
-tagline: "Vue 3 components and docs theme styled with #0052D9."
-installCommand: npm install @jinyia-ui/ui
-actions:
-  - text: Get Started
-    link: /guide/
-  - text: Components
-    link: /components/
-    type: secondary
-features:
-  - title: CSS Variables
-    details: Override tokens directly in CSS with dark mode.
----`
-
-const DOC_SECTIONS = ['doc-install', 'doc-usage', 'doc-toast', 'doc-theme', 'doc-vuepress']
+const DOC_SECTIONS = ['doc-install', 'doc-usage', 'doc-toast', 'doc-theme']
 const activeSection = ref('doc-install')
 let spyRaf = 0
 
@@ -226,15 +175,15 @@ function scrollTo(id) {
         <button type="button" class="guide-link" :class="{ 'is-active': activeSection === 'doc-theme' }" @click="scrollTo('doc-theme')">
           {{ t('Theming & Dark Mode', '主题与深色模式') }}
         </button>
-        <button type="button" class="guide-link" :class="{ 'is-active': activeSection === 'doc-vuepress' }" @click="scrollTo('doc-vuepress')">
-          {{ t('VuePress Theme', 'VuePress 主题') }}
-        </button>
       </div>
 
       <div class="guide-group">
         <p class="guide-group__title">{{ t('Explore', '继续浏览') }}</p>
         <RouterLink to="/components/button" class="guide-link">
-          {{ t('Components (54)', '全部组件 (54)') }}
+          {{ t('Components (58)', '全部组件 (58)') }}
+        </RouterLink>
+        <RouterLink to="/vuepress" class="guide-link">
+          {{ t('VuePress Theme', 'VuePress 主题') }}
         </RouterLink>
         <RouterLink to="/theme" class="guide-link">
           {{ t('Theme Tokens', '颜色与圆角') }}
@@ -367,63 +316,10 @@ function scrollTo(id) {
         </div>
       </section>
 
-      <!-- VuePress Theme -->
-      <section id="doc-vuepress" class="guide-section">
-        <div class="step-head">
-          <span class="step-num">05</span>
-          <h2>{{ t('VuePress Theme', 'VuePress 主题') }}</h2>
-        </div>
-
-        <p class="guide-p">
-          {{
-            t(
-              'Use @jinyia-ui/create-docs (or npx -p @jinyia-ui/vuepress-theme-jinyia jinyia-docs init) to scaffold the JINYIA UI docs site — including mark.png / favicon.png, package.json dev/build scripts, and docs for all 54 components (or pass --minimal).',
-              '运行 @jinyia-ui/create-docs（或 npx -p @jinyia-ui/vuepress-theme-jinyia jinyia-docs init）生成文档站，包含 mark.png / favicon.png、dev/build 脚本与 54 个组件文档；加 --minimal 生成精简版。',
-            )
-          }}
-        </p>
-
-        <div class="card doc-card">
-          <div class="doc-card__bar">
-            <span class="doc-card__label">Quick Scaffold</span>
-            <YButton variant="outline" size="sm" @click="copySnippet(vpInstallCmd)">
-              {{ t('Copy', '复制') }}
-            </YButton>
-          </div>
-          <div class="code-box doc-code">
-            <pre><code v-html="highlightCode(vpInstallCmd)"></code></pre>
-          </div>
-        </div>
-
-        <div class="card doc-card">
-          <div class="doc-card__bar">
-            <span class="doc-card__label">.vuepress/config.js</span>
-            <YButton variant="outline" size="sm" @click="copySnippet(vpConfigCode)">
-              {{ t('Copy', '复制') }}
-            </YButton>
-          </div>
-          <div class="code-box doc-code">
-            <pre><code v-html="highlightCode(vpConfigCode)"></code></pre>
-          </div>
-        </div>
-
-        <div class="card doc-card">
-          <div class="doc-card__bar">
-            <span class="doc-card__label">docs/README.md</span>
-            <YButton variant="outline" size="sm" @click="copySnippet(vpHomeCode)">
-              {{ t('Copy', '复制') }}
-            </YButton>
-          </div>
-          <div class="code-box doc-code">
-            <pre><code v-html="highlightCode(vpHomeCode)"></code></pre>
-          </div>
-        </div>
-      </section>
-
       <div class="guide-next">
         <RouterLink to="/components/button" class="card guide-next__card">
           <span>{{ t('Next step', '下一步') }}</span>
-          <strong>{{ t('Browse all 54 components →', '浏览全部 54 个组件 →') }}</strong>
+          <strong>{{ t('Browse all 58 components →', '浏览全部 58 个组件 →') }}</strong>
         </RouterLink>
       </div>
 
@@ -438,7 +334,6 @@ function scrollTo(id) {
         <li><button type="button" :class="{ 'is-active': activeSection === 'doc-usage' }" @click="scrollTo('doc-usage')">{{ t('Quick Start', '基础用法') }}</button></li>
         <li><button type="button" :class="{ 'is-active': activeSection === 'doc-toast' }" @click="scrollTo('doc-toast')">{{ t('Notifications', '消息提示') }}</button></li>
         <li><button type="button" :class="{ 'is-active': activeSection === 'doc-theme' }" @click="scrollTo('doc-theme')">{{ t('Theming', '主题') }}</button></li>
-        <li><button type="button" :class="{ 'is-active': activeSection === 'doc-vuepress' }" @click="scrollTo('doc-vuepress')">{{ t('VuePress Theme', 'VuePress 主题') }}</button></li>
       </ul>
     </aside>
   </div>

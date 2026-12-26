@@ -12,10 +12,17 @@ const { t, locale } = useLocale()
 const activeTab = ref('config')
 const configTabs = computed(() => [
   { value: 'config', label: 'config.js' },
+  { value: 'home', label: 'docs/README.md' },
   { value: 'waline', label: 'Waline' },
   { value: 'giscus', label: 'Giscus' },
   { value: 'frontmatter', label: 'Frontmatter' },
 ])
+
+const quickScaffoldCode = `npm create @jinyia-ui/docs my-docs
+# or inside an existing folder
+npx -p @jinyia-ui/vuepress-theme-jinyia jinyia-docs init`
+
+const manualInstallCode = `npm install vuepress@next @vuepress/bundler-vite@next vue @jinyia-ui/vuepress-theme-jinyia @jinyia-ui/ui`
 
 const snippets = {
   config: `import { defineUserConfig } from 'vuepress'
@@ -35,6 +42,24 @@ export default defineUserConfig({
     editLink: true,
   }),
 })`,
+  home: `---
+home: true
+heroImage: /mark.png
+heroAlt: JINYIA UI
+heroBadge: v0.6.2 · 58 Components
+heroText: JINYIA UI
+tagline: "Vue 3 UI components and VuePress 2 docs theme."
+installCommand: npm install @jinyia-ui/ui
+actions:
+  - text: Get Started
+    link: /guide/
+  - text: Components
+    link: /components/
+    type: secondary
+features:
+  - title: CSS Variables
+    details: Override tokens directly in CSS with dark mode.
+---`,
   waline: `comment: {
   provider: 'waline',
   serverURL: 'https://your-waline-server.example.com',
@@ -141,6 +166,36 @@ const editUrl = computed(() =>
             <YImage src="/preview-admin.png" :alt="t('Admin dashboard management page preview', '管理员后台管理页面预览')" width="100%" height="auto" fit="cover" previewable />
           </div>
         </YCard>
+      </div>
+    </section>
+
+    <section class="vp-section">
+      <h2>{{ t('Installation & Scaffold', '安装与初始化') }}</h2>
+      <p class="vp-note">
+        {{
+          t(
+            'Use @jinyia-ui/create-docs (or npx -p @jinyia-ui/vuepress-theme-jinyia jinyia-docs init) to generate a complete docs site with mark.png / favicon.png, dev/build scripts, and docs for all 58 components (pass --minimal for a bare starter).',
+            '运行 @jinyia-ui/create-docs（或 npx -p @jinyia-ui/vuepress-theme-jinyia jinyia-docs init）生成完整文档站，包含 mark.png / favicon.png、dev/build 脚本与 58 个组件文档；加 --minimal 生成精简版。',
+          )
+        }}
+      </p>
+      <div class="vp-code">
+        <div class="vp-code__head">
+          <span>{{ t('Quick Scaffold', '快速生成') }}</span>
+          <YButton size="sm" variant="outline" @click="copyTextWithToast(quickScaffoldCode)">
+            {{ t('Copy', '复制') }}
+          </YButton>
+        </div>
+        <pre><code v-html="highlightCode(quickScaffoldCode)"></code></pre>
+      </div>
+      <div class="vp-code">
+        <div class="vp-code__head">
+          <span>{{ t('Manual Install', '手动安装') }}</span>
+          <YButton size="sm" variant="outline" @click="copyTextWithToast(manualInstallCode)">
+            {{ t('Copy', '复制') }}
+          </YButton>
+        </div>
+        <pre><code v-html="highlightCode(manualInstallCode)"></code></pre>
       </div>
     </section>
 
@@ -255,11 +310,31 @@ const editUrl = computed(() =>
   border-radius: var(--radius-md);
 }
 
+.vp-note {
+  margin: 0;
+  max-width: 72ch;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
 .vp-code {
   overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
+}
+
+.vp-code__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  color: var(--text-3);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .vp-code pre {

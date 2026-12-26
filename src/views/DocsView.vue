@@ -120,7 +120,7 @@ const vpHomeCode = `---
 home: true
 heroImage: /mark.png
 heroAlt: JINYIA UI
-heroBadge: v0.6.2 · 43 Components
+heroBadge: v0.6.2 · 45 Components
 heroText: JINYIA UI
 tagline: "Vue 3 components and docs theme styled with #0052D9."
 installCommand: npm install @jinyia-ui/ui
@@ -228,7 +228,7 @@ function scrollTo(id) {
       <div class="guide-group">
         <p class="guide-group__title">{{ t('Explore', '继续浏览') }}</p>
         <RouterLink to="/components/button" class="guide-link">
-          {{ t('Components (43)', '全部组件 (43)') }}
+          {{ t('Components (45)', '全部组件 (45)') }}
         </RouterLink>
         <RouterLink to="/theme" class="guide-link">
           {{ t('Theme Tokens', '颜色与圆角') }}
@@ -380,8 +380,8 @@ function scrollTo(id) {
         <p class="guide-p">
           {{
             t(
-              'Use @jinyia-ui/create-docs (or npx -p @jinyia-ui/vuepress-theme-jinyia jinyia-docs init) to scaffold the JINYIA UI docs site — including mark.png / favicon.png, package.json dev/build scripts, and docs for all 43 components (or pass --minimal).',
-              '运行 @jinyia-ui/create-docs（或 npx -p @jinyia-ui/vuepress-theme-jinyia jinyia-docs init）生成文档站，包含 mark.png / favicon.png、dev/build 脚本与 43 个组件文档；加 --minimal 生成精简版。',
+              'Use @jinyia-ui/create-docs (or npx -p @jinyia-ui/vuepress-theme-jinyia jinyia-docs init) to scaffold the JINYIA UI docs site — including mark.png / favicon.png, package.json dev/build scripts, and docs for all 45 components (or pass --minimal).',
+              '运行 @jinyia-ui/create-docs（或 npx -p @jinyia-ui/vuepress-theme-jinyia jinyia-docs init）生成文档站，包含 mark.png / favicon.png、dev/build 脚本与 45 个组件文档；加 --minimal 生成精简版。',
             )
           }}
         </p>
@@ -426,7 +426,7 @@ function scrollTo(id) {
       <div class="guide-next">
         <RouterLink to="/components/button" class="card guide-next__card">
           <span>{{ t('Next step', '下一步') }}</span>
-          <strong>{{ t('Browse all 43 components →', '浏览全部 43 个组件 →') }}</strong>
+          <strong>{{ t('Browse all 45 components →', '浏览全部 45 个组件 →') }}</strong>
         </RouterLink>
       </div>
     </article>

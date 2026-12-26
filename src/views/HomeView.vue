@@ -3,21 +3,45 @@ import { computed, onBeforeUnmount, reactive, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import {
   YAccordion,
+  YAlert,
   YAvatar,
+  YBackTop,
   YBadge,
+  YBreadcrumb,
   YButton,
   YCheckbox,
+  YCommandPalette,
+  YDatePicker,
+  YDescriptions,
   YDialog,
+  YDivider,
+  YDrawer,
+  YDropdown,
+  YEmpty,
+  YFileDrop,
   YInput,
   YInputNumber,
+  YKbd,
+  YLocaleSwitch,
+  YPagination,
+  YPinInput,
+  YPopover,
   YProgress,
   YRadioGroup,
+  YRate,
   YScrollbar,
   YSelect,
+  YSkeleton,
+  YStat,
+  YSteps,
   YSwitch,
+  YTable,
   YTabs,
   YTag,
   YTextarea,
+  YTimeline,
+  YTooltip,
+  YTree,
 } from '@/components/ui'
 import { allComponents, componentGroups } from '@/data/components'
 import { useAppearance } from '@/composables/useAppearance'
@@ -245,6 +269,100 @@ function scrollToShowcase() {
   const el = document.getElementById('home-showcase')
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
+
+/* Bento wall state */
+const bentoDate = ref('2026-12-26')
+const bentoPin = ref('432')
+const bentoRate = ref(4)
+const bentoFiles = ref([])
+const bentoPage = ref(2)
+const bentoStep = ref(2)
+const bentoDrawerOpen = ref(false)
+const bentoCmdOpen = ref(false)
+const bentoTreeSelected = ref('forms')
+const bentoLocale = ref('en')
+const bentoTags = ref(['Vue 3', 'Tencent Blue', 'MITNC-1.1'])
+const bentoSteps = computed(() => [
+  { title: t('Install', '安装') },
+  { title: t('Configure', '配置') },
+  { title: t('Build', '构建') },
+])
+const bentoTreeNodes = [
+  {
+    id: 'packages',
+    label: 'packages/',
+    children: [
+      { id: 'ui', label: 'ui/', note: '45' },
+      { id: 'forms', label: 'theme/', note: '0.1.3' },
+      { id: 'cli', label: 'create-docs/', note: '0.1.1' },
+    ],
+  },
+  { id: 'docs', label: 'README.md' },
+]
+const bentoTableCols = computed(() => [
+  { key: 'name', label: t('Package', '包名'), mono: true },
+  { key: 'ver', label: t('Version', '版本') },
+])
+const bentoTableRows = [
+  { id: 1, name: '@jinyia-ui/ui', ver: '0.6.2' },
+  { id: 2, name: 'vuepress-theme', ver: '0.1.3' },
+  { id: 3, name: 'create-docs', ver: '0.1.1' },
+]
+const bentoTimeline = computed(() => [
+  { id: 1, title: t('v0.6.2 released', '发布 v0.6.2'), time: 'Dec 26', tone: 'success' },
+  { id: 2, title: t('Added YScrollbar', '新增 YScrollbar'), time: 'Dec 26', tone: 'info' },
+  { id: 3, title: t('Switched to MITNC-1.1', '切换 MITNC-1.1'), time: 'Dec 26', tone: 'neutral' },
+])
+const bentoDesc = computed(() => [
+  { key: 'comp', label: t('Components', '组件数'), value: '45' },
+  { key: 'accent', label: t('Accent', '主色'), value: '#0052D9' },
+  { key: 'vue', label: 'Vue', value: '^3.4.0' },
+  { key: 'lic', label: t('License', '许可'), value: 'MITNC-1.1' },
+])
+const bentoDropdownItems = computed(() => [
+  { key: 'docs', label: t('Open docs', '打开文档') },
+  { key: 'theme', label: t('Explore theme', '查看主题') },
+  { divider: true },
+  { key: 'copy', label: t('Copy install', '复制安装命令') },
+])
+const bentoCmdGroups = computed(() => [
+  {
+    title: t('Navigation', '导航'),
+    items: [
+      { id: 'docs', label: t('Installation guide', '安装指南'), shortcut: 'G' },
+      { id: 'comp', label: t('All 45 components', '全部 45 个组件'), shortcut: 'C' },
+      { id: 'theme', label: t('Theme tokens', '主题变量'), shortcut: 'T' },
+    ],
+  },
+])
+const bentoBreadcrumbs = computed(() => [
+  { label: t('Home', '首页') },
+  { label: t('Components', '组件') },
+  { label: 'Overview' },
+])
+const bentoRadio = ref('monthly')
+const bentoRadioOpts = computed(() => [
+  { value: 'monthly', label: t('Monthly', '按月') },
+  { value: 'yearly', label: t('Yearly', '按年') },
+])
+const bentoAccordion = ref('a1')
+const bentoAccordionItems = computed(() => [
+  { value: 'a1', title: t('CSS variables', 'CSS 变量'), content: t('Override --accent after style.css.', '引入 style.css 后覆盖 --accent。') },
+  { value: 'a2', title: t('Dark mode', '深色模式'), content: t('Set data-theme="night" on html.', '给 html 设置 data-theme="night"。') },
+])
+function onBentoDropdown(item) {
+  if (item.key === 'docs') router.push('/docs')
+  else if (item.key === 'theme') router.push('/theme')
+  else copyInstallCmd()
+}
+function onBentoCmd(item) {
+  if (item.id === 'docs') router.push('/docs')
+  else if (item.id === 'comp') router.push('/components/button')
+  else router.push('/theme')
+}
+function removeBentoTag(idx) {
+  bentoTags.value.splice(idx, 1)
+}
 </script>
 
 <template>
@@ -266,7 +384,7 @@ function scrollToShowcase() {
           </h1>
 
           <div class="hero__actions">
-            <YButton size="lg" @click="router.push('/components/button')">
+            <YButton size="lg" @click="router.push('/docs')">
               {{ t('Get started', '开始使用') }}
             </YButton>
             <YButton variant="outline" size="lg" class="hero__secondary" @click="router.push('/theme')">
@@ -344,100 +462,239 @@ function scrollToShowcase() {
         <span class="showcase__note">{{ t('Interactive examples', '组件示例') }}</span>
       </div>
 
-      <!-- Tab 1: Overview 4-column -->
-      <div v-if="showcaseTab === 'overview'" class="showcase-panel">
-        <div class="showcase-col">
-          <YInput
-            v-model="email"
-            :label="t('Your email', '邮箱')"
-            placeholder="you@example.com"
-            required
-            :hint="t('Account notifications only.', '用于接收账户通知')"
-          />
-          <YInput
-            v-model="searchText"
-            :label="t('Search', '搜索')"
-            :placeholder="t('Search components...', '搜索组件...')"
-            clearable
-          >
-            <template #suffix>
-              <span class="kbd">⌘K</span>
-            </template>
-          </YInput>
-          <div class="switch-line">
-            <span>{{ t('Email alerts', '邮件提醒') }}</span>
-            <YSwitch v-model="emailAlerts" :label="t('Email alerts', '邮件提醒')" />
+      <!-- Tab 1: Nuxt UI style 4-column Bento wall -->
+      <div v-if="showcaseTab === 'overview'" class="bento-wall">
+        <!-- Column 1 -->
+        <div class="bento-col">
+          <div class="bento-card">
+            <YInput
+              v-model="email"
+              :label="t('Your email', '您的电子邮箱')"
+              placeholder="you@example.com"
+              required
+              :hint="t('Account notifications only.', '用于接收账户通知。')"
+            />
+            <YInput
+              v-model="searchText"
+              :label="t('Search', '搜索')"
+              :placeholder="t('Search components...', '搜索组件...')"
+              clearable
+            >
+              <template #suffix><YKbd size="sm">⌘K</YKbd></template>
+            </YInput>
+          </div>
+
+          <div class="bento-card">
+            <YDatePicker v-model="bentoDate" :label="t('Release date', '发布日期')" clearable />
+          </div>
+
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Notifications', '通知') }}</h3>
+              <p>{{ t('Choose which updates you receive.', '选择您希望接收的通知。') }}</p>
+            </div>
+            <div class="switch-line">
+              <span>{{ t('Email alerts', '交易提醒') }}</span>
+              <YSwitch v-model="emailAlerts" :label="t('Email alerts', '交易提醒')" />
+            </div>
+            <div class="switch-line">
+              <span>{{ t('Security alerts', '安全警报') }}</span>
+              <YSwitch v-model="prefs.security" :label="t('Security alerts', '安全警报')" />
+            </div>
+            <div class="switch-line">
+              <span>{{ t('Weekly digest', '每周摘要') }}</span>
+              <YSwitch v-model="prefs.weekly" :label="t('Weekly digest', '每周摘要')" />
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Recent activity', '最近动态') }}</h3>
+            </div>
+            <YTimeline :items="bentoTimeline" />
+          </div>
+
+          <div class="bento-card">
+            <div class="bento-row">
+              <YTag v-for="(tag, idx) in bentoTags" :key="tag" tone="info" closable @close="removeBentoTag(idx)">{{ tag }}</YTag>
+              <YButton v-if="bentoTags.length < 3" variant="outline" size="sm" @click="bentoTags = ['Vue 3', 'Tencent Blue', 'MITNC-1.1']">{{ t('Reset', '重置') }}</YButton>
+            </div>
           </div>
         </div>
 
-        <div class="showcase-col">
-          <div class="col-head">
-            <h3>{{ t('Transfer funds', '资金划转') }}</h3>
-            <p>{{ t('Internal account transfer.', '账户间转账') }}</p>
+        <!-- Column 2 -->
+        <div class="bento-col">
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Transfer funds', '资金划转') }}</h3>
+              <p>{{ t('Internal account transfer.', '账户间转账。') }}</p>
+            </div>
+            <YInputNumber
+              v-model="amount"
+              :label="t('Amount', '金额')"
+              prefix="$"
+              :min="100"
+              :max="2500"
+              :step="100"
+              :precision="2"
+            />
+            <YSelect v-model="account" :label="t('From', '转出账户')" :options="accountOptions" />
+            <YProgress v-model:value="transferProgress" :label="t('Daily limit', '今日额度')" />
+            <YButton
+              block
+              @click="pushToast({ title: t('Transfer queued', '已提交划转'), message: formatMoney(amount), tone: 'info', duration: 2200 })"
+            >
+              {{ t('Confirm transfer', '确认划转') }}
+            </YButton>
           </div>
 
-          <YInputNumber
-            v-model="amount"
-            :label="t('Amount', '金额')"
-            prefix="$"
-            :min="100"
-            :max="2500"
-            :step="100"
-            :precision="2"
-          />
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Verify account', '验证账户') }}</h3>
+              <p>{{ t('Enter the 6-digit code.', '输入 6 位验证码。') }}</p>
+            </div>
+            <YPinInput v-model="bentoPin" :length="6" />
+          </div>
 
-          <YSelect v-model="account" :label="t('From', '转出账户')" :options="accountOptions" />
-          <YProgress v-model:value="transferProgress" :label="t('Daily limit', '今日额度')" />
-          <YButton
-            variant="outline"
-            block
-            class="col-bottom-btn"
-            @click="pushToast({ title: t('Transfer queued', '已提交划转'), message: formatMoney(amount), tone: 'info', duration: 2200 })"
-          >
-            {{ t('Continue', '继续') }}
-          </YButton>
+          <div class="bento-card">
+            <YStat :label="t('Monthly revenue', '本月收入')" value="$48,200" delta="+12.5%" delta-tone="up" :note="t('Target 76% reached', '已完成目标 76%')" />
+            <YProgress :value="76" :show-value="false" />
+          </div>
+
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Workspace files', '仓库目录') }}</h3>
+            </div>
+            <YTree v-model="bentoTreeSelected" :nodes="bentoTreeNodes" :default-expanded-ids="['packages']" />
+          </div>
+
+          <div class="bento-card">
+            <YEmpty :title="t('No drafts', '暂无草稿')" :description="t('Create a page to get started.', '新建页面后会显示在这里。')" compact>
+              <template #action>
+                <YButton size="sm" @click="router.push('/docs')">{{ t('Get started', '开始使用') }}</YButton>
+              </template>
+            </YEmpty>
+          </div>
         </div>
 
-        <div class="showcase-col">
-          <div class="col-head">
-            <h3>{{ t('Report an issue', '提交问题') }}</h3>
-            <p>{{ t('Submit a bug report.', '反馈使用中遇到的问题') }}</p>
+        <!-- Column 3 -->
+        <div class="bento-col">
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Report an issue', '报告错误') }}</h3>
+              <p>{{ t('Submit a bug report.', '反馈使用中遇到的问题。') }}</p>
+            </div>
+            <YInput v-model="bugTitle" :label="t('Title', '标题')" :placeholder="t('Short summary', '简要描述问题')" />
+            <div class="two-col">
+              <YSelect v-model="severity" :label="t('Severity', '严重程度')" size="sm" :options="severityOptions" />
+              <YSelect v-model="targetComp" :label="t('Component', '组件')" size="sm" :options="targetCompOptions" />
+            </div>
+            <YTextarea v-model="blockNote" :label="t('Steps', '重现步骤')" :rows="2" :placeholder="t('1. Open page...', '1. 打开页面...')" />
+            <YCheckbox v-model="attachLog" :label="t('Include browser info', '附上浏览器信息')" />
+            <YButton block @click="submitBug">{{ t('Submit issue', '提交错误') }}</YButton>
           </div>
 
-          <YInput
-            v-model="bugTitle"
-            :label="t('Title', '标题')"
-            :placeholder="t('Short summary of the bug', '简要描述问题')"
-          />
-
-          <div class="two-col">
-            <YSelect v-model="severity" :label="t('Severity', '优先级')" size="sm" :options="severityOptions" />
-            <YSelect v-model="targetComp" :label="t('Component', '组件')" size="sm" :options="targetCompOptions" />
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Shortcuts', '快捷键') }}</h3>
+            </div>
+            <div class="bento-shortcut"><span>{{ t('Search', '搜索') }}</span><YKbd size="sm">Ctrl K</YKbd></div>
+            <div class="bento-shortcut"><span>{{ t('Command palette', '命令面板') }}</span><YKbd size="sm">⌘ K</YKbd></div>
+            <div class="bento-shortcut"><span>{{ t('Close dialog', '关闭弹窗') }}</span><YKbd size="sm">Esc</YKbd></div>
+            <YButton variant="outline" size="sm" block @click="bentoCmdOpen = true">{{ t('Open Command Palette', '打开命令面板') }}</YButton>
           </div>
 
-          <YCheckbox v-model="attachLog" :label="t('Include browser info', '附上浏览器信息')" />
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Packages', '仓库包') }}</h3>
+            </div>
+            <YTable :columns="bentoTableCols" :rows="bentoTableRows" compact striped />
+          </div>
 
-          <YButton block class="col-bottom-btn" @click="submitBug">{{ t('Send report', '提交') }}</YButton>
+          <div class="bento-card">
+            <YDescriptions :title="t('Library info', '包信息')" :items="bentoDesc" :columns="2" bordered />
+          </div>
+
+          <div class="bento-card">
+            <YBreadcrumb :items="bentoBreadcrumbs" />
+            <YDivider dashed />
+            <YPagination v-model="bentoPage" :total="60" :page-size="10" />
+          </div>
         </div>
 
-        <div class="showcase-col showcase-col--center">
-          <YProgress variant="ring" :value="76" :sublabel="t('Ready', '已完成')" :size="96" />
-
-          <div class="col-head col-head--center">
-            <h3>{{ t('Sprint snapshot', '本周进度') }}</h3>
-            <p>{{ t('Range switcher and modal.', '周期切换与弹窗') }}</p>
+        <!-- Column 4 -->
+        <div class="bento-col">
+          <div class="bento-card bento-card--center">
+            <YProgress variant="ring" :value="76" :sublabel="t('Ready', '已完成')" :size="96" />
+            <div class="col-head col-head--center">
+              <h3>{{ t('Release progress', '发布进度') }}</h3>
+              <p>{{ t('Interactive range switcher.', '周期切换与操作菜单。') }}</p>
+            </div>
+            <YTabs v-model="planRange" :items="planRangeItems" :label="t('Range', '周期')" />
+            <div class="bento-row">
+              <YBadge tone="info">{{ t('Active', '进行中') }}</YBadge>
+              <YBadge tone="success">{{ t('Shipped', '已发布') }}</YBadge>
+            </div>
+            <div class="bento-row" style="width: 100%;">
+              <YButton variant="paper" style="flex: 1;" @click="dialogOpen = true">{{ t('Dialog', '弹窗') }}</YButton>
+              <YButton variant="outline" style="flex: 1;" @click="bentoDrawerOpen = true">{{ t('Drawer', '抽屉') }}</YButton>
+            </div>
           </div>
 
-          <YTabs v-model="planRange" :items="planRangeItems" :label="t('Range', '周期')" />
-
-          <div class="badge-row">
-            <YBadge tone="info">{{ t('Active', '进行中') }}</YBadge>
-            <YBadge tone="success">{{ t('Shipped', '已发布') }}</YBadge>
+          <div class="bento-card">
+            <div class="bento-row" style="justify-content: space-between;">
+              <strong style="font-size: 14px; color: var(--text);">{{ t('Team & rating', '团队与评分') }}</strong>
+              <YLocaleSwitch v-model="bentoLocale" size="sm" />
+            </div>
+            <div class="bento-row">
+              <YAvatar name="Alex Chen" size="sm" />
+              <YAvatar name="Nina Wu" size="sm" />
+              <YAvatar name="Lin Wei" size="sm" />
+              <YAvatar name="Jinyia UI" size="sm" shape="rounded" />
+              <span class="bento-note">+12</span>
+            </div>
+            <YRate v-model="bentoRate" :texts="['1', '2', '3', '4', '5']" />
           </div>
 
-          <YButton variant="paper" block @click="dialogOpen = true">
-            {{ t('Open dialog', '打开弹窗') }}
-          </YButton>
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Setup steps', '接入步骤') }}</h3>
+            </div>
+            <YSteps v-model:current="bentoStep" :items="bentoSteps" clickable />
+            <YAlert tone="info" compact>{{ t('Supports global or on-demand imports.', '支持全量注册和按需引入。') }}</YAlert>
+          </div>
+
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Quick overlays', '浮层与反馈') }}</h3>
+            </div>
+            <div class="bento-row">
+              <YPopover :title="t('Quick tip', '说明')" placement="top">
+                <YButton variant="outline" size="sm">Popover</YButton>
+                <template #content><p style="margin: 0; font-size: 13px; color: var(--text-2);">{{ t('Auto-flips near viewport edges.', '靠近视口边缘自动翻转。') }}</p></template>
+              </YPopover>
+              <YDropdown :items="bentoDropdownItems" @select="onBentoDropdown">
+                <YButton variant="outline" size="sm">Dropdown</YButton>
+              </YDropdown>
+              <YTooltip :text="t('Hover tooltip', '悬停提示')" placement="top">
+                <YButton variant="paper" size="sm">Tooltip</YButton>
+              </YTooltip>
+            </div>
+            <YRadioGroup v-model="bentoRadio" :options="bentoRadioOpts" direction="horizontal" />
+          </div>
+
+          <div class="bento-card">
+            <YFileDrop v-model="bentoFiles" :label="t('Drop files', '拖入文件')" :max-size="5" />
+          </div>
+
+          <div class="bento-card">
+            <YAccordion v-model="bentoAccordion" :items="bentoAccordionItems" />
+            <YSkeleton :lines="2" />
+            <div class="bento-row" style="justify-content: space-between;">
+              <YBackTop contained label="Top" />
+              <RouterLink to="/components/button" class="index-more">{{ t('All 45 components →', '全部 45 个组件 →') }}</RouterLink>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -599,6 +856,15 @@ function scrollToShowcase() {
         <YButton @click="dialogOpen = false">{{ t('Got it', '知道了') }}</YButton>
       </template>
     </YDialog>
+
+    <YDrawer v-model="bentoDrawerOpen" :title="t('Preview drawer', '抽屉预览')" side="right" size="sm">
+      <p class="dialog-copy">{{ t('Slide-over drawer for details, filters, or mobile navigation.', '侧边抽屉可用于详情、筛选面板或移动端导航。') }}</p>
+      <template #footer>
+        <YButton size="sm" @click="bentoDrawerOpen = false">{{ t('Close', '关闭') }}</YButton>
+      </template>
+    </YDrawer>
+
+    <YCommandPalette v-model="bentoCmdOpen" :groups="bentoCmdGroups" :shortcut="false" @select="onBentoCmd" />
   </div>
 </template>
 
@@ -641,6 +907,76 @@ function scrollToShowcase() {
 
 .showcase {
   scroll-margin-top: calc(var(--header-h, 64px) + 12px);
+}
+
+/* ---------- Nuxt UI-style 4-column Bento Wall ---------- */
+.bento-wall {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.bento-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.bento-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  min-width: 0;
+}
+
+.bento-card--center {
+  align-items: center;
+  text-align: center;
+}
+
+.bento-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.bento-note {
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bento-shortcut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  color: var(--text-2);
+  font-size: 13px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.bento-shortcut:last-of-type {
+  border-bottom: 0;
+}
+
+@media (max-width: 1199px) {
+  .bento-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .bento-wall {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .hero__grid {

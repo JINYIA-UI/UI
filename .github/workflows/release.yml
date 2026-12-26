@@ -31,8 +31,27 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             TAG="$INPUT_TAG"
             git tag -f "$TAG"
-            git push origin "$TAG"
+            git push -f origin "$TAG"
           else
             TAG="${GITHUB_REF_NAME}"
           fi
-          gh release create "$TAG" --title "$TAG" --generate-notes
+
+          cat <<'EOF' > /tmp/release-notes.md
+          ### Components (58)
+
+          - **Elements (7)**: `YButton`, `YTabs`, `YBadge`, `YTag`, `YAvatar`, `YDivider`, `YKbd`
+          - **Forms (15)**: `YInput`, `YTextarea`, `YInputNumber`, `YPinInput`, `YRate`, `YFileDrop`, `YSelect`, `YSwitch`, `YCheckbox`, `YRadioGroup`, `YDatePicker`, `YColorPicker`, `YTimePicker`, `YSlider`, `YTagInput`
+          - **Data Display (19)**: `YProgress`, `YAlert`, `YCard`, `YAccordion`, `YStat`, `YTable`, `YDescriptions`, `YTimeline`, `YSkeleton`, `YEmpty`, `YTree`, `YCarousel`, `YCodeBlock`, `YImage`, `YResult`, `YLineChart`, `YBarChart`, `YGantt`, `YDonutChart`
+          - **Navigation (5)**: `YBreadcrumb`, `YPagination`, `YSteps`, `YBackTop`, `YLocaleSwitch`
+          - **Overlays (8)**: `YDialog`, `YDrawer`, `YPopover`, `YDropdown`, `YTooltip`, `YToastHost`, `YCommandPalette`, `YContextMenu`
+          - **Layouts (4)**: `YAppShell`, `YDocsLayout`, `YAdminLayout`, `YScrollbar`
+
+          ### Notes
+
+          - Install via `npm install @jinyia-ui/ui`
+          - Source-only GitHub release (zip / tar.gz)
+          - License: MIT
+          EOF
+
+          sed -i 's/^          //' /tmp/release-notes.md
+          gh release create "$TAG" --title "$TAG" --notes-file /tmp/release-notes.md

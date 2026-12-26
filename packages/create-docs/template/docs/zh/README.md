@@ -2,9 +2,9 @@
 home: true
 heroImage: /mark.png
 heroAlt: JINYIA UI
-heroBadge: v0.6.2 · 44 Components
+heroBadge: v0.6.2 · 54 Components
 heroText: JINYIA UI
-tagline: "Vue 3 组件库与 VuePress 2 文档主题，默认主色 #0052D9。"
+tagline: "Vue 3 组件库与 VuePress 2 文档主题。"
 installCommand: npm install @jinyia-ui/ui
 heroCodeTitle: main.js
 heroCode: |
@@ -21,16 +21,17 @@ actions:
     link: /components/
     type: secondary
 features:
-  - title: 44 个 Vue 3 组件
-    details: 包含表单、日期选择、树形列表、命令面板、语言切换、弹窗与布局。
+  - title: 54 个 Vue 3 组件
+    details: 包含日期/时间/颜色选择、滑块、标签输入、可排序勾选表格、树形列表、轮播、代码块、结果页、滚动条、右键菜单与命令面板。
   - title: CSS 变量主题
-    details: "浅色主色 #0052D9，深色主色 #4582e6，直接覆盖变量即可修改配色。"
+    details: 直接覆盖间距、圆角、背景与主色等 CSS 变量，内置深色模式。
   - title: VuePress 2 主题
-    details: 内置站点 Logo、下拉语言切换、侧栏筛选、目录高亮与 Markdown 演示。
+    details: 内置站点 Logo、下拉语言切换、阅读进度条、GitHub 链接、侧栏筛选、目录高亮与 Markdown 演示。
 ---
 
 <script setup>
 import { ref } from 'vue'
+import { pushToast } from '@jinyia-ui/ui'
 
 const activeTab = ref('form')
 const tabItems = [
@@ -40,11 +41,63 @@ const tabItems = [
 const projectName = ref('jinyia-docs')
 const enabled = ref(true)
 const progress = ref(68)
+const releaseDate = ref('2026-12-26')
+const releaseTime = ref('14:30')
+const accentColor = ref('#0052d9')
+const sliderVal = ref(42)
+const tags = ref(['Vue 3', 'VuePress'])
+const selectedRows = ref([1])
+const tableCols = [
+  { key: 'name', label: '组件名', mono: true, sortable: true },
+  { key: 'group', label: '分类', sortable: true },
+  { key: 'status', label: '状态' },
+]
+const tableRows = [
+  { id: 1, name: 'YDatePicker', group: '表单', status: '稳定' },
+  { id: 2, name: 'YTable', group: '数据', status: '稳定' },
+  { id: 3, name: 'YContextMenu', group: '浮层', status: '稳定' },
+]
+const selectedNode = ref('forms')
+const treeNodes = [
+  {
+    id: 'docs',
+    label: 'docs/',
+    children: [
+      { id: 'guide', label: 'guide/README.md' },
+      { id: 'forms', label: 'components/forms.md', note: '15' },
+    ],
+  },
+  { id: 'theme', label: 'theme/README.md' },
+]
+const slideIndex = ref(0)
+const slides = [
+  { badge: '01', title: '54 个组件', description: '覆盖 6 大常用分类。' },
+  { badge: '02', title: 'SSR 友好', description: '弹窗 Teleports 与 useId() 已做保护。' },
+]
+const snippet = `import { YDatePicker, YTable } from '@jinyia-ui/ui'\nimport '@jinyia-ui/ui/style.css'`
+const menuItems = [
+  { key: 'open', label: '打开文档', note: 'G' },
+  { key: 'copy', label: '复制安装命令' },
+]
+const cmdOpen = ref(false)
+const cmdGroups = [
+  {
+    title: '导航',
+    items: [
+      { id: 'guide', label: '安装与上手', shortcut: 'G' },
+      { id: 'components', label: '全部 54 个组件', shortcut: 'C' },
+      { id: 'theme', label: '主题变量', shortcut: 'T' },
+    ],
+  },
+]
+function onMenuSelect(item) {
+  pushToast({ title: item.label, tone: 'info', duration: 2000 })
+}
 </script>
 
 ## 组件预览
 
-<div class="jy-demo-grid">
+<div class="jy-demo-grid--preview">
 <YCard title="按钮与标签" subtitle="YButton / YBadge" padding="md">
 <div class="jy-demo-stack">
 <div class="jy-demo-row">
@@ -72,9 +125,58 @@ const progress = ref(68)
 </div>
 </div>
 </YCard>
+<YCard title="选择器" subtitle="YDatePicker / YTimePicker / YColorPicker" padding="md">
+<div class="jy-demo-stack">
+<YDatePicker v-model="releaseDate" label="发布日期" size="sm" clearable />
+<YTimePicker v-model="releaseTime" label="发布时间" clearable />
+<YColorPicker v-model="accentColor" label="主题色" size="sm" />
+</div>
+</YCard>
+<YCard title="滑块与标签" subtitle="YSlider / YTagInput" padding="md">
+<div class="jy-demo-stack">
+<YSlider v-model="sliderVal" :min="0" :max="100" label="阈值" />
+<YTagInput v-model="tags" label="关键词" :max="6" />
+</div>
+</YCard>
+<YCard title="表格" subtitle="YTable（支持排序与勾选）" padding="md">
+<div class="jy-demo-stack">
+<YTable v-model:selected-keys="selectedRows" :columns="tableCols" :rows="tableRows" selectable compact striped />
+<p class="jy-demo-note">已选行数：{{ selectedRows.length }}</p>
+</div>
+</YCard>
+<YCard title="树形与轮播" subtitle="YTree / YCarousel" padding="md">
+<div class="jy-demo-stack">
+<YTree v-model="selectedNode" :nodes="treeNodes" :default-expanded-ids="['docs']" />
+<YCarousel v-model="slideIndex" :items="slides" height="170px" />
+</div>
+</YCard>
+<YCard title="代码块与结果" subtitle="YCodeBlock / YResult" padding="md">
+<div class="jy-demo-stack">
+<YCodeBlock filename="demo.js" :code="snippet" show-line-numbers />
+<YResult tone="success" title="构建成功" description="全部 13 个页面已完成渲染。" />
+</div>
+</YCard>
+<YCard title="滚动条与浮层" subtitle="YScrollbar / YContextMenu / YCommandPalette" padding="md">
+<div class="jy-demo-stack">
+<YScrollbar height="120px" always>
+<div style="padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;">
+<p class="jy-demo-note">第 1 行：支持拖动滑块或点击轨道跳转。</p>
+<p class="jy-demo-note">第 2 行：顶栏下方已挂载页面阅读进度条。</p>
+<p class="jy-demo-note">第 3 行：示例内容用于触发滚动高度。</p>
+<p class="jy-demo-note">第 4 行：示例内容用于触发滚动高度。</p>
+<p class="jy-demo-note">第 5 行：示例内容用于触发滚动高度。</p>
+</div>
+</YScrollbar>
+<YContextMenu :items="menuItems" @select="onMenuSelect">
+<div style="padding: 12px; text-align: center; border: 1px dashed var(--border-strong); border-radius: 10px; color: var(--text-2); font-size: 12.5px;">在此区域点击鼠标右键</div>
+</YContextMenu>
+<YButton variant="outline" size="sm" @click="cmdOpen = true">打开命令面板</YButton>
+<YCommandPalette v-model="cmdOpen" :groups="cmdGroups" :shortcut="false" />
+</div>
+</YCard>
 <YCard title="快速导航" subtitle="中英双语模板" padding="md">
 <div class="jy-demo-stack">
-<p class="jy-demo-note">默认打开英文首页（/），右上角下拉框可切换到简体中文（/zh/）。加 --minimal 可生成精简版。</p>
+<p class="jy-demo-note">默认打开英文首页（/），右上角下拉框可切换到简体中文（/zh/），包含 54 个组件文档。加 --minimal 可生成精简版。</p>
 <div class="jy-demo-row">
 <YBadge tone="neutral" size="sm">docs/.vuepress/public/mark.png</YBadge>
 <YBadge tone="neutral" size="sm">docs/.vuepress/dist</YBadge>

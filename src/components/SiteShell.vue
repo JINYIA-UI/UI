@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
-import { YDialog, YEmpty, YInput, YLocaleSwitch } from '@/components/ui'
+import { YBackTop, YDialog, YEmpty, YInput, YLocaleSwitch } from '@/components/ui'
 import { useAppearance } from '@/composables/useAppearance'
 import { useLocale } from '@/composables/useLocale'
 import { allComponents } from '@/data/components'
@@ -245,6 +245,8 @@ onBeforeUnmount(() => {
         />
       </div>
     </YDialog>
+
+    <YBackTop :label="t('Top', '顶部')" />
   </div>
 </template>
 

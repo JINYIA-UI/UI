@@ -98,6 +98,7 @@ onBeforeUnmount(() => {
     <div
       ref="trackRef"
       class="y-slider__track"
+      :class="{ 'is-dragging': dragging }"
       role="slider"
       :tabindex="disabled ? -1 : 0"
       :aria-valuemin="min"
@@ -108,10 +109,9 @@ onBeforeUnmount(() => {
       @pointerdown="onPointerDown"
       @keydown="onKeydown"
     >
-      <div class="y-slider__rail">
-        <div class="y-slider__fill" :style="{ width: `${pct}%` }"></div>
-      </div>
-      <div class="y-slider__thumb" :class="{ 'is-dragging': dragging }" :style="{ left: `${pct}%` }"></div>
+      <span class="y-slider__fill" :style="{ width: `${pct}%` }">
+        <span class="y-slider__thumb" aria-hidden="true"></span>
+      </span>
     </div>
   </div>
 </template>
@@ -151,48 +151,47 @@ onBeforeUnmount(() => {
 
 .y-slider__track {
   position: relative;
-  display: flex;
-  align-items: center;
-  height: 22px;
-  cursor: pointer;
+  width: 100%;
+  height: 28px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-radius: var(--radius-pill, 999px);
+  user-select: none;
   touch-action: none;
-  outline: none;
+  cursor: pointer;
+}
+
+.y-slider__track.is-dragging {
+  cursor: grabbing;
+}
+
+.y-slider__track:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .y-slider.is-disabled .y-slider__track {
   cursor: not-allowed;
 }
 
-.y-slider__rail {
-  position: relative;
-  width: 100%;
-  height: 6px;
-  overflow: hidden;
-  background: var(--surface-2);
-  border-radius: 999px;
-}
-
 .y-slider__fill {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
   height: 100%;
+  min-width: 28px;
+  padding: 4px;
   background: var(--accent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
 }
 
 .y-slider__thumb {
-  position: absolute;
-  top: 50%;
-  width: 16px;
-  height: 16px;
-  background: var(--surface);
-  border: 2px solid var(--accent);
-  border-radius: 999px;
-  transform: translate(-50%, -50%);
-  transition: transform 120ms var(--ease-out);
-}
-
-.y-slider__thumb.is-dragging,
-.y-slider__track:focus-visible .y-slider__thumb {
-  transform: translate(-50%, -50%) scale(1.15);
-  box-shadow: 0 0 0 4px var(--accent-soft);
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.14);
 }
 </style>

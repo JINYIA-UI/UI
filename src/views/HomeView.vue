@@ -9,8 +9,12 @@ import {
   YBadge,
   YBreadcrumb,
   YButton,
+  YCarousel,
   YCheckbox,
+  YCodeBlock,
+  YColorPicker,
   YCommandPalette,
+  YContextMenu,
   YDatePicker,
   YDescriptions,
   YDialog,
@@ -19,6 +23,7 @@ import {
   YDropdown,
   YEmpty,
   YFileDrop,
+  YImage,
   YInput,
   YInputNumber,
   YKbd,
@@ -29,16 +34,20 @@ import {
   YProgress,
   YRadioGroup,
   YRate,
+  YResult,
   YScrollbar,
   YSelect,
   YSkeleton,
+  YSlider,
   YStat,
   YSteps,
   YSwitch,
   YTable,
   YTabs,
   YTag,
+  YTagInput,
   YTextarea,
+  YTimePicker,
   YTimeline,
   YTooltip,
   YTree,
@@ -272,6 +281,17 @@ function scrollToShowcase() {
 
 /* Bento wall state */
 const bentoDate = ref('2026-12-26')
+const bentoTime = ref('14:30')
+const bentoColor = ref('#0052d9')
+const bentoSlider = ref(42)
+const bentoTagInput = ref(['Vue 3', 'UI'])
+const bentoSlide = ref(0)
+const bentoSlides = computed(() => [
+  { badge: '01', title: t('54 Components', '54 个组件'), description: t('Vue 3 apps & docs.', '覆盖业务与文档场景。') },
+  { badge: '02', title: t('CSS Variables', 'CSS 变量'), description: t('Light & dark themes.', '支持浅色与深色模式。') },
+])
+const bentoSelectedRows = ref([1])
+const bentoSnippet = `import { createApp } from 'vue'\nimport JinyiaUI from '@jinyia-ui/ui'\nimport '@jinyia-ui/ui/style.css'\n\ncreateApp(App).use(JinyiaUI).mount('#app')`
 const bentoPin = ref('432')
 const bentoRate = ref(4)
 const bentoFiles = ref([])
@@ -292,7 +312,7 @@ const bentoTreeNodes = [
     id: 'packages',
     label: 'packages/',
     children: [
-      { id: 'ui', label: 'ui/', note: '45' },
+      { id: 'ui', label: 'ui/', note: '54' },
       { id: 'forms', label: 'theme/', note: '0.1.3' },
       { id: 'cli', label: 'create-docs/', note: '0.1.1' },
     ],
@@ -300,8 +320,8 @@ const bentoTreeNodes = [
   { id: 'docs', label: 'README.md' },
 ]
 const bentoTableCols = computed(() => [
-  { key: 'name', label: t('Package', '包名'), mono: true },
-  { key: 'ver', label: t('Version', '版本') },
+  { key: 'name', label: t('Package', '包名'), mono: true, sortable: true },
+  { key: 'ver', label: t('Version', '版本'), sortable: true },
 ])
 const bentoTableRows = [
   { id: 1, name: '@jinyia-ui/ui', ver: '0.6.2' },
@@ -314,7 +334,7 @@ const bentoTimeline = computed(() => [
   { id: 3, title: t('MIT License', 'MIT 开源协议'), time: 'Dec 26', tone: 'neutral' },
 ])
 const bentoDesc = computed(() => [
-  { key: 'comp', label: t('Components', '组件数'), value: '45' },
+  { key: 'comp', label: t('Components', '组件数'), value: '54' },
   { key: 'accent', label: t('Accent', '主色'), value: '#0052D9' },
   { key: 'vue', label: 'Vue', value: '^3.4.0' },
   { key: 'lic', label: t('License', '许可'), value: 'MIT' },
@@ -330,7 +350,7 @@ const bentoCmdGroups = computed(() => [
     title: t('Navigation', '导航'),
     items: [
       { id: 'docs', label: t('Installation guide', '安装指南'), shortcut: 'G' },
-      { id: 'comp', label: t('All 45 components', '全部 45 个组件'), shortcut: 'C' },
+      { id: 'comp', label: t('All 54 components', '全部 54 个组件'), shortcut: 'C' },
       { id: 'theme', label: t('Theme tokens', '主题变量'), shortcut: 'T' },
     ],
   },
@@ -462,12 +482,10 @@ function removeBentoTag(idx) {
         <span class="showcase__note">{{ t('Interactive examples', '组件示例') }}</span>
       </div>
 
-      <!-- Tab 1: Nuxt UI style 4-column Bento wall -->
+      <!-- Tab 1: Adaptive Bento card grid -->
       <div v-if="showcaseTab === 'overview'" class="bento-wall">
-        <!-- Column 1 -->
-        <div class="bento-col">
-          <div class="bento-card">
-            <YInput
+        <div class="bento-card">
+          <YInput
               v-model="email"
               :label="t('Your email', '您的电子邮箱')"
               placeholder="you@example.com"
@@ -485,7 +503,23 @@ function removeBentoTag(idx) {
           </div>
 
           <div class="bento-card">
-            <YDatePicker v-model="bentoDate" :label="t('Release date', '发布日期')" clearable />
+            <YDatePicker v-model="bentoDate" :label="t('Release date', '发布日期')" :locale="locale" clearable />
+          </div>
+
+          <div class="bento-card">
+            <YTimePicker v-model="bentoTime" :label="t('Release time', '发布时间')" clearable />
+          </div>
+
+          <div class="bento-card">
+            <YColorPicker v-model="bentoColor" :label="t('Accent color', '主题色')" size="sm" />
+          </div>
+
+          <div class="bento-card">
+            <YSlider v-model="bentoSlider" :min="0" :max="100" :label="t('Threshold', '阈值')" />
+          </div>
+
+          <div class="bento-card">
+            <YTagInput v-model="bentoTagInput" :label="t('Keywords', '关键词')" :max="6" />
           </div>
 
           <div class="bento-card">
@@ -515,15 +549,30 @@ function removeBentoTag(idx) {
           </div>
 
           <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Tags', '标签') }}</h3>
+            </div>
             <div class="bento-row">
               <YTag v-for="(tag, idx) in bentoTags" :key="tag" tone="info" closable @close="removeBentoTag(idx)">{{ tag }}</YTag>
               <YButton v-if="bentoTags.length < 3" variant="outline" size="sm" @click="bentoTags = ['Vue 3', 'CSS Vars', 'MIT']">{{ t('Reset', '重置') }}</YButton>
             </div>
           </div>
-        </div>
 
-        <!-- Column 2 -->
-        <div class="bento-col">
+          <div class="bento-card bento-card--center">
+            <div class="col-head col-head--center">
+              <h3>{{ t('Image preview', '图片预览') }}</h3>
+            </div>
+            <YImage src="/mark.png" alt="JINYIA UI" width="64px" height="64px" fit="contain" previewable />
+          </div>
+
+          <div class="bento-card bento-card--center">
+            <YResult
+              tone="success"
+              :title="t('Ready to ship', '构建通过')"
+              :description="t('All 54 components verified.', '54 个组件已通过校验。')"
+            />
+          </div>
+
           <div class="bento-card">
             <div class="col-head">
               <h3>{{ t('Transfer funds', '资金划转') }}</h3>
@@ -558,7 +607,6 @@ function removeBentoTag(idx) {
 
           <div class="bento-card">
             <YStat :label="t('Monthly revenue', '本月收入')" value="$48,200" delta="+12.5%" delta-tone="up" :note="t('Target 76% reached', '已完成目标 76%')" />
-            <YProgress :value="76" :show-value="false" />
           </div>
 
           <div class="bento-card">
@@ -569,16 +617,41 @@ function removeBentoTag(idx) {
           </div>
 
           <div class="bento-card">
+            <YCarousel v-model="bentoSlide" :items="bentoSlides" height="196px" />
+          </div>
+
+          <div class="bento-card">
             <YEmpty :title="t('No drafts', '暂无草稿')" :description="t('Create a page to get started.', '新建页面后会显示在这里。')" compact>
               <template #action>
                 <YButton size="sm" @click="router.push('/docs')">{{ t('Get started', '开始使用') }}</YButton>
               </template>
             </YEmpty>
           </div>
-        </div>
 
-        <!-- Column 3 -->
-        <div class="bento-col">
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Badges', '状态徽章') }}</h3>
+            </div>
+            <div class="bento-row">
+              <YBadge tone="info">{{ t('Active', '进行中') }}</YBadge>
+              <YBadge tone="success">{{ t('Shipped', '已发布') }}</YBadge>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Range tabs', '切换标签') }}</h3>
+            </div>
+            <YTabs v-model="planRange" :items="planRangeItems" :label="t('Range', '周期')" />
+          </div>
+
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Notice', '提示信息') }}</h3>
+            </div>
+            <YAlert tone="info" compact>{{ t('Supports global or on-demand imports.', '支持全量注册和按需引入。') }}</YAlert>
+          </div>
+
           <div class="bento-card">
             <div class="col-head">
               <h3>{{ t('Report an issue', '报告错误') }}</h3>
@@ -604,11 +677,15 @@ function removeBentoTag(idx) {
             <YButton variant="outline" size="sm" block @click="bentoCmdOpen = true">{{ t('Open Command Palette', '打开命令面板') }}</YButton>
           </div>
 
-          <div class="bento-card">
+          <div class="bento-card bento-card--wide">
             <div class="col-head">
               <h3>{{ t('Packages', '仓库包') }}</h3>
             </div>
-            <YTable :columns="bentoTableCols" :rows="bentoTableRows" compact striped />
+            <YTable v-model:selected-keys="bentoSelectedRows" :columns="bentoTableCols" :rows="bentoTableRows" selectable compact striped />
+          </div>
+
+          <div class="bento-card bento-card--wide">
+            <YCodeBlock filename="main.js" :code="bentoSnippet" show-line-numbers />
           </div>
 
           <div class="bento-card">
@@ -616,24 +693,36 @@ function removeBentoTag(idx) {
           </div>
 
           <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Breadcrumb', '面包屑') }}</h3>
+            </div>
             <YBreadcrumb :items="bentoBreadcrumbs" />
-            <YDivider dashed />
+          </div>
+
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Pagination', '分页') }}</h3>
+            </div>
             <YPagination v-model="bentoPage" :total="60" :page-size="10" />
           </div>
-        </div>
 
-        <!-- Column 4 -->
-        <div class="bento-col">
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Billing cycle', '计费周期') }}</h3>
+            </div>
+            <YRadioGroup v-model="bentoRadio" :options="bentoRadioOpts" direction="horizontal" />
+          </div>
+
           <div class="bento-card bento-card--center">
             <YProgress variant="ring" :value="76" :sublabel="t('Ready', '已完成')" :size="96" />
             <div class="col-head col-head--center">
               <h3>{{ t('Release progress', '发布进度') }}</h3>
-              <p>{{ t('Interactive range switcher.', '周期切换与操作菜单。') }}</p>
             </div>
-            <YTabs v-model="planRange" :items="planRangeItems" :label="t('Range', '周期')" />
-            <div class="bento-row">
-              <YBadge tone="info">{{ t('Active', '进行中') }}</YBadge>
-              <YBadge tone="success">{{ t('Shipped', '已发布') }}</YBadge>
+          </div>
+
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Modal & Drawer', '弹窗与抽屉') }}</h3>
             </div>
             <div class="bento-row" style="width: 100%;">
               <YButton variant="paper" style="flex: 1;" @click="dialogOpen = true">{{ t('Dialog', '弹窗') }}</YButton>
@@ -643,8 +732,14 @@ function removeBentoTag(idx) {
 
           <div class="bento-card">
             <div class="bento-row" style="justify-content: space-between;">
-              <strong style="font-size: 14px; color: var(--text);">{{ t('Team & rating', '团队与评分') }}</strong>
+              <strong style="font-size: 14px; color: var(--text);">{{ t('Language', '语言切换') }}</strong>
               <YLocaleSwitch v-model="bentoLocale" size="sm" />
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Team avatars', '团队成员') }}</h3>
             </div>
             <div class="bento-row">
               <YAvatar name="Alex Chen" size="sm" />
@@ -652,6 +747,12 @@ function removeBentoTag(idx) {
               <YAvatar name="Lin Wei" size="sm" />
               <YAvatar name="Jinyia UI" size="sm" shape="rounded" />
               <span class="bento-note">+12</span>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Rating', '评分') }}</h3>
             </div>
             <YRate v-model="bentoRate" :texts="['1', '2', '3', '4', '5']" />
           </div>
@@ -661,7 +762,6 @@ function removeBentoTag(idx) {
               <h3>{{ t('Setup steps', '接入步骤') }}</h3>
             </div>
             <YSteps v-model:current="bentoStep" :items="bentoSteps" clickable />
-            <YAlert tone="info" compact>{{ t('Supports global or on-demand imports.', '支持全量注册和按需引入。') }}</YAlert>
           </div>
 
           <div class="bento-card">
@@ -680,7 +780,31 @@ function removeBentoTag(idx) {
                 <YButton variant="paper" size="sm">Tooltip</YButton>
               </YTooltip>
             </div>
-            <YRadioGroup v-model="bentoRadio" :options="bentoRadioOpts" direction="horizontal" />
+          </div>
+
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Context menu', '右键菜单') }}</h3>
+            </div>
+            <YContextMenu :items="bentoDropdownItems" @select="onBentoDropdown">
+              <div style="padding: 16px 12px; text-align: center; border: 1px dashed var(--border-strong); border-radius: 10px; color: var(--text-2); font-size: 12.5px;">
+                {{ t('Right-click here for menu', '在此区域点击鼠标右键') }}
+              </div>
+            </YContextMenu>
+          </div>
+
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Scrollbar', '滚动条') }}</h3>
+            </div>
+            <YScrollbar height="100px" always>
+              <div style="padding: 8px 12px; display: flex; flex-direction: column; gap: 8px;">
+                <span class="bento-note">{{ t('Line 1: drag thumb or click track.', '第 1 行：拖动滑块或点击轨道。') }}</span>
+                <span class="bento-note">{{ t('Line 2: fixed page progress at top.', '第 2 行：顶栏下方为阅读进度条。') }}</span>
+                <span class="bento-note">{{ t('Line 3: sample overflow line.', '第 3 行：示例滚动内容。') }}</span>
+                <span class="bento-note">{{ t('Line 4: sample overflow line.', '第 4 行：示例滚动内容。') }}</span>
+              </div>
+            </YScrollbar>
           </div>
 
           <div class="bento-card">
@@ -689,13 +813,21 @@ function removeBentoTag(idx) {
 
           <div class="bento-card">
             <YAccordion v-model="bentoAccordion" :items="bentoAccordionItems" />
+          </div>
+
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Skeleton', '骨架屏') }}</h3>
+            </div>
             <YSkeleton :lines="2" />
+          </div>
+
+          <div class="bento-card">
             <div class="bento-row" style="justify-content: space-between;">
               <YBackTop contained label="Top" />
               <RouterLink to="/components/button" class="index-more">{{ t('All 54 components →', '全部 54 个组件 →') }}</RouterLink>
             </div>
           </div>
-        </div>
       </div>
 
       <!-- Tab 2: Blocks 3-column (shadcn-vue / PrimeVue style) -->
@@ -909,19 +1041,13 @@ function removeBentoTag(idx) {
   scroll-margin-top: calc(var(--header-h, 64px) + 12px);
 }
 
-/* ---------- Nuxt UI-style 4-column Bento Wall ---------- */
+/* ---------- Adaptive Bento Wall ---------- */
 .bento-wall {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-auto-flow: dense;
   gap: 16px;
-  align-items: start;
-}
-
-.bento-col {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-width: 0;
+  align-items: stretch;
 }
 
 .bento-card {
@@ -933,6 +1059,10 @@ function removeBentoTag(idx) {
   border: 1px solid var(--border);
   border-radius: 18px;
   min-width: 0;
+}
+
+.bento-card--wide {
+  grid-column: span 2;
 }
 
 .bento-card--center {
@@ -967,15 +1097,13 @@ function removeBentoTag(idx) {
   border-bottom: 0;
 }
 
-@media (max-width: 1199px) {
-  .bento-wall {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 680px) {
   .bento-wall {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bento-card--wide {
+    grid-column: span 1;
   }
 }
 

@@ -68,7 +68,7 @@ router.afterEach((to) => {
     document.title = locale.value === 'zh' ? 'VuePress 主题 · JINYIA UI' : 'VuePress Theme · JINYIA UI'
     return
   }
-  document.title = locale.value === 'zh' ? 'JINYIA UI · Vue 3 组件库' : 'JINYIA UI · Vue 3 Components'
+  document.title = locale.value === 'zh' ? 'Jinyia UI — 现代 Vue 3 组件库' : 'Jinyia UI — A Modern Vue 3 Component Library.'
 })
 
 export default router

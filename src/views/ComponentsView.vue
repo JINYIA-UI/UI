@@ -12,8 +12,10 @@ import {
   YBarChart,
   YBreadcrumb,
   YButton,
+  YCalendar,
   YCard,
   YCarousel,
+  YCascader,
   YCheckbox,
   YCodeBlock,
   YColorPicker,
@@ -40,10 +42,12 @@ import {
   YPinInput,
   YPopover,
   YProgress,
+  YRadarChart,
   YRadioGroup,
   YRate,
   YResult,
   YScrollbar,
+  YSegmented,
   YSelect,
   YSkeleton,
   YSlider,
@@ -58,7 +62,9 @@ import {
   YTimePicker,
   YTimeline,
   YTooltip,
+  YTransfer,
   YTree,
+  YWatermark,
 } from '@/components/ui'
 import { allComponents, componentGroups, findComponentBySlug } from '@/data/components'
 import EditOnGithub from '@/components/EditOnGithub.vue'
@@ -412,10 +418,56 @@ const demoGanttTasks = computed(() => [
   { id: 4, title: t('Docs & release', '文档与发布'), assignee: 'Team', start: '2026-12-20', end: '2026-12-28', progress: 40, tone: 'accent' },
 ])
 const demoDonutItems = computed(() => [
-  { label: t('Forms', '表单'), value: 15 },
-  { label: t('Data Display', '数据展示'), value: 19 },
+  { label: t('Forms', '表单'), value: 17 },
+  { label: t('Data Display', '数据展示'), value: 21 },
   { label: t('Overlays', '浮层'), value: 8 },
-  { label: t('Others', '其他'), value: 16 },
+  { label: t('Others', '其他'), value: 18 },
+])
+const demoSegmented = ref('week')
+const demoSegmentedOpts = computed(() => [
+  { value: 'day', label: t('Day', '日') },
+  { value: 'week', label: t('Week', '周') },
+  { value: 'month', label: t('Month', '月') },
+])
+const demoTransferVal = ref(['docs'])
+const demoTransferItems = computed(() => [
+  { key: 'btn', label: 'YButton', description: t('Elements', '基础') },
+  { key: 'cal', label: 'YCalendar', description: t('Data', '数据') },
+  { key: 'docs', label: 'YDocsLayout', description: t('Layouts', '布局') },
+  { key: 'chart', label: 'YRadarChart', description: t('Charts', '图表') },
+])
+const demoCascaderVal = ref(['cn', 'sh', 'pd'])
+const demoCascaderOpts = [
+  {
+    value: 'cn',
+    label: 'China',
+    children: [
+      { value: 'sh', label: 'Shanghai', children: [{ value: 'pd', label: 'Pudong' }, { value: 'ja', label: 'Jingan' }] },
+      { value: 'sz', label: 'Shenzhen', children: [{ value: 'ns', label: 'Nanshan' }] },
+    ],
+  },
+  {
+    value: 'us',
+    label: 'USA',
+    children: [{ value: 'ca', label: 'California', children: [{ value: 'sf', label: 'San Francisco' }] }],
+  },
+]
+const demoCalDate = ref('2026-12-27')
+const demoCalEvents = computed(() => [
+  { date: '2026-12-26', title: t('v0.6.2 Tag', 'v0.6.2 发布'), tone: 'success' },
+  { date: '2026-12-27', title: t('CLI Update', '脚手架升级'), tone: 'info' },
+  { date: '2026-12-29', title: t('Review', '代码评审'), tone: 'warning' },
+])
+const demoRadarIndicators = computed(() => [
+  { name: t('Forms', '表单'), max: 25 },
+  { name: t('Charts', '图表'), max: 10 },
+  { name: t('Overlays', '浮层'), max: 10 },
+  { name: t('Layouts', '布局'), max: 8 },
+  { name: t('Elements', '基础'), max: 10 },
+])
+const demoRadarSeries = computed(() => [
+  { name: 'v0.6.2', values: [15, 4, 8, 4, 7], color: '#2ba471' },
+  { name: 'v0.7.0', values: [17, 5, 8, 5, 8], color: '#0052d9' },
 ])
 
 function resetPlayground() {
@@ -687,7 +739,19 @@ const liveCode = computed(() => {
     case 'gantt':
       return `<YGantt :tasks="tasks" today="2026-12-20" />`
     case 'donut-chart':
-      return `<YDonutChart :items="items" center-label="Total" :center-value="58" />`
+      return `<YDonutChart :items="items" center-label="Total" :center-value="64" />`
+    case 'segmented':
+      return `<YSegmented v-model="period" :options="options" />`
+    case 'transfer':
+      return `<YTransfer v-model="selected" :items="items" filterable />`
+    case 'cascader':
+      return `<YCascader v-model="path" :options="options" label="Region" clearable />`
+    case 'calendar':
+      return `<YCalendar v-model="date" :events="events" locale="${locale.value}" />`
+    case 'radar-chart':
+      return `<YRadarChart :indicators="indicators" :series="series" :size="250" />`
+    case 'watermark':
+      return `<YWatermark text="JINYIA UI">\n  <div style="padding: 40px;">Protected content</div>\n</YWatermark>`
     case 'context-menu':
       return `<YContextMenu :items="items" @select="onSelect">\n  <div>Right-click here</div>\n</YContextMenu>`
     default:
@@ -1284,7 +1348,35 @@ const sides = opt(['right', 'left'])
             </div>
 
             <div v-else-if="current.slug === 'donut-chart'" style="width: 100%; max-width: 280px;">
-              <YDonutChart :items="demoDonutItems" :center-label="t('Components', '组件数')" :center-value="58" />
+              <YDonutChart :items="demoDonutItems" :center-label="t('Components', '组件数')" :center-value="64" />
+            </div>
+
+            <div v-else-if="current.slug === 'segmented'">
+              <YSegmented v-model="demoSegmented" :options="demoSegmentedOpts" label="Period" />
+            </div>
+
+            <div v-else-if="current.slug === 'transfer'" style="width: 100%;">
+              <YTransfer v-model="demoTransferVal" :items="demoTransferItems" :titles="[t('Available', '可选'), t('Selected', '已选')]" filterable />
+            </div>
+
+            <div v-else-if="current.slug === 'cascader'" style="width: 100%; max-width: 300px;">
+              <YCascader v-model="demoCascaderVal" :options="demoCascaderOpts" :label="t('Region', '地区')" clearable />
+            </div>
+
+            <div v-else-if="current.slug === 'calendar'" style="width: 100%;">
+              <YCalendar v-model="demoCalDate" :events="demoCalEvents" :locale="locale" />
+            </div>
+
+            <div v-else-if="current.slug === 'radar-chart'" style="width: 100%;">
+              <YRadarChart :indicators="demoRadarIndicators" :series="demoRadarSeries" :size="260" />
+            </div>
+
+            <div v-else-if="current.slug === 'watermark'" style="width: 100%;">
+              <YWatermark text="JINYIA UI">
+                <div style="padding: 44px 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: var(--text-2); font-size: 13.5px;">
+                  {{ t('Canvas-tiled watermark automatically adapts to light and dark themes.', '原生 Canvas 平铺水印，自动适配浅色与深色模式。') }}
+                </div>
+              </YWatermark>
             </div>
 
             <div v-else-if="current.slug === 'context-menu'" style="width: 100%; max-width: 360px;">

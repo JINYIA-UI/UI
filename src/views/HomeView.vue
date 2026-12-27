@@ -10,7 +10,9 @@ import {
   YBarChart,
   YBreadcrumb,
   YButton,
+  YCalendar,
   YCarousel,
+  YCascader,
   YCheckbox,
   YCodeBlock,
   YColorPicker,
@@ -36,10 +38,12 @@ import {
   YPinInput,
   YPopover,
   YProgress,
+  YRadarChart,
   YRadioGroup,
   YRate,
   YResult,
   YScrollbar,
+  YSegmented,
   YSelect,
   YSkeleton,
   YSlider,
@@ -54,7 +58,9 @@ import {
   YTimePicker,
   YTimeline,
   YTooltip,
+  YTransfer,
   YTree,
+  YWatermark,
 } from '@/components/ui'
 import { allComponents, componentGroups } from '@/data/components'
 import { useAppearance } from '@/composables/useAppearance'
@@ -351,7 +357,7 @@ const bentoSlider = ref(42)
 const bentoTagInput = ref(['Vue 3', 'UI'])
 const bentoSlide = ref(0)
 const bentoSlides = computed(() => [
-  { badge: '01', title: t('58 Components', '58 个组件'), description: t('Vue 3 apps & docs.', '覆盖业务与文档场景。') },
+  { badge: '01', title: t('64 Components', '64 个组件'), description: t('Vue 3 apps & docs.', '覆盖业务与文档场景。') },
   { badge: '02', title: t('CSS Variables', 'CSS 变量'), description: t('Light & dark themes.', '支持浅色与深色模式。') },
 ])
 const bentoChartLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
@@ -360,24 +366,67 @@ const bentoLineSeries = computed(() => [
   { name: t('Installs', '安装量'), data: [120, 190, 210, 280, 310, 390, 460], color: '#2ba471' },
 ])
 const bentoBarItems = [
-  { label: 'Elem', value: 7 },
-  { label: 'Forms', value: 15 },
-  { label: 'Data', value: 19 },
+  { label: 'Elem', value: 8 },
+  { label: 'Forms', value: 17 },
+  { label: 'Data', value: 21 },
   { label: 'Nav', value: 5 },
   { label: 'Over', value: 8 },
-  { label: 'Layout', value: 4 },
+  { label: 'Layout', value: 5 },
 ]
+const bentoDonutItems = computed(() => [
+  { label: t('Forms', '表单'), value: 17 },
+  { label: t('Data Display', '数据展示'), value: 21 },
+  { label: t('Overlays', '浮层'), value: 8 },
+  { label: t('Others', '其他'), value: 18 },
+])
+const bentoSegmented = ref('week')
+const bentoSegmentedOpts = computed(() => [
+  { value: 'day', label: t('Day', '日') },
+  { value: 'week', label: t('Week', '周') },
+  { value: 'month', label: t('Month', '月') },
+])
+const bentoTransferVal = ref(['cal'])
+const bentoTransferTitles = computed(() => [t('Available', '可选'), t('Selected', '已选')])
+const bentoRateTexts = ['1', '2', '3', '4', '5']
+const bentoTreeDefaultExpanded = ['packages']
+const bentoTransferItems = [
+  { key: 'seg', label: 'YSegmented' },
+  { key: 'cal', label: 'YCalendar' },
+  { key: 'cas', label: 'YCascader' },
+  { key: 'rad', label: 'YRadarChart' },
+]
+const bentoCascaderVal = ref(['cn', 'sh', 'pd'])
+const bentoCascaderOpts = [
+  {
+    value: 'cn',
+    label: 'China',
+    children: [
+      { value: 'sh', label: 'Shanghai', children: [{ value: 'pd', label: 'Pudong' }, { value: 'ja', label: 'Jingan' }] },
+      { value: 'sz', label: 'Shenzhen', children: [{ value: 'ns', label: 'Nanshan' }] },
+    ],
+  },
+]
+const bentoCalDate = ref('2026-12-27')
+const bentoCalEvents = computed(() => [
+  { date: '2026-12-26', title: 'v0.6.2', tone: 'success' },
+  { date: '2026-12-27', title: t('CLI', '脚手架'), tone: 'info' },
+])
+const bentoRadarIndicators = computed(() => [
+  { name: t('Forms', '表单'), max: 20 },
+  { name: t('Charts', '图表'), max: 8 },
+  { name: t('Overlays', '浮层'), max: 10 },
+  { name: t('Layouts', '布局'), max: 8 },
+  { name: t('Base', '基础'), max: 10 },
+])
+const bentoRadarSeries = computed(() => [
+  { name: 'v0.6.2', values: [15, 4, 8, 4, 7], color: '#2ba471' },
+  { name: 'Current', values: [17, 5, 8, 5, 8], color: '#0052d9' },
+])
 const bentoGanttTasks = computed(() => [
   { id: 1, title: t('Design tokens', '设计变量'), assignee: 'Lin', start: '2026-12-01', end: '2026-12-06', progress: 100, tone: 'success' },
   { id: 2, title: t('Core forms', '表单组件'), assignee: 'Wu', start: '2026-12-05', end: '2026-12-15', progress: 82, tone: 'accent' },
   { id: 3, title: t('Chart suite', '图表组件'), assignee: 'Chen', start: '2026-12-12', end: '2026-12-24', progress: 65, tone: 'warning' },
   { id: 4, title: t('Docs & release', '文档与发布'), assignee: 'Team', start: '2026-12-20', end: '2026-12-28', progress: 40, tone: 'accent' },
-])
-const bentoDonutItems = computed(() => [
-  { label: t('Forms', '表单'), value: 15 },
-  { label: t('Data Display', '数据展示'), value: 19 },
-  { label: t('Overlays', '浮层'), value: 8 },
-  { label: t('Others', '其他'), value: 16 },
 ])
 const bentoSelectedRows = ref([1])
 const bentoSnippet = `import { createApp } from 'vue'\nimport JinyiaUI from '@jinyia-ui/ui'\nimport '@jinyia-ui/ui/style.css'\n\ncreateApp(App).use(JinyiaUI).mount('#app')`
@@ -401,7 +450,7 @@ const bentoTreeNodes = [
     id: 'packages',
     label: 'packages/',
     children: [
-      { id: 'ui', label: 'ui/', note: '58' },
+      { id: 'ui', label: 'ui/', note: '64' },
       { id: 'forms', label: 'theme/', note: '0.1.3' },
       { id: 'cli', label: 'create-docs/', note: '0.1.1' },
     ],
@@ -423,7 +472,7 @@ const bentoTimeline = computed(() => [
   { id: 3, title: t('MIT License', 'MIT 开源协议'), time: 'Dec 26', tone: 'neutral' },
 ])
 const bentoDesc = computed(() => [
-  { key: 'comp', label: t('Components', '组件数'), value: '58' },
+  { key: 'comp', label: t('Components', '组件数'), value: '64' },
   { key: 'accent', label: t('Accent', '主色'), value: '#0052D9' },
   { key: 'vue', label: 'Vue', value: '^3.4.0' },
   { key: 'lic', label: t('License', '许可'), value: 'MIT' },
@@ -439,7 +488,7 @@ const bentoCmdGroups = computed(() => [
     title: t('Navigation', '导航'),
     items: [
       { id: 'docs', label: t('Installation guide', '安装指南'), shortcut: 'G' },
-      { id: 'comp', label: t('All 58 components', '全部 58 个组件'), shortcut: 'C' },
+      { id: 'comp', label: t('All 64 components', '全部 64 个组件'), shortcut: 'C' },
       { id: 'theme', label: t('Theme tokens', '主题变量'), shortcut: 'T' },
     ],
   },
@@ -484,7 +533,7 @@ function removeBentoTag(idx) {
         <div class="hero__left">
           <div class="hero__meta">
             <img src="/mark.png" alt="JINYIA UI" class="hero__logo" width="24" height="24" />
-            <span class="hero__version">{{ t('v0.6.2 · 58 components · VuePress Theme', 'v0.6.2 · 58 个组件 · VuePress 主题') }}</span>
+            <span class="hero__version">{{ t('v0.6.2 · 64 components · VuePress Theme', 'v0.6.2 · 64 个组件 · VuePress 主题') }}</span>
           </div>
 
           <h1 class="hero__title">
@@ -658,7 +707,7 @@ function removeBentoTag(idx) {
             <YResult
               tone="success"
               :title="t('Ready to ship', '构建通过')"
-              :description="t('All 58 components verified.', '58 个组件已通过校验。')"
+              :description="t('All 64 components verified.', '64 个组件已通过校验。')"
             />
           </div>
 
@@ -702,7 +751,7 @@ function removeBentoTag(idx) {
             <div class="col-head">
               <h3>{{ t('Workspace files', '仓库目录') }}</h3>
             </div>
-            <YTree v-model="bentoTreeSelected" :nodes="bentoTreeNodes" :default-expanded-ids="['packages']" />
+            <YTree v-model="bentoTreeSelected" :nodes="bentoTreeNodes" :default-expanded-ids="bentoTreeDefaultExpanded" />
           </div>
 
           <div class="bento-card">
@@ -806,7 +855,59 @@ function removeBentoTag(idx) {
               <h3>{{ t('Distribution', '组件占比') }}</h3>
               <p>YDonutChart</p>
             </div>
-            <YDonutChart :items="bentoDonutItems" :size="140" :thickness="18" :center-label="t('Total', '总计')" :center-value="58" />
+            <YDonutChart :items="bentoDonutItems" :size="140" :thickness="18" :center-label="t('Total', '总计')" :center-value="64" />
+          </div>
+
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Segmented', '分段控制器') }}</h3>
+              <p>YSegmented</p>
+            </div>
+            <YSegmented v-model="bentoSegmented" :options="bentoSegmentedOpts" block />
+          </div>
+
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Cascader', '级联选择') }}</h3>
+              <p>YCascader</p>
+            </div>
+            <YCascader v-model="bentoCascaderVal" :options="bentoCascaderOpts" size="sm" clearable />
+          </div>
+
+          <div class="bento-card bento-card--wide">
+            <div class="col-head">
+              <h3>{{ t('Transfer', '穿梭框') }}</h3>
+              <p>YTransfer</p>
+            </div>
+            <YTransfer v-model="bentoTransferVal" :items="bentoTransferItems" :titles="bentoTransferTitles" filterable />
+          </div>
+
+          <div class="bento-card bento-card--wide">
+            <div class="col-head">
+              <h3>{{ t('Calendar', '日历面板') }}</h3>
+              <p>YCalendar</p>
+            </div>
+            <YCalendar v-model="bentoCalDate" :events="bentoCalEvents" :locale="locale" compact />
+          </div>
+
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Radar', '雷达图') }}</h3>
+              <p>YRadarChart</p>
+            </div>
+            <YRadarChart :indicators="bentoRadarIndicators" :series="bentoRadarSeries" :size="220" />
+          </div>
+
+          <div class="bento-card">
+            <div class="col-head">
+              <h3>{{ t('Watermark', '水印容器') }}</h3>
+              <p>YWatermark</p>
+            </div>
+            <YWatermark text="JINYIA UI">
+              <div style="padding: 28px 14px; text-align: center; color: var(--text-2); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; font-size: 12.5px;">
+                {{ t('Protected content', '受保护的内容区域') }}
+              </div>
+            </YWatermark>
           </div>
 
           <div class="bento-card">
@@ -875,7 +976,7 @@ function removeBentoTag(idx) {
             <div class="col-head">
               <h3>{{ t('Rating', '评分') }}</h3>
             </div>
-            <YRate v-model="bentoRate" :texts="['1', '2', '3', '4', '5']" />
+            <YRate v-model="bentoRate" :texts="bentoRateTexts" />
           </div>
 
           <div class="bento-card">
@@ -946,7 +1047,7 @@ function removeBentoTag(idx) {
           <div class="bento-card">
             <div class="bento-row" style="justify-content: space-between;">
               <YBackTop contained label="Top" />
-              <RouterLink to="/components/button" class="index-more">{{ t('All 58 components →', '全部 58 个组件 →') }}</RouterLink>
+              <RouterLink to="/components/button" class="index-more">{{ t('All 64 components →', '全部 64 个组件 →') }}</RouterLink>
             </div>
           </div>
       </div>

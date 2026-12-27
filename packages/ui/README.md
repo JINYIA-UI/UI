@@ -1,8 +1,8 @@
 # @jinyia-ui/ui
 
-Vue 3 UI components and page layouts styled with CSS variables.
+Jinyia UI — A Modern Vue 3 Component Library.
 
-- GitHub: [JINYIA-UI/ui](https://github.com/JINYIA-UI/ui)
+- GitHub: [JINYIA-UI/UI](https://github.com/JINYIA-UI/UI)
 - VuePress theme: `@jinyia-ui/vuepress-theme-jinyia`
 - Docs starter CLI: `@jinyia-ui/create-docs`
 

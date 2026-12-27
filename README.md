@@ -5,7 +5,7 @@
 <h1 align="center">JINYIA UI</h1>
 
 <p align="center">
-  Vue 3 UI component library (58 components), VuePress 2 docs theme, and starter CLI.
+  Jinyia UI — A Modern Vue 3 Component Library.
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 
 | Package | Version | Path | Description |
 | --- | --- | --- | --- |
-| [`@jinyia-ui/ui`](./packages/ui) | `0.6.2` | `packages/ui` | 58 Vue 3 UI, form, chart, overlay, and layout components |
+| [`@jinyia-ui/ui`](./packages/ui) | `0.6.2` | `packages/ui` | 64 Vue 3 UI, form, chart, overlay, and layout components |
 | [`@jinyia-ui/vuepress-theme-jinyia`](./packages/vuepress-theme) | `0.1.3` | `packages/vuepress-theme` | VuePress 2 docs theme with Waline/Giscus comments ([repo](https://github.com/JINYIA-UI/VuePress-theme)) |
 | [`@jinyia-ui/create-docs`](./packages/create-docs) | `0.1.1` | `packages/create-docs` | Interactive starter CLI (`--minimal`, `--yes`, `--force`) |
 
@@ -104,12 +104,16 @@ pnpm create @jinyia-ui/docs my-docs
 
 # bare starter (home + guide only)
 npm create @jinyia-ui/docs my-docs -- --minimal
+
+# single-language Chinese starter with Waline comments
+npm create @jinyia-ui/docs my-docs -- --lang zh --comment waline --waline-url https://comment.example.com --install
 ```
 
 Inside an existing project:
 
 ```bash
 npx -p @jinyia-ui/vuepress-theme-jinyia jinyia-docs init
+npx -p @jinyia-ui/vuepress-theme-jinyia jinyia-docs add guide/deploy
 ```
 
 Start locally or build static files into `docs/.vuepress/dist`:
@@ -127,22 +131,22 @@ npm run build
 | --- | --- |
 | ![Documentation theme preview](./public/preview-docs.png) | ![Admin dashboard preview](./public/preview-admin.png) |
 
-## Components (58)
+## Components (64)
 
 | Category | Count | Components |
 | --- | --- | --- |
-| Elements | 7 | `YButton`, `YTabs`, `YBadge`, `YTag`, `YAvatar`, `YDivider`, `YKbd` |
-| Forms | 15 | `YInput`, `YTextarea`, `YInputNumber`, `YPinInput`, `YRate`, `YFileDrop`, `YSelect`, `YSwitch`, `YCheckbox`, `YRadioGroup`, `YDatePicker`, `YColorPicker`, `YTimePicker`, `YSlider`, `YTagInput` |
-| Data Display | 19 | `YProgress`, `YAlert`, `YCard`, `YAccordion`, `YStat`, `YTable`, `YDescriptions`, `YTimeline`, `YSkeleton`, `YEmpty`, `YTree`, `YCarousel`, `YCodeBlock`, `YImage`, `YResult`, `YLineChart`, `YBarChart`, `YGantt`, `YDonutChart` |
+| Elements | 8 | `YButton`, `YTabs`, `YBadge`, `YTag`, `YAvatar`, `YDivider`, `YKbd`, `YSegmented` |
+| Forms | 17 | `YInput`, `YTextarea`, `YInputNumber`, `YPinInput`, `YRate`, `YFileDrop`, `YSelect`, `YSwitch`, `YCheckbox`, `YRadioGroup`, `YDatePicker`, `YColorPicker`, `YTimePicker`, `YSlider`, `YTagInput`, `YTransfer`, `YCascader` |
+| Data Display | 21 | `YProgress`, `YAlert`, `YCard`, `YAccordion`, `YStat`, `YTable`, `YDescriptions`, `YTimeline`, `YSkeleton`, `YEmpty`, `YTree`, `YCarousel`, `YCodeBlock`, `YImage`, `YResult`, `YLineChart`, `YBarChart`, `YGantt`, `YDonutChart`, `YCalendar`, `YRadarChart` |
 | Navigation | 5 | `YBreadcrumb`, `YPagination`, `YSteps`, `YBackTop`, `YLocaleSwitch` |
 | Overlays | 8 | `YDialog`, `YDrawer`, `YPopover`, `YDropdown`, `YTooltip`, `YToastHost`, `YCommandPalette`, `YContextMenu` |
-| Layouts | 4 | `YAppShell`, `YDocsLayout`, `YAdminLayout`, `YScrollbar` |
+| Layouts | 5 | `YAppShell`, `YDocsLayout`, `YAdminLayout`, `YScrollbar`, `YWatermark` |
 
 ## Repository Structure
 
 ```text
 ├── packages/
-│   ├── ui/                 # @jinyia-ui/ui (58 Vue 3 components)
+│   ├── ui/                 # @jinyia-ui/ui (64 Vue 3 components)
 │   ├── vuepress-theme/     # @jinyia-ui/vuepress-theme-jinyia
 │   └── create-docs/        # @jinyia-ui/create-docs starter CLI
 ├── public/                 # Site mark, favicon, and preview images

@@ -46,7 +46,7 @@ export default defineUserConfig({
 home: true
 heroImage: /mark.png
 heroAlt: JINYIA UI
-heroBadge: v0.6.2 · 58 Components
+heroBadge: v0.6.2 · 64 Components
 heroText: JINYIA UI
 tagline: "Vue 3 UI components and VuePress 2 docs theme."
 installCommand: npm install @jinyia-ui/ui
@@ -140,8 +140,8 @@ const editUrl = computed(() =>
       <p>
         {{
           t(
-            'Designed as a VuePress 2 Documentation Theme out of the box, and also ready for Admin Dashboard / management pages when paired with YAdminLayout and the 58 built-in components (including Waline / Giscus comments for docs).',
-            '定位为即开即用的 VuePress 2 文档主题，同时也可配合 YAdminLayout 与内置 58 个组件直接用于管理员后台管理页面（文档模式支持接入 Waline / Giscus 评论）。',
+            'Designed as a VuePress 2 Documentation Theme out of the box, and also ready for Admin Dashboard / management pages when paired with YAdminLayout and the 64 built-in components (including Waline / Giscus comments for docs).',
+            '定位为即开即用的 VuePress 2 文档主题，同时也可配合 YAdminLayout 与内置 64 个组件直接用于管理员后台管理页面（文档模式支持接入 Waline / Giscus 评论）。',
           )
         }}
       </p>
@@ -182,8 +182,8 @@ const editUrl = computed(() =>
       <p class="vp-note">
         {{
           t(
-            'Use @jinyia-ui/create-docs (or npx -p @jinyia-ui/vuepress-theme-jinyia jinyia-docs init) to generate a complete docs site with mark.png / favicon.png, dev/build scripts, and docs for all 58 components (pass --minimal for a bare starter).',
-            '运行 @jinyia-ui/create-docs（或 npx -p @jinyia-ui/vuepress-theme-jinyia jinyia-docs init）生成完整文档站，包含 mark.png / favicon.png、dev/build 脚本与 58 个组件文档；加 --minimal 生成精简版。',
+            'Use @jinyia-ui/create-docs (or npx -p @jinyia-ui/vuepress-theme-jinyia jinyia-docs init) to generate a complete docs site with mark.png / favicon.png, dev/build scripts, and docs for all 64 components (supports --lang en|zh|both, --comment waline|giscus, --minimal, --install, and jinyia-docs add <page>).',
+            '运行 @jinyia-ui/create-docs（或 npx -p @jinyia-ui/vuepress-theme-jinyia jinyia-docs init）生成完整文档站，包含 mark.png / favicon.png、dev/build 脚本与 64 个组件文档（支持 --lang en|zh|both、--comment waline|giscus、--minimal、--install 与 jinyia-docs add <page>）。',
           )
         }}
       </p>

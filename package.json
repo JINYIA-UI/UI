@@ -2,7 +2,7 @@
   "name": "jinyia-ui-monorepo",
   "private": true,
   "version": "0.6.0",
-  "description": "JINYIA UI monorepo: Vue 3 component library and VuePress 2 theme.",
+  "description": "Jinyia UI — A Modern Vue 3 Component Library.",
   "license": "MIT",
   "type": "module",
   "workspaces": [
@@ -29,10 +29,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/JINYIA-UI/ui.git"
+    "url": "git+https://github.com/JINYIA-UI/UI.git"
   },
-  "homepage": "https://github.com/JINYIA-UI/ui#readme",
+  "homepage": "https://github.com/JINYIA-UI/UI#readme",
   "bugs": {
-    "url": "https://github.com/JINYIA-UI/ui/issues"
+    "url": "https://github.com/JINYIA-UI/UI/issues"
   }
 }

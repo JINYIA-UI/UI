@@ -180,7 +180,7 @@ function scrollTo(id) {
       <div class="guide-group">
         <p class="guide-group__title">{{ t('Explore', '继续浏览') }}</p>
         <RouterLink to="/components/button" class="guide-link">
-          {{ t('Components (58)', '全部组件 (58)') }}
+          {{ t('Components (64)', '全部组件 (64)') }}
         </RouterLink>
         <RouterLink to="/vuepress" class="guide-link">
           {{ t('VuePress Theme', 'VuePress 主题') }}
@@ -319,7 +319,7 @@ function scrollTo(id) {
       <div class="guide-next">
         <RouterLink to="/components/button" class="card guide-next__card">
           <span>{{ t('Next step', '下一步') }}</span>
-          <strong>{{ t('Browse all 58 components →', '浏览全部 58 个组件 →') }}</strong>
+          <strong>{{ t('Browse all 64 components →', '浏览全部 64 个组件 →') }}</strong>
         </RouterLink>
       </div>
 

@@ -10,7 +10,9 @@ import BarChart from './YBarChart.vue'
 import Breadcrumb from './YBreadcrumb.vue'
 import Button from './YButton.vue'
 import Card from './YCard.vue'
+import Calendar from './YCalendar.vue'
 import Carousel from './YCarousel.vue'
+import Cascader from './YCascader.vue'
 import Checkbox from './YCheckbox.vue'
 import CodeBlock from './YCodeBlock.vue'
 import ColorPicker from './YColorPicker.vue'
@@ -37,10 +39,12 @@ import Pagination from './YPagination.vue'
 import PinInput from './YPinInput.vue'
 import Popover from './YPopover.vue'
 import Progress from './YProgress.vue'
+import RadarChart from './YRadarChart.vue'
 import RadioGroup from './YRadioGroup.vue'
 import Rate from './YRate.vue'
 import Result from './YResult.vue'
 import Scrollbar from './YScrollbar.vue'
+import Segmented from './YSegmented.vue'
 import Select from './YSelect.vue'
 import Skeleton from './YSkeleton.vue'
 import Slider from './YSlider.vue'
@@ -56,7 +60,9 @@ import TimePicker from './YTimePicker.vue'
 import Timeline from './YTimeline.vue'
 import ToastHost from './YToastHost.vue'
 import Tooltip from './YTooltip.vue'
+import Transfer from './YTransfer.vue'
 import Tree from './YTree.vue'
+import Watermark from './YWatermark.vue'
 
 export { initAppearance, useAppearance } from '../../composables/useAppearance'
 export { useToast, pushToast, dismissToast, clearToasts } from '../../composables/useToast'
@@ -71,8 +77,10 @@ export const YBadge = /* @__PURE__ */ withInstall(Badge)
 export const YBarChart = /* @__PURE__ */ withInstall(BarChart)
 export const YBreadcrumb = /* @__PURE__ */ withInstall(Breadcrumb)
 export const YButton = /* @__PURE__ */ withInstall(Button)
+export const YCalendar = /* @__PURE__ */ withInstall(Calendar)
 export const YCard = /* @__PURE__ */ withInstall(Card)
 export const YCarousel = /* @__PURE__ */ withInstall(Carousel)
+export const YCascader = /* @__PURE__ */ withInstall(Cascader)
 export const YCheckbox = /* @__PURE__ */ withInstall(Checkbox)
 export const YCodeBlock = /* @__PURE__ */ withInstall(CodeBlock)
 export const YColorPicker = /* @__PURE__ */ withInstall(ColorPicker)
@@ -99,10 +107,12 @@ export const YPagination = /* @__PURE__ */ withInstall(Pagination)
 export const YPinInput = /* @__PURE__ */ withInstall(PinInput)
 export const YPopover = /* @__PURE__ */ withInstall(Popover)
 export const YProgress = /* @__PURE__ */ withInstall(Progress)
+export const YRadarChart = /* @__PURE__ */ withInstall(RadarChart)
 export const YRadioGroup = /* @__PURE__ */ withInstall(RadioGroup)
 export const YRate = /* @__PURE__ */ withInstall(Rate)
 export const YResult = /* @__PURE__ */ withInstall(Result)
 export const YScrollbar = /* @__PURE__ */ withInstall(Scrollbar)
+export const YSegmented = /* @__PURE__ */ withInstall(Segmented)
 export const YSelect = /* @__PURE__ */ withInstall(Select)
 export const YSkeleton = /* @__PURE__ */ withInstall(Skeleton)
 export const YSlider = /* @__PURE__ */ withInstall(Slider)
@@ -118,7 +128,9 @@ export const YTimePicker = /* @__PURE__ */ withInstall(TimePicker)
 export const YTimeline = /* @__PURE__ */ withInstall(Timeline)
 export const YToastHost = /* @__PURE__ */ withInstall(ToastHost)
 export const YTooltip = /* @__PURE__ */ withInstall(Tooltip)
+export const YTransfer = /* @__PURE__ */ withInstall(Transfer)
 export const YTree = /* @__PURE__ */ withInstall(Tree)
+export const YWatermark = /* @__PURE__ */ withInstall(Watermark)
 
 const components = [
   YAccordion,
@@ -131,8 +143,10 @@ const components = [
   YBarChart,
   YBreadcrumb,
   YButton,
+  YCalendar,
   YCard,
   YCarousel,
+  YCascader,
   YCheckbox,
   YCodeBlock,
   YColorPicker,
@@ -159,10 +173,12 @@ const components = [
   YPinInput,
   YPopover,
   YProgress,
+  YRadarChart,
   YRadioGroup,
   YRate,
   YResult,
   YScrollbar,
+  YSegmented,
   YSelect,
   YSkeleton,
   YSlider,
@@ -178,7 +194,9 @@ const components = [
   YTimeline,
   YToastHost,
   YTooltip,
+  YTransfer,
   YTree,
+  YWatermark,
 ]
 
 const JinyiaUI = {

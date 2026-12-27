@@ -17,10 +17,26 @@ const emit = defineEmits(['update:modelValue', 'change'])
 
 const trackRef = ref(null)
 const dragging = ref(false)
+const dragRatio = ref(null)
 
-const pct = computed(() => {
+let cachedRect = null
+let activePointerId = null
+let pendingClientX = 0
+let rafId = 0
+let lastEmitted = props.modelValue
+
+const modelRatio = computed(() => {
   const span = Math.max(0.0001, props.max - props.min)
-  return Math.max(0, Math.min(100, ((props.modelValue - props.min) / span) * 100))
+  return Math.max(0, Math.min(1, (props.modelValue - props.min) / span))
+})
+
+const visualRatio = computed(() => (dragRatio.value !== null ? dragRatio.value : modelRatio.value))
+
+const fillStyle = computed(() => {
+  const r = visualRatio.value
+  return {
+    transform: `translate3d(calc(${(r - 1) * 100}% + ${(1 - r) * 28}px), 0, 0)`,
+  }
 })
 
 function clampAndStep(raw) {
@@ -30,34 +46,90 @@ function clampAndStep(raw) {
   return Number(clamped.toFixed(decimals))
 }
 
-function updateFromClientX(clientX, isCommit = false) {
-  if (!trackRef.value || props.disabled) return
-  const rect = trackRef.value.getBoundingClientRect()
-  const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)))
+function calcRatio(clientX) {
+  const rect = cachedRect || trackRef.value?.getBoundingClientRect()
+  if (!rect) return modelRatio.value
+  const usable = Math.max(1, rect.width - 28)
+  return Math.max(0, Math.min(1, (clientX - rect.left - 14) / usable))
+}
+
+function applyClientX(clientX, isCommit = false) {
+  if (props.disabled) return
+  const ratio = calcRatio(clientX)
   const next = clampAndStep(props.min + ratio * (props.max - props.min))
-  emit('update:modelValue', next)
-  if (isCommit) emit('change', next)
+
+  if (!isCommit) {
+    dragRatio.value = ratio
+    if (next !== lastEmitted) {
+      lastEmitted = next
+      emit('update:modelValue', next)
+    }
+    return
+  }
+
+  dragRatio.value = null
+  if (next !== lastEmitted || next !== props.modelValue) {
+    lastEmitted = next
+    emit('update:modelValue', next)
+  }
+  emit('change', next)
 }
 
 function onPointerDown(e) {
   if (props.disabled) return
+  if (e.pointerType === 'mouse' && e.button !== 0) return
+  e.preventDefault()
+  const el = trackRef.value
+  cachedRect = el?.getBoundingClientRect() || null
+  activePointerId = e.pointerId
+  lastEmitted = props.modelValue
   dragging.value = true
-  updateFromClientX(e.clientX, false)
-  window.addEventListener('pointermove', onPointerMove)
-  window.addEventListener('pointerup', onPointerUp)
+  el?.setPointerCapture?.(e.pointerId)
+  el?.focus?.({ preventScroll: true })
+  applyClientX(e.clientX, false)
 }
 
 function onPointerMove(e) {
   if (!dragging.value) return
-  updateFromClientX(e.clientX, false)
+  if (activePointerId !== null && e.pointerId !== activePointerId) return
+  pendingClientX = e.clientX
+  if (!rafId) {
+    rafId = requestAnimationFrame(() => {
+      rafId = 0
+      if (dragging.value) applyClientX(pendingClientX, false)
+    })
+  }
+}
+
+function finishDrag(e, shouldCommit) {
+  if (!dragging.value) return
+  if (rafId) {
+    cancelAnimationFrame(rafId)
+    rafId = 0
+  }
+  const pointerId = activePointerId
+  dragging.value = false
+  activePointerId = null
+
+  const el = trackRef.value
+  if (pointerId !== null && el?.hasPointerCapture?.(pointerId)) {
+    el.releasePointerCapture(pointerId)
+  }
+
+  if (shouldCommit && typeof e?.clientX === 'number') {
+    applyClientX(e.clientX, true)
+  } else {
+    dragRatio.value = null
+  }
+  cachedRect = null
 }
 
 function onPointerUp(e) {
-  if (!dragging.value) return
-  dragging.value = false
-  updateFromClientX(e.clientX, true)
-  window.removeEventListener('pointermove', onPointerMove)
-  window.removeEventListener('pointerup', onPointerUp)
+  finishDrag(e, true)
+}
+
+function onPointerCancel(e) {
+  finishDrag(e, false)
 }
 
 function onKeydown(e) {
@@ -67,24 +139,29 @@ function onKeydown(e) {
   else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') delta = -props.step
   else if (e.key === 'Home') {
     e.preventDefault()
+    lastEmitted = props.min
     emit('update:modelValue', props.min)
     emit('change', props.min)
     return
   } else if (e.key === 'End') {
     e.preventDefault()
+    lastEmitted = props.max
     emit('update:modelValue', props.max)
     emit('change', props.max)
     return
   } else return
   e.preventDefault()
   const next = clampAndStep(props.modelValue + delta)
+  lastEmitted = next
   emit('update:modelValue', next)
   emit('change', next)
 }
 
 onBeforeUnmount(() => {
-  window.removeEventListener('pointermove', onPointerMove)
-  window.removeEventListener('pointerup', onPointerUp)
+  if (rafId) {
+    cancelAnimationFrame(rafId)
+    rafId = 0
+  }
 })
 </script>
 
@@ -107,9 +184,13 @@ onBeforeUnmount(() => {
       :aria-label="label || 'Slider'"
       :aria-disabled="disabled ? 'true' : undefined"
       @pointerdown="onPointerDown"
+      @pointermove="onPointerMove"
+      @pointerup="onPointerUp"
+      @pointercancel="onPointerCancel"
+      @lostpointercapture="onPointerCancel"
       @keydown="onKeydown"
     >
-      <span class="y-slider__fill" :style="{ width: `${pct}%` }">
+      <span class="y-slider__fill" :style="fillStyle">
         <span class="y-slider__thumb" aria-hidden="true"></span>
       </span>
     </div>
@@ -159,6 +240,7 @@ onBeforeUnmount(() => {
   user-select: none;
   touch-action: none;
   cursor: pointer;
+  contain: layout paint style;
 }
 
 .y-slider__track.is-dragging {
@@ -175,14 +257,18 @@ onBeforeUnmount(() => {
 }
 
 .y-slider__fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  height: 100%;
-  min-width: 28px;
   padding: 4px;
   background: var(--accent);
   border-radius: var(--radius-pill, 999px);
+  will-change: transform;
 }
 
 .y-slider__thumb {

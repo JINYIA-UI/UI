@@ -18,7 +18,7 @@
 <p align="center">
   <a href="https://jinyiaui.com/#/">Live Showcase & Docs</a> ·
   <a href="https://jinyiaui.com/#/docs">Getting Started</a> ·
-  <a href="https://github.com/JINYIA-UI/VuePress-theme">VuePress 2 Theme</a> ·
+  <a href="https://github.com/JINYIA-UI/VuePress-theme-jinyia">VuePress 2 Theme</a> ·
   <a href="./CHANGELOG.md">Changelog</a>
 </p>
 
@@ -30,9 +30,9 @@ Visit **[https://jinyiaui.com/#/](https://jinyiaui.com/#/)** to browse all 64 in
 
 | Package | Version | Path | Description |
 | --- | --- | --- | --- |
-| [`@jinyia-ui/ui`](./packages/ui) | `0.6.3` | `packages/ui` | 64 Vue 3 UI, form, chart, overlay, and layout components |
-| [`@jinyia-ui/vuepress-theme-jinyia`](./packages/vuepress-theme) | `0.1.4` | `packages/vuepress-theme` | VuePress 2 docs theme with Waline/Giscus comments ([repo](https://github.com/JINYIA-UI/VuePress-theme)) |
-| [`@jinyia-ui/create-docs`](./packages/create-docs) | `0.1.2` | `packages/create-docs` | Interactive starter CLI (`--minimal`, `--yes`, `--force`) |
+| [`@jinyia-ui/ui`](./packages/ui) | `0.6.4` | `packages/ui` | 64 Vue 3 UI, form, chart, overlay, and layout components |
+| [`@jinyia-ui/vuepress-theme-jinyia`](./packages/vuepress-theme) | `0.1.5` | `packages/vuepress-theme` | VuePress 2 docs theme with Waline/Giscus comments ([repo](https://github.com/JINYIA-UI/VuePress-theme-jinyia)) |
+| [`@jinyia-ui/create-docs`](./packages/create-docs) | `0.1.3` | `packages/create-docs` | Interactive starter CLI (`--minimal`, `--yes`, `--force`) |
 
 ## Installation
 
@@ -98,7 +98,7 @@ pushToast({
 
 ## VuePress 2 Docs Starter
 
-The VuePress theme is maintained in its own repository at [JINYIA-UI/VuePress-theme](https://github.com/JINYIA-UI/VuePress-theme). You can scaffold a bilingual docs site (English default at `/`, Chinese at `/zh/`) with:
+The VuePress theme is maintained in its own repository at [JINYIA-UI/VuePress-theme-jinyia](https://github.com/JINYIA-UI/VuePress-theme-jinyia). You can scaffold a bilingual docs site (English default at `/`, Chinese at `/zh/`) with:
 
 ```bash
 # npm

@@ -1,13 +1,33 @@
-# @jinyia-ui/ui
+<p align="center">
+  <img src="https://raw.githubusercontent.com/JINYIA-UI/UI/ui/public/mark.png" alt="JINYIA UI" width="64" height="64" />
+</p>
 
-Jinyia UI — A Modern Vue 3 Component Library.
+<h1 align="center">JINYIA UI</h1>
 
-- Live Showcase & Docs: [https://jinyiaui.com/#/](https://jinyiaui.com/#/)
-- GitHub: [JINYIA-UI/UI](https://github.com/JINYIA-UI/UI)
-- VuePress theme: `@jinyia-ui/vuepress-theme-jinyia`
-- Docs starter CLI: `@jinyia-ui/create-docs`
+<p align="center">
+  Jinyia UI — A Modern Vue 3 Component Library.
+</p>
 
-## Install
+<p align="center">
+  <a href="https://www.npmjs.com/package/@jinyia-ui/ui"><img src="https://img.shields.io/npm/v/@jinyia-ui/ui?color=0052d9&label=npm" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/@jinyia-ui/ui"><img src="https://img.shields.io/npm/dm/@jinyia-ui/ui?color=0052d9&label=downloads" alt="npm downloads" /></a>
+  <a href="https://vuejs.org/"><img src="https://img.shields.io/badge/vue-3.x-42b883" alt="Vue 3" /></a>
+  <a href="https://github.com/JINYIA-UI/UI/blob/ui/LICENSE"><img src="https://img.shields.io/badge/license-MIT-0f172a" alt="License MIT" /></a>
+</p>
+
+<p align="center">
+  <a href="https://jinyiaui.com/#/">Live Showcase & Docs</a> ·
+  <a href="https://jinyiaui.com/#/docs">Getting Started</a> ·
+  <a href="https://github.com/JINYIA-UI/UI">GitHub</a> ·
+  <a href="https://github.com/JINYIA-UI/VuePress-theme-jinyia">VuePress 2 Theme</a> ·
+  <a href="https://github.com/JINYIA-UI/UI/blob/ui/CHANGELOG.md">Changelog</a>
+</p>
+
+## Documentation & Live Showcase
+
+Visit **[https://jinyiaui.com/#/](https://jinyiaui.com/#/)** to browse all 64 interactive components, live theming previews, installation guides, and VuePress 2 tutorials.
+
+## Installation
 
 ```bash
 # npm
@@ -22,9 +42,10 @@ yarn add @jinyia-ui/ui
 
 ## Usage
 
-Global registration:
+### Global plugin
 
 ```js
+// main.js
 import { createApp } from 'vue'
 import JinyiaUI from '@jinyia-ui/ui'
 import '@jinyia-ui/ui/style.css'
@@ -33,28 +54,37 @@ import App from './App.vue'
 createApp(App).use(JinyiaUI).mount('#app')
 ```
 
-On-demand import:
+### On demand
 
 ```vue
 <script setup>
 import { ref } from 'vue'
-import { YButton, YInput, YAppShell } from '@jinyia-ui/ui'
+import { YButton, YDatePicker, YInput, YSwitch } from '@jinyia-ui/ui'
 import '@jinyia-ui/ui/style.css'
 
-const text = ref('')
+const name = ref('')
+const date = ref('2026-12-26')
+const enabled = ref(true)
 </script>
+
+<template>
+  <YInput v-model="name" label="Project" clearable />
+  <YDatePicker v-model="date" label="Release date" clearable />
+  <YSwitch v-model="enabled" label="Alerts" show-label />
+  <YButton>Save</YButton>
+</template>
 ```
 
-## Toast Notifications
+### Toast notifications
 
-Mount `<YToastHost />` once at the root of your app, then trigger notifications with `pushToast()`:
+Mount `<YToastHost />` once at your root component (included by default in `@jinyia-ui/vuepress-theme-jinyia`), then call `pushToast()`:
 
 ```js
 import { pushToast } from '@jinyia-ui/ui'
 
 pushToast({
   title: 'Saved',
-  message: 'Your changes are live.',
+  message: 'Changes are live.',
   tone: 'success',
 })
 ```
@@ -74,23 +104,41 @@ Override CSS variables after importing `@jinyia-ui/ui/style.css`:
 
 Set `data-theme="night"` on `<html>` or call `useAppearance().toggleTheme()` for dark mode.
 
-## Docs Site Starter
+## VuePress 2 Docs Starter
 
-Scaffold a VuePress 2 documentation site preloaded with 64 component pages and the site logo (pass `--minimal` for a bare starter):
+The VuePress theme is maintained in its own repository at [JINYIA-UI/VuePress-theme-jinyia](https://github.com/JINYIA-UI/VuePress-theme-jinyia). You can scaffold a bilingual docs site (English default at `/`, Chinese at `/zh/`) with:
 
 ```bash
+# npm
 npm create @jinyia-ui/docs my-docs
+
+# pnpm
+pnpm create @jinyia-ui/docs my-docs
+
+# bare starter (home + guide only)
+npm create @jinyia-ui/docs my-docs -- --minimal
+
+# single-language Chinese starter with Waline comments
+npm create @jinyia-ui/docs my-docs -- --lang zh --comment waline --waline-url https://comment.example.com --install
 ```
+
+## Previews
+
+| Documentation Theme | Admin Dashboard |
+| --- | --- |
+| ![Documentation theme preview](https://raw.githubusercontent.com/JINYIA-UI/UI/ui/public/preview-docs.png) | ![Admin dashboard preview](https://raw.githubusercontent.com/JINYIA-UI/UI/ui/public/preview-admin.png) |
 
 ## Components (64)
 
-- **Elements (8)**: `YButton`, `YTabs`, `YBadge`, `YTag`, `YAvatar`, `YDivider`, `YKbd`, `YSegmented`
-- **Forms (17)**: `YInput`, `YTextarea`, `YInputNumber`, `YPinInput`, `YRate`, `YFileDrop`, `YSelect`, `YSwitch`, `YCheckbox`, `YRadioGroup`, `YDatePicker`, `YColorPicker`, `YTimePicker`, `YSlider`, `YTagInput`, `YTransfer`, `YCascader`
-- **Data Display (21)**: `YProgress`, `YAlert`, `YCard`, `YAccordion`, `YStat`, `YTable`, `YDescriptions`, `YTimeline`, `YSkeleton`, `YEmpty`, `YTree`, `YCarousel`, `YCodeBlock`, `YImage`, `YResult`, `YLineChart`, `YBarChart`, `YGantt`, `YDonutChart`, `YCalendar`, `YRadarChart`
-- **Navigation (5)**: `YBreadcrumb`, `YPagination`, `YSteps`, `YBackTop`, `YLocaleSwitch`
-- **Overlays (8)**: `YDialog`, `YDrawer`, `YPopover`, `YDropdown`, `YTooltip`, `YToastHost`, `YCommandPalette`, `YContextMenu`
-- **Layouts (5)**: `YAppShell`, `YDocsLayout`, `YAdminLayout`, `YScrollbar`, `YWatermark`
+| Category | Count | Components |
+| --- | --- | --- |
+| Elements | 8 | `YButton`, `YTabs`, `YBadge`, `YTag`, `YAvatar`, `YDivider`, `YKbd`, `YSegmented` |
+| Forms | 17 | `YInput`, `YTextarea`, `YInputNumber`, `YPinInput`, `YRate`, `YFileDrop`, `YSelect`, `YSwitch`, `YCheckbox`, `YRadioGroup`, `YDatePicker`, `YColorPicker`, `YTimePicker`, `YSlider`, `YTagInput`, `YTransfer`, `YCascader` |
+| Data Display | 21 | `YProgress`, `YAlert`, `YCard`, `YAccordion`, `YStat`, `YTable`, `YDescriptions`, `YTimeline`, `YSkeleton`, `YEmpty`, `YTree`, `YCarousel`, `YCodeBlock`, `YImage`, `YResult`, `YLineChart`, `YBarChart`, `YGantt`, `YDonutChart`, `YCalendar`, `YRadarChart` |
+| Navigation | 5 | `YBreadcrumb`, `YPagination`, `YSteps`, `YBackTop`, `YLocaleSwitch` |
+| Overlays | 8 | `YDialog`, `YDrawer`, `YPopover`, `YDropdown`, `YTooltip`, `YToastHost`, `YCommandPalette`, `YContextMenu` |
+| Layouts | 5 | `YAppShell`, `YDocsLayout`, `YAdminLayout`, `YScrollbar`, `YWatermark` |
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](https://github.com/JINYIA-UI/UI/blob/ui/LICENSE) © 2026 JINYIA UI

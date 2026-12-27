@@ -201,7 +201,7 @@ const components = [
 
 const JinyiaUI = {
   name: 'JinyiaUI',
-  version: '0.6.3',
+  version: '0.6.4',
   install(app) {
     components.forEach((component) => app.use(component))
   },

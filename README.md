@@ -25,9 +25,9 @@
 
 | Package | Version | Path | Description |
 | --- | --- | --- | --- |
-| [`@jinyia-ui/ui`](./packages/ui) | `0.6.2` | `packages/ui` | 64 Vue 3 UI, form, chart, overlay, and layout components |
-| [`@jinyia-ui/vuepress-theme-jinyia`](./packages/vuepress-theme) | `0.1.3` | `packages/vuepress-theme` | VuePress 2 docs theme with Waline/Giscus comments ([repo](https://github.com/JINYIA-UI/VuePress-theme)) |
-| [`@jinyia-ui/create-docs`](./packages/create-docs) | `0.1.1` | `packages/create-docs` | Interactive starter CLI (`--minimal`, `--yes`, `--force`) |
+| [`@jinyia-ui/ui`](./packages/ui) | `0.6.3` | `packages/ui` | 64 Vue 3 UI, form, chart, overlay, and layout components |
+| [`@jinyia-ui/vuepress-theme-jinyia`](./packages/vuepress-theme) | `0.1.4` | `packages/vuepress-theme` | VuePress 2 docs theme with Waline/Giscus comments ([repo](https://github.com/JINYIA-UI/VuePress-theme)) |
+| [`@jinyia-ui/create-docs`](./packages/create-docs) | `0.1.2` | `packages/create-docs` | Interactive starter CLI (`--minimal`, `--yes`, `--force`) |
 
 ## Installation
 

@@ -451,8 +451,8 @@ const bentoTreeNodes = [
     label: 'packages/',
     children: [
       { id: 'ui', label: 'ui/', note: '64' },
-      { id: 'forms', label: 'theme/', note: '0.1.3' },
-      { id: 'cli', label: 'create-docs/', note: '0.1.1' },
+      { id: 'forms', label: 'theme/', note: '0.1.4' },
+      { id: 'cli', label: 'create-docs/', note: '0.1.2' },
     ],
   },
   { id: 'docs', label: 'README.md' },
@@ -462,12 +462,12 @@ const bentoTableCols = computed(() => [
   { key: 'ver', label: t('Version', '版本'), sortable: true },
 ])
 const bentoTableRows = [
-  { id: 1, name: '@jinyia-ui/ui', ver: '0.6.2' },
-  { id: 2, name: 'vuepress-theme', ver: '0.1.3' },
-  { id: 3, name: 'create-docs', ver: '0.1.1' },
+  { id: 1, name: '@jinyia-ui/ui', ver: '0.6.3' },
+  { id: 2, name: 'vuepress-theme', ver: '0.1.4' },
+  { id: 3, name: 'create-docs', ver: '0.1.2' },
 ]
 const bentoTimeline = computed(() => [
-  { id: 1, title: t('v0.6.2 released', '发布 v0.6.2'), time: 'Dec 26', tone: 'success' },
+  { id: 1, title: t('v0.6.3 released', '发布 v0.6.3'), time: 'Dec 27', tone: 'success' },
   { id: 2, title: t('Added YScrollbar', '新增 YScrollbar'), time: 'Dec 26', tone: 'info' },
   { id: 3, title: t('MIT License', 'MIT 开源协议'), time: 'Dec 26', tone: 'neutral' },
 ])
@@ -533,7 +533,7 @@ function removeBentoTag(idx) {
         <div class="hero__left">
           <div class="hero__meta">
             <img src="/mark.png" alt="JINYIA UI" class="hero__logo" width="24" height="24" />
-            <span class="hero__version">{{ t('v0.6.2 · 64 components · VuePress Theme', 'v0.6.2 · 64 个组件 · VuePress 主题') }}</span>
+            <span class="hero__version">{{ t('v0.6.3 · 64 components · VuePress Theme', 'v0.6.3 · 64 个组件 · VuePress 主题') }}</span>
           </div>
 
           <h1 class="hero__title">

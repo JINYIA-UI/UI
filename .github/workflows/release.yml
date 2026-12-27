@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag (e.g. v0.6.2)'
+        description: 'Release tag (e.g. v0.6.3)'
         required: true
         type: string
 
@@ -37,14 +37,14 @@ jobs:
           fi
 
           cat <<'EOF' > /tmp/release-notes.md
-          ### Components (58)
+          ### Components (64)
 
-          - **Elements (7)**: `YButton`, `YTabs`, `YBadge`, `YTag`, `YAvatar`, `YDivider`, `YKbd`
-          - **Forms (15)**: `YInput`, `YTextarea`, `YInputNumber`, `YPinInput`, `YRate`, `YFileDrop`, `YSelect`, `YSwitch`, `YCheckbox`, `YRadioGroup`, `YDatePicker`, `YColorPicker`, `YTimePicker`, `YSlider`, `YTagInput`
-          - **Data Display (19)**: `YProgress`, `YAlert`, `YCard`, `YAccordion`, `YStat`, `YTable`, `YDescriptions`, `YTimeline`, `YSkeleton`, `YEmpty`, `YTree`, `YCarousel`, `YCodeBlock`, `YImage`, `YResult`, `YLineChart`, `YBarChart`, `YGantt`, `YDonutChart`
+          - **Elements (8)**: `YButton`, `YTabs`, `YBadge`, `YTag`, `YAvatar`, `YDivider`, `YKbd`, `YSegmented`
+          - **Forms (17)**: `YInput`, `YTextarea`, `YInputNumber`, `YPinInput`, `YRate`, `YFileDrop`, `YSelect`, `YSwitch`, `YCheckbox`, `YRadioGroup`, `YDatePicker`, `YColorPicker`, `YTimePicker`, `YSlider`, `YTagInput`, `YTransfer`, `YCascader`
+          - **Data Display (21)**: `YProgress`, `YAlert`, `YCard`, `YAccordion`, `YStat`, `YTable`, `YDescriptions`, `YTimeline`, `YSkeleton`, `YEmpty`, `YTree`, `YCarousel`, `YCodeBlock`, `YImage`, `YResult`, `YLineChart`, `YBarChart`, `YGantt`, `YDonutChart`, `YCalendar`, `YRadarChart`
           - **Navigation (5)**: `YBreadcrumb`, `YPagination`, `YSteps`, `YBackTop`, `YLocaleSwitch`
           - **Overlays (8)**: `YDialog`, `YDrawer`, `YPopover`, `YDropdown`, `YTooltip`, `YToastHost`, `YCommandPalette`, `YContextMenu`
-          - **Layouts (4)**: `YAppShell`, `YDocsLayout`, `YAdminLayout`, `YScrollbar`
+          - **Layouts (5)**: `YAppShell`, `YDocsLayout`, `YAdminLayout`, `YScrollbar`, `YWatermark`
 
           ### Notes
 

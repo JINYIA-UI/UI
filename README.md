@@ -160,6 +160,11 @@ npm run build
 ├── CONTRIBUTING.md
 └── LICENSE
 ```
+## Contributing
+
+Contributions are welcome! If you would like to improve JINYIA-UI,
+please read our [Contributing Guide](./CONTRIBUTING.md) before
+submitting an issue or pull request.
 
 ## Local Development
 

@@ -16,10 +16,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/JINYIA-UI/UI">Component Library</a> ·
+  <a href="https://jinyiaui.com/#/">Live Showcase & Docs</a> ·
+  <a href="https://jinyiaui.com/#/docs">Getting Started</a> ·
   <a href="https://github.com/JINYIA-UI/VuePress-theme">VuePress 2 Theme</a> ·
   <a href="./CHANGELOG.md">Changelog</a>
 </p>
+
+## Documentation & Live Showcase
+
+Visit **[https://jinyiaui.com/#/](https://jinyiaui.com/#/)** to browse all 64 interactive components, live theming previews, installation guides, and VuePress 2 tutorials.
 
 ## Packages
 

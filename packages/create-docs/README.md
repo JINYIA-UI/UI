@@ -1,6 +1,8 @@
 # @jinyia-ui/create-docs
 
-Create a VuePress 2 documentation site with `@jinyia-ui/vuepress-theme-jinyia`, `@jinyia-ui/ui`, site logo assets, `package.json` scripts, and docs for 43 components. Supports interactive prompts, `--minimal`, `--yes`, and `--force`.
+Create a VuePress 2 documentation site with `@jinyia-ui/vuepress-theme-jinyia`, `@jinyia-ui/ui`, site logo assets, `package.json` scripts, and docs for 64 components. Supports interactive prompts, `--minimal`, `--yes`, and `--force`.
+
+- Live Showcase & Docs: [https://jinyiaui.com/#/](https://jinyiaui.com/#/)
 
 ## Usage
 
